@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-flat: inset 0 0 0 1px rgb(181,186,196); --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06);
+    --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif;
+    --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes bt-spin { to { transform: rotate(360deg); } }
+  @keyframes rs-wig { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) scale(1.15) } 75% { transform: rotate(10deg) scale(1.1) } }
+  .bt-sticker { position: absolute; top: -16px; right: 20px; z-index: 3; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; background: #ffffff; border: 1px solid var(--divider); font-size: 26px; line-height: 1; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .emo-hov:hover .bt-sticker { transform: rotate(calc(var(--r, 0deg) * -2)) scale(1.12); }
+  /* ---------- birth certificate ---------- */
+  .bc { grid-column: span 12; position: relative; background: #ffffff; border-radius: 8px; padding: 12px; box-shadow: var(--shadow-card); }
+  .bc-frame { border-radius: 4px; padding: 12px; background-color: var(--doiq-primary-50); background-image: radial-gradient(circle at 50% 50%, transparent 5px, var(--doiq-primary-200) 5.6px, var(--doiq-primary-200) 6.4px, transparent 7px); background-size: 14px 14px; border: 2px solid var(--doiq-primary-600); }
+  .bc-paper { position: relative; overflow: hidden; background: #ffffff; border: 4px double var(--doiq-primary-600); border-radius: 2px; padding: clamp(24px,4vw,48px) clamp(20px,4vw,56px); }
+  .bc-water { position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%) rotate(-12deg); font-family: var(--font-bn); font-weight: 700; font-size: clamp(160px,24vw,320px); line-height: 1; color: rgba(229,83,61,0.04); pointer-events: none; user-select: none; }
+  .bc-head { position: relative; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .bc-reg { font-size: 12px; line-height: 22px; font-weight: 600; letter-spacing: .04em; color: var(--text-tertiary); }
+  .bc-title { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin: 16px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--divider); }
+  .bc-dept { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--doiq-primary-700); }
+  .bc-tbn { font-family: var(--font-bn); font-size: 40px; line-height: 48px; font-weight: 700; color: var(--doiq-primary-600); margin-top: 8px; }
+  .bc-ten { font-size: 32px; line-height: 38px; font-weight: 800; color: var(--text-heading); letter-spacing: .02em; }
+  .bc-sub { font-size: 14px; line-height: 24px; color: var(--text-secondary); font-style: italic; }
+  .bc-body { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 240px; gap: 40px; align-items: start; }
+  .bc-fields { display: flex; flex-direction: column; }
+  .bc-row { display: grid; grid-template-columns: 28px 168px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--border-card); }
+  .bc-no { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--doiq-primary-500); }
+  .bc-k { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1; }
+  .bc-kbn { font-family: var(--font-bn); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+  .bc-ken { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  .bc-v { font-size: 16px; line-height: 26px; font-weight: 600; color: var(--doiq-primary-800); }
+  .bc-v i { font-weight: 500; }
+  .bc-bn { font-family: var(--font-bn); font-weight: 500; color: var(--text-tertiary); margin-left: 8px; }
+  .bc-side { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 8px; }
+  .bc-photo { position: relative; width: 180px; height: 220px; padding: 8px; background: #ffffff; border: 1px solid var(--divider); box-shadow: var(--shadow-card); transform: rotate(-3deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .bc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: var(--doiq-primary-100); }
+  .bc:hover .bc-photo { transform: rotate(2deg); }
+  .bc-tape { position: absolute; width: 56px; height: 18px; background: rgba(249,197,189,0.75); }
+  .bc-caption { margin-top: 12px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  .bc-seal { position: absolute; right: -36px; top: -34px; width: 124px; height: 124px; transform: rotate(-14deg); opacity: .9; }
+  .bc-ring { width: 100%; height: 100%; animation: bt-spin 26s linear infinite; }
+  .bc-seal-in { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; }
+  .bc-remarks { position: relative; margin-top: 32px; padding: 24px; border: 1px solid var(--divider); border-radius: 8px; background-color: var(--neutral-50); }
+  .bc-remarks p { position: relative; margin: 12px 0 0; font-size: 16px; line-height: 29px; color: var(--text-secondary); }
+  .bc-remarks p.bc-lead { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+  .bc-foot { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 40px; align-items: end; margin-top: 32px; }
+  .bc-q { margin: 12px 0 4px; font-size: 20px; line-height: 29px; font-weight: 600; color: #93310d; }
+  .bc-said { font-size: 14px; line-height: 24px; color: #b63f07; }
+  .bc-sign { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .bc-verified { position: absolute; top: -40px; right: 8px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 2px solid #308932; border-radius: 4px; color: #308932; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-8deg); background: rgba(226,246,226,0.7); }
+  .bc-sig { font-size: 30px; line-height: 40px; font-weight: 500; font-style: italic; color: var(--doiq-primary-700); letter-spacing: -.01em; transform: rotate(-3deg); }
+  .bc-sigline { width: 100%; padding-top: 8px; border-top: 1px solid var(--text-primary); font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  @media (max-width: 900px) {
+    .bc-body, .bc-foot { grid-template-columns: minmax(0,1fr); }
+    .bc-side { order: -1; }
+    .bc-seal { right: calc(50% - 160px); }
+    .bc-sign { margin-top: 40px; }
+  }
+  @media (max-width: 560px) {
+    .bc-row { grid-template-columns: 20px minmax(0,1fr); }
+    .bc-row .bc-v { grid-column: 2; }
+    .bc-seal { right: calc(50% - 140px); width: 100px; height: 100px; }
+    .bc-tbn { font-size: 32px; line-height: 40px; } .bc-ten { font-size: 24px; line-height: 34px; }
+    .bc { padding: 6px; } .bc-frame { padding: 6px; } .bc-paper { padding: 20px 16px; } .bc-remarks { padding: 16px; } .bc-remarks p.bc-lead { font-size: 16px; line-height: 26px; } .bc-remarks p { font-size: 14px; line-height: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bc-ring { animation: none !important; } }
+  
+  .bc { max-width: 1040px; margin: 0 auto; }
+  .rs-wrap { padding: 120px clamp(16px,4vw,48px) 48px; }
+  .rs-hold { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 240px; gap: 40px; align-items: start; }
+  .rs-email { color: var(--doiq-primary-600); text-decoration: underline; text-underline-offset: 3px; }
+  .rs-email:hover { color: var(--doiq-primary-700); }
+  .rs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: var(--doiq-primary-50); color: var(--doiq-primary-700); font-size: 12px; line-height: 22px; font-weight: 600; }
+  .rs-sched { position: relative; display: flex; align-items: center; gap: 12px; margin: 48px 0 8px; padding-bottom: 12px; border-bottom: 2px solid var(--doiq-primary-600); }
+  .rs-num { font-family: var(--font-bn); font-weight: 600; font-size: 12px; line-height: 22px; color: #fff; background: var(--doiq-primary-600); padding: 0 8px; border-radius: 4px; }
+  .rs-sbn { position: relative; display: inline-block; font-family: var(--font-bn); font-size: 24px; line-height: 32px; font-weight: 700; color: var(--text-heading); }
+  .rs-emo { margin-left: auto; font-size: 24px; line-height: 1; }
+  .rs-sched:hover .rs-emo { animation: rs-wig .6s ease; }
+  .rs-job { position: relative; padding: 24px 0; border-bottom: 1px dashed var(--border-card); display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 32px; }
+  .rs-role { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--text-heading); }
+  .rs-co { margin: 4px 0 0; font-size: 14px; line-height: 24px; font-weight: 600; color: var(--doiq-primary-700); }
+  .rs-per { display: inline-block; margin-top: 8px; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); border: 1px solid var(--divider); border-radius: 4px; padding: 0 8px; }
+  .rs-intro { margin: 0 0 12px; font-size: 16px; line-height: 26px; font-style: italic; color: var(--text-secondary); }
+  .rs-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rs-list li { display: flex; gap: 12px; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .rs-dot { flex-shrink: 0; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--doiq-primary-500); }
+  .rs-impact { margin: 16px 0 0; display: flex; gap: 8px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: #e2f6e2; color: #255627; font-size: 14px; line-height: 24px; }
+  .rs-impact b { font-weight: 700; }
+  .rs-certs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 32px; }
+  .rs-cert { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--border-card); font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-primary); }
+  .rs-cseal { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 2px dashed var(--doiq-primary-500); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--doiq-primary-600); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .rs-cert:hover .rs-cseal { transform: rotate(-20deg) scale(1.1); }
+  .rs-ints { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+  .rs-int { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--divider); border-radius: 8px; background: var(--neutral-50); }
+  .rs-iemo { font-size: 28px; line-height: 1; margin-bottom: 8px; display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); align-self: flex-start; }
+  .rs-int:hover .rs-iemo { transform: rotate(-12deg) scale(1.2); }
+  .rs-it { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-heading); }
+  .rs-id { font-size: 12px; line-height: 22px; color: var(--text-tertiary); }
+  .rs-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .rs-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background-color .2s ease; }
+  .rs-btn.pri { background: var(--doiq-primary-600); color: #fff; }
+  .rs-btn.pri:hover { background: var(--doiq-primary-700); color: #fff; }
+  .rs-btn.sec { background: #fff; color: var(--doiq-primary-600); border: 1px solid var(--doiq-primary-600); }
+  .rs-btn.sec:hover { background: var(--doiq-primary-50); }
+  @media (max-width: 900px) {
+    .rs-hold, .rs-job { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .rs-hold .bc-side { order: -1; }
+    .rs-certs { grid-template-columns: minmax(0,1fr); }
+    .rs-ints { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rs-sched:hover .rs-emo { animation: none; } }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#171717;opacity:.4;pointer-events:none;z-index:60;transition:width .18s ease,height .18s ease,background-color .18s ease,opacity .18s ease"></div>
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="index.html" data-hover="" style="display:flex;align-items:center;gap:8px">
+      <span style="color:var(--text-tertiary);font-size:16px">←</span>
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--text-tertiary);text-align:right">
+      <span style="font-family:var(--font-bn);font-size:12px">সারসংক্ষেপ</span>
+      <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Resume</span>
+    </span>
+  </nav>
+
+  <div class="rs-wrap">
+    <div data-fade="" class="bc emo-hov" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div class="bc-frame"><div class="bc-paper">
+        <span class="bc-water" aria-hidden="true">সনদ</span>
+        <div class="bc-head">
+          <span class="bc-reg">Reg. No. DR / CV / 2026</span>
+          <span class="bc-reg">Form ৭ · Service record</span>
+        </div>
+        <div class="bc-title">
+          <span class="bc-dept">Republic of Pixels · Department of Problem Solving</span>
+          <span class="bc-tbn">কর্ম সনদ</span>
+          <span class="bc-ten">Certificate of Service</span>
+          <span class="bc-sub">the official résumé of a product designer, attested on every page</span>
+        </div>
+
+        <div class="rs-hold">
+          <div class="bc-fields"><div class="bc-row"><span class="bc-no">১</span><span class="bc-k"><span class="bc-kbn">নাম</span><span class="bc-ken">Name of holder</span></span><span class="bc-v">Debarashmi Roy <span class="bc-bn">দেবরশ্মি রায়</span></span></div><div class="bc-row"><span class="bc-no">২</span><span class="bc-k"><span class="bc-kbn">পদ</span><span class="bc-ken">Post held</span></span><span class="bc-v">Lead UX Designer</span></div><div class="bc-row"><span class="bc-no">৩</span><span class="bc-k"><span class="bc-kbn">অভিজ্ঞতা</span><span class="bc-ken">Service</span></span><span class="bc-v">6+ years in SaaS & EdTech 🗓️</span></div><div class="bc-row"><span class="bc-no">৪</span><span class="bc-k"><span class="bc-kbn">ঠিকানা</span><span class="bc-ken">Resides at</span></span><span class="bc-v">Bengaluru, India 📍</span></div><div class="bc-row"><span class="bc-no">৫</span><span class="bc-k"><span class="bc-kbn">যোগাযোগ</span><span class="bc-ken">Contact</span></span><span class="bc-v"><a class="rs-email" href="mailto:debarashmiroy@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Debarashmi%2C%0D%0A%0D%0A" target="_blank" rel="noopener">debarashmiroy@gmail.com</a></span></div><div class="bc-row"><span class="bc-no">৬</span><span class="bc-k"><span class="bc-kbn">দক্ষতা</span><span class="bc-ken">Skills on record</span></span><span class="bc-v"><span class="rs-tags"><span class="rs-tag">Product Design</span><span class="rs-tag">UX Research</span><span class="rs-tag">AI/UX</span><span class="rs-tag">SaaS</span><span class="rs-tag">EdTech</span></span></span></div></div>
+          <div class="bc-side">
+            <div class="bc-photo"><i class="bc-tape" style="left:-14px;top:10px;transform:rotate(-38deg)"></i><i class="bc-tape" style="right:-14px;top:10px;transform:rotate(38deg)"></i><img src="assets/profile.png" alt="Debarashmi Roy" /></div>
+            <span class="bc-caption">Photograph of the holder</span>
+            <div class="bc-seal"><svg class="bc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rsCircle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#e5533d" stroke-width="3"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e5533d" stroke-width="1.5"/><text font-size="13" font-weight="800" letter-spacing="2.6" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#rsCircle">SERVICE RECORD ✦ 6+ YEARS ✦ ATTESTED ✦ </textPath></text></svg><span class="bc-seal-in" aria-hidden="true">💼</span></div>
+          </div>
+        </div>
+
+        <div class="rs-sched"><span class="rs-num">০১</span><span class="bc-k"><span class="rs-sbn" data-text="কর্মঅভিজ্ঞতা" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">কর্মঅভিজ্ঞতা</span><span class="bc-ken">Schedule ০১ · Work experience</span></span><span class="rs-emo" aria-hidden="true">💼</span></div>
+        <sc-for list="{{ jobs }}" as="job" hint-placeholder-count="4">
+          <div data-fade="" class="rs-job" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+            <div>
+              <p class="rs-role">{{ job.role }}</p>
+              <p class="rs-co">{{ job.company }}</p>
+              <span class="rs-per">{{ job.period }}</span>
+              <div class="rs-tags" style="margin-top:12px">
+                <sc-for list="{{ job.tools }}" as="tool" hint-placeholder-count="0"><span class="rs-tag">{{ tool }}</span></sc-for>
+              </div>
+            </div>
+            <div>
+              <sc-if value="{{ job.intro }}" hint-placeholder-val="{{ true }}"><p class="rs-intro">{{ job.intro }}</p></sc-if>
+              <ul class="rs-list">
+                <sc-for list="{{ job.highlights }}" as="h" hint-placeholder-count="5"><li><span class="rs-dot" aria-hidden="true"></span><span>{{ h }}</span></li></sc-for>
+              </ul>
+              <sc-if value="{{ job.impact }}" hint-placeholder-val="{{ false }}"><p class="rs-impact"><span aria-hidden="true">🚀</span><span><b>Impact: </b>{{ job.impact }}</span></p></sc-if>
+            </div>
+          </div>
+        </sc-for>
+
+        <div class="rs-sched"><span class="rs-num">০২</span><span class="bc-k"><span class="rs-sbn" data-text="শিক্ষা" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">শিক্ষা</span><span class="bc-ken">Schedule ০২ · Education</span></span><span class="rs-emo" aria-hidden="true">🎓</span></div>
+        <div data-fade="" class="rs-job" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+          <div>
+            <p class="rs-role">B.Des. Fashion Design</p>
+            <p class="rs-co">NIFT Kolkata</p>
+            <span class="rs-per">2016 — 2020</span>
+          </div>
+          <div>
+            <p class="rs-intro" style="font-style:normal">National Institute of Fashion Technology, Kolkata. A foundation in design thinking, visual communication, and material culture — skills that directly inform how I approach user experience today.</p>
+            <div class="rs-tags"><span class="rs-tag">Design Thinking</span><span class="rs-tag">Visual Communication</span><span class="rs-tag">Material Studies</span><span class="rs-tag">Human-Centred Design</span></div>
+          </div>
+        </div>
+
+        <div class="rs-sched"><span class="rs-num">০৩</span><span class="bc-k"><span class="rs-sbn" data-text="সনদপত্র" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সনদপত্র</span><span class="bc-ken">Schedule ০৩ · Certifications</span></span><span class="rs-emo" aria-hidden="true">📜</span></div>
+        <div data-fade="" class="rs-certs" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)"><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">১</span><span>Systems Thinking in Design — Open University</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">২</span><span>Enterprise Design Thinking — IBM</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">৩</span><span>Design Thinking — Interaction Design Foundation</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">৪</span><span>Adobe XD — Udemy</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">৫</span><span>Elements of AI — University of Helsinki</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">৬</span><span>UX Design From Scratch — IDF</span></div><div class="rs-cert"><span class="rs-cseal" aria-hidden="true">৭</span><span>Mobile UX Design — IDF</span></div></div>
+
+        <div class="rs-sched"><span class="rs-num">০৪</span><span class="bc-k"><span class="rs-sbn" data-text="আগ্রহ" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">আগ্রহ</span><span class="bc-ken">Schedule ০৪ · Interests</span></span><span class="rs-emo" aria-hidden="true">✨</span></div>
+        <div data-fade="" class="rs-ints" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)"><div class="rs-int emo-hov"><span class="rs-iemo" aria-hidden="true">🏊</span><span class="rs-it">Swimming</span><span class="rs-id">State-level competitive swimmer</span></div><div class="rs-int emo-hov"><span class="rs-iemo" aria-hidden="true">🎵</span><span class="rs-it">Music</span><span class="rs-id">“Read My Mind” — The Killers</span></div><div class="rs-int emo-hov"><span class="rs-iemo" aria-hidden="true">📚</span><span class="rs-it">Reading</span><span class="rs-id">Calcutta Cookbook</span></div><div class="rs-int emo-hov"><span class="rs-iemo" aria-hidden="true">🍛</span><span class="rs-it">Food</span><span class="rs-id">Calcutta Dum Biryani devotee</span></div><div class="rs-int emo-hov"><span class="rs-iemo" aria-hidden="true">🎭</span><span class="rs-it">Acting</span><span class="rs-id">TV &amp; theatre performer</span></div></div>
+
+        <div class="bc-foot" style="margin-top:56px">
+          <div class="bc-decl">
+            <span class="bc-k"><span class="bc-kbn">ঘোষণা</span><span class="bc-ken">Declaration of the holder</span></span>
+            <p class="bc-q" style="color:var(--text-heading)">I hereby declare that the above is true — and that I'd love to work together. 🤝</p>
+            <div class="rs-cta">
+              <a class="rs-btn pri" href="mailto:debarashmiroy@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Debarashmi%2C%0D%0A%0D%0A" target="_blank" rel="noopener" data-hover="">✉️ Email me</a>
+              <a class="rs-btn sec" href="index.html" data-hover="">← Back to portfolio</a>
+            </div>
+          </div>
+          <div class="bc-sign">
+            <span class="bc-verified"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Attested 😎</span>
+            <span class="bc-sig">Debarashmi&nbsp;Roy</span>
+            <span class="bc-sigline">Signature of the holder · Bengaluru</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const JOBS = [
+  {
+    role: "UI/UX Designer → Sr. UI/UX Designer",
+    company: "Naukri.com",
+    period: "Feb 2024 — Present",
+    tools: ["Figma", "Jira"],
+    intro: "Designed user-centric experiences for Doselect's assessment platform to streamline hiring via assessments, interviews, and contests.",
+    highlights: [
+      "Led UX for CEFR-aligned English Assessments, earning a Team Collaboration Award (Q3 2024).",
+      "Designed AI Interviews for auto-scheduling and AI-generated summaries.",
+      "Built RBAC for flexible user permissions, boosting adoption.",
+      "Created DoIQ, a chatbot tool for fast test and question creation.",
+      "Designed Secure Browser & Proctoring features for robust test security.",
+      "Defined workflows for Contest Creation, enabling scalable hiring drives.",
+    ],
+    impact: "Accelerated test creation, enhanced security, and increased platform adoption — driving product growth and client satisfaction.",
+  },
+  {
+    role: "UX Designer 1 → UX Designer 2",
+    company: "Simplilearn Solutions Pvt. Ltd.",
+    period: "Jun 2022 — Dec 2023",
+    tools: [],
+    intro: "Backend Product Designer focused on optimising systems for operational efficiency and user management.",
+    highlights: [
+      "Designed EngageX, a platform for class management and trainer profiles — centralising student records, simplifying announcements, and improving trainer workflows, resulting in an adoption of 92%.",
+      "Led creation of a design system, mentoring a team of 2 and collaborating closely with design leadership for consistency.",
+      "Introduced the Flip Learning Module, enabling a new, more effective curriculum structure.",
+      "Streamlined backend operations, boosting platform efficiency and user experience.",
+      "Improved completion rates in the learner management system from 32% to 46%.",
+    ],
+    impact: "",
+  },
+  {
+    role: "UX Designer",
+    company: "Engati Technologies Pvt. Ltd.",
+    period: "Apr 2021 — Jun 2022",
+    tools: [],
+    intro: "",
+    highlights: [
+      "Designed a product that earned the prestigious \"Tech Partner of the Year 2024\" from Meta.",
+      "Led design of SaaS product with a strong focus on customer experience and conversational automation.",
+      "Provided end-to-end solutions by integrating chatbots and live chat features to create a seamless user journey.",
+      "Explored innovative options to enhance product offerings and stay ahead of market trends.",
+      "Designed a mobile app specifically for enterprises, enabling them to track their live chat communication effectively.",
+    ],
+    impact: "",
+  },
+  {
+    role: "UI/UX Designer",
+    company: "Infosolz Consultancy Services Pvt. Ltd.",
+    period: "Jul 2020 — Apr 2021",
+    tools: [],
+    intro: "",
+    highlights: [
+      "Managed EdTech projects at Techno India Group, including LMS platforms, educational portals, and a sustainability-focused learning site.",
+      "Led product strategy and development during the lockdown, launching a studio website and a custom LMS for schools to boost engagement.",
+    ],
+    impact: "",
+  },
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.dotRef = React.createRef();
+    this.navRef = React.createRef();
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(250,250,250,0.92)" : "transparent";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onMove = (e) => {
+      const d = this.dotRef.current;
+      if (!d) return;
+      const t = e.target;
+      const hov = !!(t && t.closest && t.closest("a, button, [data-hover]"));
+      const size = hov ? 40 : 12;
+      d.style.width = size + "px";
+      d.style.height = size + "px";
+      d.style.transform = "translate(" + (e.clientX - size / 2) + "px, " + (e.clientY - size / 2) + "px)";
+      d.style.backgroundColor = hov ? "#e5533d" : "#171717";
+      d.style.opacity = hov ? "0.2" : "0.4";
+    };
+    window.addEventListener("mousemove", this.onMove, { passive: true });
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.checkTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("mousemove", this.onMove);
+  }
+
+  renderVals() {
+    return { dotRef: this.dotRef, navRef: this.navRef, jobs: JOBS };
+  }
+}
+
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

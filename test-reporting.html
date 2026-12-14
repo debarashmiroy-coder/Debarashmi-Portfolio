@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06); --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif; --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--doiq-primary-600); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  .btn-primary:hover { background: var(--doiq-primary-700) !important; color: #fff !important; }
+  .btn-secondary:hover { background: var(--doiq-primary-50) !important; color: var(--doiq-primary-700) !important; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- onboarding case study components ---------- */
+  .onb-p { font-size: 16px; line-height: 1.8; color: var(--text-secondary); margin: 16px 0; }
+  .onb-h3 { font-size: 20px; line-height: 29px; font-weight: 600; color: var(--text-heading); margin: 40px 0 16px; }
+  .onb-note { font-size: 12px; line-height: 22px; color: var(--text-tertiary); margin: 12px 0 0; }
+  .onb-src { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-right: 6px; border-radius: 4px; background: #171717; color: #fff; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+  .cs-dark .onb-src { background: #ffffff; color: #171717; }
+  .onb-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-stat { border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .onb-stat .n { font-size: 32px; line-height: 38px; font-weight: 800; }
+  .onb-stat .l { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .onb-stat .s { font-size: 12px; line-height: 22px; color: var(--text-tertiary); }
+  .onb-insights { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-insight { display: flex; gap: 16px; align-items: flex-start; background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 16px; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .onb-insight .big { flex-shrink: 0; min-width: 72px; font-size: 24px; line-height: 34px; font-weight: 800; color: var(--doiq-primary-600); }
+  .onb-steps { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.8; color: var(--text-secondary); }
+  .onb-bars { display: flex; flex-direction: column; gap: 10px; background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 20px; }
+  .onb-bar { display: grid; grid-template-columns: 200px 1fr 40px; gap: 12px; align-items: center; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .onb-bar .track { height: 14px; border-radius: 4px; background: var(--neutral-100); overflow: hidden; }
+  .onb-bar .fill { display: block; height: 100%; border-radius: 4px; background: var(--doiq-primary-500); }
+  .onb-bar .v { font-weight: 700; color: var(--text-primary); text-align: right; }
+  .onb-journey { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
+  .onb-stage { background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+  .onb-stage.hot { border: 2px solid var(--doiq-primary-600); background: var(--doiq-primary-50); }
+  .onb-stage .e { font-size: 24px; line-height: 32px; }
+  .onb-stage .t { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-heading); }
+  .onb-stage .f { font-weight: 600; color: var(--doiq-primary-700); }
+  .onb-stage .p { color: var(--text-tertiary); }
+  .onb-fig { margin: 0; }
+  .onb-fig img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-fig figcaption { font-size: 12px; line-height: 20px; color: var(--text-tertiary); margin-top: 8px; }
+  .cs-dark .onb-fig figcaption { color: rgba(255,255,255,.5); }
+  .onb-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 24px 0; }
+  .onb-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+  .onb-findings { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .onb-find { padding: 20px; }
+  .onb-ft { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--doiq-primary-600); margin: 0 0 12px; }
+  .onb-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+  .onb-goals { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-goal { padding: 20px; }
+  .onb-goal .e { font-size: 28px; line-height: 1; }
+  .onb-goal .t { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text-heading); margin: 12px 0 6px; }
+  .onb-goal .d { font-size: 14px; line-height: 24px; color: var(--text-secondary); margin: 0; }
+  .onb-flow { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+  .onb-flow .onb-fig:first-child { grid-column: 1 / -1; }
+  .onb-decs { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
+  .onb-dec { padding: 24px; }
+  .onb-dec-h { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .onb-dec-h h3 { margin: 0; font-size: 20px; line-height: 29px; font-weight: 700; color: var(--text-heading); }
+  .onb-num { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--doiq-primary-600); color: #fff; font-weight: 800; font-size: 16px; transform: rotate(-4deg); }
+  .onb-dec-b { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 24px; }
+  .onb-dec-seen { background: #fff9eb; border: 1px solid #feda89; border-radius: 8px; padding: 16px; align-self: start; }
+  .onb-dec-seen ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 22px; color: #404040; }
+  .onb-dec .lab { font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 6px; }
+  .onb-dec-seen .lab { color: #b63f07; margin-bottom: 10px; }
+  .onb-dec .txt { font-size: 14px; line-height: 24px; color: var(--text-secondary); margin: 0 0 16px; }
+  .onb-pts { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .onb-pts li { position: relative; padding-left: 20px; font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+  .onb-pts li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--doiq-primary-600); transform: rotate(45deg); }
+  .onb-pts.why li::before { background: #308932; border-radius: 50%; transform: none; }
+  .onb-dec-seen li { position: relative; padding-left: 0; }
+  .onb-ss { margin-top: 24px; outline: none; }
+  .onb-ss:focus-visible .onb-ss-stage { box-shadow: 0 0 0 3px var(--doiq-primary-500); }
+  .onb-ss-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-ss-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.015); transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .onb-ss-slide.is-on { opacity: 1; transform: none; }
+  .onb-ss-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .onb-ss-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #d8dbdf; background: rgba(255,255,255,.95); color: var(--doiq-primary-600); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 2px 4px 2px rgba(0,0,0,0.06); z-index: 2; }
+  .onb-ss-arrow:hover { background: var(--doiq-primary-50); }
+  .onb-ss-arrow.prev { left: 12px; } .onb-ss-arrow.next { right: 12px; }
+  .onb-ss-count { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-size: 12px; line-height: 22px; font-weight: 700; color: #fff; background: rgba(23,23,23,.8); border-radius: 36px; padding: 2px 10px; }
+  .onb-ss-caps { position: relative; min-height: 32px; margin: 12px 0; }
+  .onb-ss-cap { display: none; margin: 0; font-size: 15px; line-height: 24px; color: var(--text-secondary); }
+  .onb-ss-cap.is-on { display: block; }
+  .onb-ss-cap b { color: var(--text-heading); font-weight: 700; margin-right: 6px; }
+  .onb-ss-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+  .onb-ss-th { appearance: none; border: 2px solid transparent; border-radius: 8px; background: #ffffff; padding: 4px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; font-family: inherit; box-shadow: inset 0 0 0 1px #d8dbdf; }
+  .onb-ss-th img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; }
+  .onb-ss-th span { font-size: 11px; line-height: 16px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+  .onb-ss-th:hover { box-shadow: inset 0 0 0 1px var(--doiq-primary-300); }
+  .onb-ss-th.is-on { border-color: var(--doiq-primary-600); box-shadow: none; }
+  .onb-ss-th.is-on span { color: var(--doiq-primary-700); }
+  @media (max-width: 640px) { .onb-ss-thumbs { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 96px; overflow-x: auto; } .onb-ss-arrow { width: 36px; height: 36px; } }
+  .onb-ss-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.29fr); gap: 16px; align-items: start; }
+  .onb-ss-dev { display: inline-block; font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 6px; }
+  .onb-ss-phone { container-type: inline-size; position: relative; aspect-ratio: 390 / 844; border-radius: 22px; overflow: hidden; border: 6px solid #171717; background: #fff; display: flex; flex-direction: column; }
+  .ph-status { flex-shrink: 0; height: 9cqw; padding: 0 5cqw; display: flex; align-items: center; justify-content: space-between; background: #f1f3f4; color: #171717; font-size: 4cqw; font-weight: 600; }
+  .ph-icons { display: inline-flex; align-items: center; gap: 1.6cqw; }
+  .ph-icons svg { height: 3.2cqw; width: auto; fill: currentColor; }
+  .ph-url { flex-shrink: 0; height: 13cqw; padding: 0 3cqw; display: flex; align-items: center; gap: 2.6cqw; background: #f1f3f4; border-bottom: 1px solid #dadce0; }
+  .ph-home svg, .ph-lock svg { width: 4.6cqw; height: 4.6cqw; fill: #5f6368; display: block; }
+  .ph-lock svg { width: 3.4cqw; height: 3.4cqw; }
+  .ph-pill { flex: 1; min-width: 0; height: 9cqw; border-radius: 5cqw; background: #e3e5e8; display: flex; align-items: center; gap: 1.8cqw; padding: 0 3cqw; font-size: 3.6cqw; color: #202124; white-space: nowrap; overflow: hidden; }
+  .ph-tabs { width: 5.2cqw; height: 5.2cqw; border: 0.5cqw solid #5f6368; border-radius: 1.2cqw; font-size: 3cqw; font-weight: 700; color: #5f6368; display: inline-flex; align-items: center; justify-content: center; }
+  .ph-menu { display: inline-flex; flex-direction: column; gap: 0.8cqw; }
+  .ph-menu i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #5f6368; display: block; }
+  .ph-screen { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+  .ph-nav { flex-shrink: 0; height: 11cqw; background: #f1f3f4; border-top: 1px solid #dadce0; display: flex; align-items: center; justify-content: space-around; padding: 0 10cqw; }
+  .ph-back { width: 0; height: 0; border-top: 2cqw solid transparent; border-bottom: 2cqw solid transparent; border-right: 3.2cqw solid #5f6368; }
+  .ph-homebtn { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; border: 0.6cqw solid #5f6368; }
+  .ph-recent { width: 3.8cqw; height: 3.8cqw; border-radius: 0.8cqw; border: 0.6cqw solid #5f6368; }
+  .onb-ss-pslide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .onb-ss-pslide.is-on { opacity: 1; }
+  .onb-ss-pslide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .onb-ss-pslide figcaption { position: absolute; left: 2cqw; right: 2cqw; bottom: 2cqw; font-size: 3.4cqw; line-height: 1.35; font-weight: 600; color: #fff; background: rgba(23,23,23,.82); border-radius: 2.4cqw; padding: 1.6cqw 2.4cqw; }
+  @media (max-width: 640px) { .onb-ss-row { grid-template-columns: 1fr; } .onb-ss-pcol { max-width: 220px; } }
+  .onb-edge-wrap { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 20px; align-items: start; margin-top: 24px; }
+  .onb-edge-wrap .onb-ss { margin-top: 0; }
+  .onb-edge-wrap .onb-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; justify-items: stretch; }
+  .onb-edge-wrap .onb-phone { max-width: none; }
+  .onb-edge-wrap .onb-phone img { border-radius: 16px; }
+  @media (max-width: 900px) { .onb-edge-wrap { grid-template-columns: 1fr; } .onb-edge-wrap .onb-mobile { max-width: 420px; } }
+  .onb-ba { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+  .onb-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-bottom: 8px; border-radius: 36px; font-size: 12px; line-height: 22px; font-weight: 700; }
+  .onb-before { background: #fee2e2; color: #9a1a1a; }
+  .onb-after { background: #e2f6e2; color: #255627; }
+  .onb-tl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 24px 0; }
+  .onb-tl-i { position: relative; background: #ffffff; border: 1px solid #d8dbdf; border-top: 4px solid var(--doiq-primary-600); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .onb-tl-i .d { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--doiq-primary-700); }
+  .onb-tl-i .t { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-heading); }
+  .onb-tl-i .x { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+  .onb-iters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .onb-iter { padding: 20px; }
+  .onb-iter-row { display: flex; flex-direction: column; gap: 8px; }
+  .onb-iter-row img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; object-position: left center; border-radius: 8px; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-iter .txt { font-size: 14px; line-height: 22px; color: var(--text-secondary); margin: 12px 0 0; }
+  .onb-edges { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+  .onb-mobile { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 24px; justify-items: center; }
+  .onb-phone { max-width: 260px; }
+  .onb-phone img { border-radius: 24px; }
+  .onb-table-wrap { overflow-x: auto; }
+  .onb-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; color: rgba(255,255,255,.8); }
+  .onb-table th { text-align: left; font-size: 10px; line-height: 14px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .onb-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  .onb-table td.b { font-weight: 700; color: #f4a497; white-space: nowrap; }
+  /* layout: use the width */
+  .cs-tile { max-width: 1240px !important; }
+  .onb-col { max-width: 1100px !important; }
+  .onb-p { max-width: 760px; }
+  .onb-stats { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .onb-insights { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .onb-insight { flex-direction: column; gap: 4px; }
+  .onb-methods { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-method { background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .onb-method .e { font-size: 24px; line-height: 32px; }
+  .onb-method .t { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-heading); }
+  .onb-method .d { font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+  .onb-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 24px; align-items: start; }
+  .onb-split .onb-journey { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .onb-goals { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .onb-flow { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .onb-flow .onb-fig:first-child { grid-column: auto; }
+  .onb-flow .onb-fig.wide { grid-column: span 2; }
+  .onb-decs { display: grid !important; grid-template-columns: 1fr; gap: 16px; }
+  .onb-dec { padding: 24px; }
+  .onb-dec-text { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+  .onb-dec-seen { margin: 0; }
+  .onb-dec .onb-pts { margin-bottom: 0; }
+  .onb-dec-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .onb-dec-figs .onb-ba { display: contents; }
+  .onb-dec-figs .onb-ba > div, .onb-dec-figs > * { min-width: 0; }
+  .onb-dec-figs .onb-span { grid-column: 1 / -1; }
+  .onb-dec-figs .onb-fig figcaption { font-size: 13px; }
+  .onb-edges { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  @media (max-width: 900px) {
+    .onb-insights, .onb-methods, .onb-goals { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    .onb-split { grid-template-columns: 1fr; }
+    .onb-dec-text { grid-template-columns: 1fr 1fr; }
+    .onb-dec-seen { grid-column: 1 / -1; }
+    .onb-flow { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  }
+  @media (max-width: 640px) {
+    .onb-insights, .onb-methods, .onb-goals, .onb-flow, .onb-dec-figs { grid-template-columns: 1fr !important; }
+    .onb-flow .onb-fig.wide { grid-column: auto; }
+  }
+  /* ---------- breathing room ---------- */
+  section.cs-tile.cs-tile { margin: 36px auto !important; padding: clamp(80px,8vw,112px) clamp(24px,6vw,88px) clamp(64px,7vw,96px) !important; }
+  .onb-col > h2 + span { margin-bottom: 8px !important; }
+  .onb-p { margin: 20px 0 32px; line-height: 1.85; }
+  .onb-h3 { margin: 0 0 20px; }
+  .onb-note { margin-top: 14px; }
+  .onb-stats { gap: 16px; margin-top: 8px; }
+  .onb-stat { padding: 24px; }
+  .onb-insights { gap: 16px; margin-top: 16px; }
+  .onb-insight { padding: 20px; }
+  .onb-methods { gap: 16px; margin-top: 8px; margin-bottom: 48px; }
+  .onb-method { padding: 20px; }
+  .onb-split { gap: 48px; }
+  .onb-strip { gap: 20px; margin: 8px 0 40px; }
+  .onb-findings { gap: 20px; }
+  .onb-find { padding: 24px; }
+  .onb-pair { gap: 24px; margin-top: 40px; }
+  .onb-goals { gap: 20px; margin-top: 8px; }
+  .onb-goal { padding: 24px; }
+  .onb-decs { gap: 32px !important; margin-top: 8px; }
+  .onb-dec { padding: 32px; }
+  .onb-dec-h { margin-bottom: 24px; }
+  .onb-dec-text { gap: 36px; margin-bottom: 32px; }
+  .onb-dec-seen { padding: 20px; }
+  .onb-pts { gap: 10px; }
+  .onb-pts li, .onb-dec-seen li { line-height: 24px; }
+  .onb-dec-figs { gap: 24px; }
+  .onb-fig figcaption { margin-top: 10px; }
+  .onb-tl { gap: 16px; margin: 8px 0 0; }
+  .onb-tl-i { padding: 16px; }
+  .onb-ss { margin-top: 8px; }
+  .onb-ss-caps { margin: 16px 0 20px; }
+  .onb-ss-thumbs { gap: 12px; }
+  .onb-ss-row { gap: 24px; }
+  .onb-table td { padding: 16px 12px; }
+  .onb-gif { position: relative; }
+  .onb-live { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 36px; background: rgba(23,23,23,.82); color: #fff; font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .02em; }
+  .onb-live i { width: 7px; height: 7px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.3); }
+  .onb-ba > div { position: relative; }
+  .onb-ba .onb-gif .onb-live { top: 44px; }
+  @media (max-width: 640px) { section.cs-tile.cs-tile { margin: 20px auto !important; } .onb-dec { padding: 20px; } .onb-dec-text { gap: 20px; } }
+  @media (max-width: 900px) {
+    .onb-journey { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .onb-tl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-findings, .onb-edges { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px) {
+    .onb-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-insights, .onb-pair, .onb-ba, .onb-goals, .onb-flow, .onb-findings, .onb-edges, .onb-iters, .onb-dec-b, .onb-mobile { grid-template-columns: 1fr; }
+    .onb-journey, .onb-tl { grid-template-columns: 1fr 1fr; }
+    .onb-bar { grid-template-columns: 120px 1fr 32px; }
+  }
+
+  .rp-qs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+  .rp-qs a { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 36px; background: var(--doiq-primary-50); color: var(--doiq-primary-800); font-size: 14px; font-weight: 600; transition: background-color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .rp-qs a:hover { background: var(--doiq-primary-100); color: var(--doiq-primary-800); transform: translateY(-2px); }
+  .rp-qs b { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 8px; border-radius: 20px; background: #e5533d; color: #fff; font-size: 12px; }
+  .rp-browser { margin-top: 8px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #d8dbdf; box-shadow: var(--shadow-card); }
+  .rp-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #edeef1; }
+  .rp-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d8dbdf; }
+  .rp-bar span { margin-left: 12px; flex: 1; max-width: 420px; height: 20px; border-radius: 6px; background: #fff; font-size: 11px; line-height: 20px; padding: 0 10px; color: #6a7282; }
+  .rp-browser video { display: block; width: 100%; height: auto; }
+  .rp-nums { display: flex; flex-direction: column; border-top: 2px solid #171717; }
+  .rp-num { display: grid; grid-template-columns: minmax(180px,260px) minmax(0,1fr); gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid #d8dbdf; }
+  .rp-num .big { font-size: clamp(40px,5vw,60px); line-height: 1; font-weight: 800; color: #9e3020; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .rp-num:last-child .big { color: #ba1b1b; }
+  .rp-num p { margin: 0 0 12px; font-size: 18px; line-height: 28px; color: #171717; }
+  .rp-num .bar { display: block; height: 10px; border-radius: 6px; background: #ffffff; border: 1px solid #fbd9d4; overflow: hidden; }
+  .rp-num .bar i { display: block; height: 100%; border-radius: 6px; background: #e5533d; }
+  .rp-num:last-child .bar i { background: #dd2525; }
+  .rp-aside { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 40px; margin: 48px 0 16px; align-items: start; }
+  .rp-asideh { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #171717; }
+  .rp-chk { list-style: none; margin: 0; padding: 0; }
+  .rp-chk li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed #b5bac4; font-size: 15px; color: #404040; }
+  .rp-chk b { color: #9e3020; }
+  .rp-moral { margin: 0; padding: 24px; border-radius: 8px; background: #ffffff; border: 1px solid #d8dbdf; color: #404040; font-size: 16px; line-height: 28px; }
+  .rp-moral b { color: #171717; }
+  .rp-wall { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-top: 8px; }
+  .rp-colh { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6a7282; }
+  .rp-note { position: relative; margin: 0 0 12px; padding: 14px 16px; background: #fff3db; border-radius: 4px; font-size: 15px; line-height: 23px; color: #5a2a06; box-shadow: 0 2px 4px 2px rgba(0,0,0,.05); transform: rotate(var(--r)); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .rp-note:hover { transform: rotate(0) scale(1.03); }
+  .rp-note span { display: block; font-size: 11px; font-weight: 700; color: #b63f07; margin-bottom: 4px; }
+  .rp-col:nth-child(2) .rp-note { background: #fbd9d4; color: #5a1d13; } .rp-col:nth-child(2) .rp-note span { color: #c43d29; }
+  .rp-col:nth-child(3) .rp-note { background: #e2f6e2; color: #1e4520; } .rp-col:nth-child(3) .rp-note span { color: #296c2b; }
+  .rp-q { display: flex; align-items: center; gap: 20px; scroll-margin-top: 80px; }
+  .rp-qn { flex-shrink: 0; font-size: clamp(56px,7vw,88px); line-height: .9; font-weight: 800; color: transparent; -webkit-text-stroke: 2px #e5533d; letter-spacing: -.03em; }
+  .cmp { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid #d8dbdf; background: #fff; aspect-ratio: 16 / 10; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; box-shadow: var(--shadow-card); }
+  .cmp:focus-visible { outline: 2px solid #ec6f5b; outline-offset: 3px; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; display: block; pointer-events: none; }
+  .cmp-b { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: #fff; }
+  .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #e5533d; pointer-events: none; z-index: 3; }
+  .cmp-knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 16px; background: #e5533d; color: #fff; display: flex; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 22px rgba(229,83,61,.25); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .cmp:hover .cmp-knob, .cmp.drag .cmp-knob { transform: scale(1.08); }
+  .cmp-tag { position: absolute; top: 12px; z-index: 2; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; line-height: 24px; font-weight: 600; pointer-events: none; }
+  .cmp-tag.then { left: 12px; background: #fee2e2; color: #9a1a1a; }
+  .cmp-tag.now { right: 12px; background: #e2f6e2; color: #255627; }
+  .cmp-hint { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); height: 28px; padding: 0 12px; border-radius: 36px; background: rgba(23,23,23,.82); color: #fff; font-size: 12px; line-height: 28px; font-weight: 600; pointer-events: none; transition: opacity .3s ease; }
+  .cmp.used .cmp-hint { opacity: 0; }
+  .rp-calls { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .rp-calls.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .rp-calls li { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; }
+  .rp-calls .n { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #e5533d; color: #fff; font-size: 13px; font-weight: 800; }
+  .rp-calls .t { margin: 4px 0 4px; font-size: 17px; line-height: 25px; font-weight: 700; color: #000; }
+  .rp-calls .d, .rp-evt .d { margin: 0 0 10px; font-size: 14px; line-height: 24px; color: #404040; }
+  .rp-calls .ev, .rp-evt .ev { margin: 0; font-size: 12px; line-height: 22px; color: #6a7282; }
+  .rp-tag { display: inline-block; height: 20px; padding: 0 6px; margin-right: 4px; border-radius: 4px; font-size: 10px; line-height: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #171717; color: #fff; }
+  .rp-tag.aud { background: #b63f07; } .rp-tag.goal { background: #308932; }
+  .rp-shot { position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid #d8dbdf; box-shadow: var(--shadow-card); }
+  .rp-shot img { display: block; width: 100%; }
+  .rp-pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #e5533d; color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(229,83,61,.25); animation: rp-ping 2.4s ease-in-out infinite; }
+  @keyframes rp-ping { 0%,100% { box-shadow: 0 0 0 5px rgba(229,83,61,.25); } 50% { box-shadow: 0 0 0 10px rgba(229,83,61,.08); } }
+  .rp-sub { margin: 56px 0 20px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e5533d; }
+  .rp-evs { display: flex; flex-direction: column; gap: 32px; }
+  .rp-ev { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); gap: 28px; align-items: center; }
+  .rp-evh { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #000; }
+  .rp-tw { overflow-x: auto; margin-top: 24px; }
+  .rp-t { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 24px; color: rgba(255,255,255,.85); }
+  .rp-t th { text-align: left; padding: 10px 12px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); border-bottom: 1px solid rgba(255,255,255,.16); }
+  .rp-t td { padding: 16px 12px; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 600; vertical-align: top; }
+  .rp-t td.b { color: rgba(255,255,255,.45); font-weight: 400; text-decoration: line-through; text-decoration-color: rgba(248,113,113,.6); }
+  .rp-t td.n { color: #f4a497; }
+  .rp-base { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+  .rp-base div { padding: 18px; border-radius: 8px; background: rgba(244,164,151,.12); display: flex; flex-direction: column; gap: 4px; }
+  .rp-base b { font-size: 28px; line-height: 34px; font-weight: 800; color: #f4a497; }
+  .rp-base span { font-size: 13px; color: rgba(255,255,255,.7); }
+  .rp-small { margin: 10px 0 0; font-size: 12px; color: rgba(255,255,255,.4); }
+  .rp-quotes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-top: 48px; }
+  .rp-quotes blockquote { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; color: #fff; }
+  .rp-quotes blockquote::before { content: "“"; display: block; font-size: 48px; line-height: 36px; color: #f4a497; }
+  @media (max-width: 900px) {
+    .rp-num { grid-template-columns: 1fr; gap: 12px; }
+    .rp-aside, .rp-wall, .rp-calls, .rp-calls.four, .rp-ev, .rp-quotes { grid-template-columns: 1fr; }
+    .rp-base { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  .uc-tw { overflow-x: auto; border: 1px solid #d8dbdf; border-radius: 8px; background: #fff; }
+  .uc-mx { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .uc-mx th, .uc-mx td { padding: 10px 12px; border-bottom: 1px solid #eceef1; text-align: center; white-space: nowrap; }
+  .uc-mx thead th { background: #f7f8f8; font-size: 12px; font-weight: 700; color: #404040; vertical-align: bottom; }
+  .uc-mx thead th span { display: block; font-size: 18px; margin-bottom: 4px; }
+  .uc-mx tbody th { text-align: left; font-weight: 600; color: #171717; }
+  .uc-mx tbody tr:hover { background: #fafafa; }
+  .uc-mx b.y { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; background: #e2f6e2; color: #255627; font-size: 13px; }
+  .uc-mx b.n { color: #b5bac4; font-weight: 600; }
+  .uc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .uc-tab { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 36px; border: 1px solid #d8dbdf; background: #fff; font: 600 14px/20px Figtree, sans-serif; color: #404040; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .uc-tab:hover { transform: translateY(-2px); border-color: #e5533d; }
+  .uc-tab.is-on { background: #e5533d; border-color: #e5533d; color: #fff; }
+  .uc-panel { display: none; }
+  .uc-panel.is-on { display: block; animation: uc-in .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes uc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .uc-ex { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #e5533d; }
+  .uc-when { margin: 0 0 16px; font-size: 20px; line-height: 29px; font-weight: 600; color: #000; }
+  .uc-cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; align-items: start; padding: 20px; border: 1px solid #d8dbdf; border-radius: 8px; background: #fff; }
+  .uc-cols .lab { margin: 0 0 8px; font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6a7282; }
+  .uc-cols .onb-dec-seen { margin: 0; }
+  .uc-pairs { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; }
+  .uc-ph { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 700; color: #000; }
+  .uc-ph b { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #e5533d; color: #fff; font-size: 12px; }
+  .uc-pg { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+  .uc-pg.solo { grid-template-columns: minmax(0,1fr); max-width: 560px; }
+  .uc-side { position: relative; margin: 0; padding: 12px; border-radius: 8px; border: 1px solid #d8dbdf; background: #fff; }
+  .uc-side.then { background: #fafafa; }
+  .uc-side.now { border-color: #f9c5bd; box-shadow: var(--shadow-card); }
+  .uc-tag { display: inline-block; height: 22px; padding: 0 8px; margin-bottom: 10px; border-radius: 4px; font-size: 11px; line-height: 22px; font-weight: 700; letter-spacing: .04em; }
+  .uc-side.then .uc-tag { background: #fee2e2; color: #9a1a1a; }
+  .uc-side.now .uc-tag { background: #e2f6e2; color: #255627; }
+  .uc-side img { display: block; width: 100%; max-height: 420px; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid #eceef1; background: #fff; }
+  .uc-side figcaption { margin-top: 10px; font-size: 13px; line-height: 20px; color: #404040; }
+  .uc-none { display: flex; align-items: center; justify-content: center; height: 96px; border: 2px dashed #d8dbdf; border-radius: 6px; font-size: 13px; font-weight: 600; color: #6a7282; }
+  @media (max-width: 900px) { .uc-cols, .uc-pg { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rp-pin { animation: none; } .uc-panel.is-on { animation: none; } }
+
+  /* ---------- emoji micro-interactions ---------- */
+  @keyframes emo-pop { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.25) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes emo-wiggle { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-18deg) scale(1.15); } 40% { transform: rotate(14deg) scale(1.15); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+  @keyframes emo-wave { 0%,60%,100% { transform: rotate(0deg); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes emo-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes emo-bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-6px) scale(1.2); } 65% { transform: translateY(1px) scale(.95); } }
+  @keyframes emo-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes emo-fly { 0% { transform: translate(-50%,-50%) scale(.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; } }
+  .emo-sticker { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; border: 0; border-radius: 16px; background: var(--doiq-primary-50); cursor: pointer; transform: scale(0); opacity: 0; transition: background-color .2s ease; }
+  .emo-sticker.on-dark { background: rgba(244,164,151,0.16); }
+  [data-fade-done="1"] .emo-sticker, .emo-sticker.now { animation: emo-pop .7s cubic-bezier(.34,1.56,.64,1) .25s forwards; }
+  .emo-sticker:hover { background: var(--doiq-primary-100); }
+  .emo-sticker.on-dark:hover { background: rgba(244,164,151,0.28); }
+  .emo-sticker:hover > span, h2:hover .emo-sticker > span { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-wave { display: inline-block; transform-origin: 70% 80%; animation: emo-wave 2.2s ease .6s 2; }
+  h1:hover .emo-wave, .emo-hov:hover .emo-wave { animation: emo-wave 1.2s ease infinite; }
+  .emo-float { display: inline-block; animation: emo-float 3.2s ease-in-out infinite; }
+  .emo-li { display: inline-block; width: 20px; flex-shrink: 0; font-size: 14px; line-height: 24px; text-align: center; }
+  .emo-row { transition: transform .25s ease; }
+  .emo-row:hover { transform: translateX(4px); }
+  .emo-row:hover .emo-li, .emo-hov:hover .emo-li { animation: emo-bounce .5s ease; }
+  .emo-hov:hover .emo-wig { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-chip { display: inline-block; margin-right: 4px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  button:hover .emo-chip { transform: scale(1.35) rotate(-12deg); }
+  .emo-nudge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-primary:hover .emo-nudge { transform: translateX(6px) rotate(-10deg) scale(1.2); }
+  .btn-secondary:hover .emo-nudge { transform: translateX(-6px) rotate(10deg) scale(1.2); }
+  .emo-peek-wrap { position: relative; }
+  .emo-peek { position: absolute; right: 16px; bottom: -8px; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(24px) rotate(-12deg); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; z-index: 3; }
+  .emo-peek-wrap:hover .emo-peek { opacity: 1; transform: translateY(-20px) rotate(8deg); }
+  .emo-card { position: absolute; top: -14px; right: 20px; z-index: 3; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(10px) scale(.4) rotate(-20deg); transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+  .emo-card-host:hover .emo-card, .emo-card-host:focus-visible .emo-card { opacity: 1; transform: translateY(0) scale(1) rotate(10deg); }
+  .emo-heart { display: inline-block; animation: emo-beat 1.6s ease infinite; }
+  .emo-burst { position: fixed; z-index: 80; pointer-events: none; font-size: 24px; line-height: 1; animation: emo-fly .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .scroll-rail { position: fixed; top: 58px; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+  .scroll-fill { height: 100%; width: 0; background: var(--doiq-primary-600); border-radius: 0 4px 4px 0; }
+  .scroll-rocket { position: absolute; top: -9px; left: 0; font-size: 16px; line-height: 1; transform: translateX(-50%) rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .emo-sticker, [data-fade-done="1"] .emo-sticker { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .emo-wave, .emo-float, .emo-heart, .emo-burst { animation: none !important; }
+    .emo-row:hover { transform: none; }
+  }
+
+  /* ---------- funky case-study layout ---------- */
+  @keyframes cs-spin { to { transform: rotate(360deg); } }
+  @keyframes cs-drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(-14px,12px) rotate(10deg); } }
+  @keyframes cs-band { to { transform: translateX(-50%); } }
+  .cs-tile { position: relative; overflow: hidden; width: calc(100% - 2 * clamp(12px,3vw,32px)); max-width: 1040px; margin: 16px auto; border-radius: 16px; padding: clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) !important; }
+  .cs-white { background: #ffffff; border: 1px solid #d8dbdf; }
+  .cs-lilac { background: #fdecea; border: 1px solid #f9c5bd; }
+  .cs-amber { background: #fff9eb; border: 1px solid #feda89; }
+  .cs-mint { background: #f2fbf2; border: 1px solid #c6ecc6; }
+  .cs-dark { background: #171717; border: 1px solid #171717; }
+  .cs-chapter { position: absolute; top: 20px; left: clamp(20px,5vw,64px); z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 36px; background: #171717; color: #ffffff; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .06em; transform: rotate(var(--r, -3deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-dark .cs-chapter { background: #ffffff; color: #171717; }
+  .cs-tile:hover .cs-chapter { transform: rotate(calc(var(--r, -3deg) * -1.6)) scale(1.06); }
+  .cs-ghost { position: absolute; right: 24px; top: 16px; z-index: 1; font-size: 88px; line-height: 1; opacity: .16; pointer-events: none; animation: cs-drift 8s ease-in-out infinite; }
+  .cs-tile > *:not(.cs-ghost):not(.cs-chapter) { position: relative; z-index: 2; }
+  .cs-tile > div[style*="position:absolute"] { position: absolute !important; z-index: 1 !important; }
+  .cs-box { background: #ffffff; border-radius: 8px; }
+  .cs-dark .cs-box { background: rgba(255,255,255,0.04); }
+  .cs-ring { position: absolute; right: clamp(24px,7vw,112px); top: 50%; width: 180px; height: 180px; transform: translateY(-40%); z-index: 2; pointer-events: none; }
+  .cs-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cs-spin 20s linear infinite; }
+  .cs-ring-core { position: absolute; inset: 38px; border-radius: 50%; background: var(--doiq-primary-600); display: flex; align-items: center; justify-content: center; font-size: 48px; line-height: 1; }
+  .cs-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cs-meta-tile { min-width: 140px; padding: 12px 16px; border-radius: 16px; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-meta-tile:hover { transform: rotate(calc(var(--r, 0deg) * -1.5)) scale(1.04); }
+  .cs-meta-tile p { margin: 0; }
+  .cs-meta-tile .k { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .cs-meta-tile .v { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .cs-band { position: relative; z-index: 3; margin: -12px -24px 8px; padding: 12px 0; background: var(--doiq-primary-600); color: #ffffff; transform: rotate(-1.5deg); overflow: hidden; }
+  .cs-band-track { display: flex; gap: 28px; width: max-content; white-space: nowrap; animation: cs-band 30s linear infinite; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: lowercase; }
+  .cs-band:hover .cs-band-track { animation-play-state: paused; }
+  @media (max-width: 1024px) { .cs-ring { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-ring svg, .cs-ghost, .cs-band-track { animation: none !important; }
+    .cs-band { overflow-x: auto; }
+  }
+
+  /* ---------- book contents hero ---------- */
+  .bk-book { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: #ffffff; border: 1px solid #d8dbdf; border-radius: 4px 8px 8px 4px; box-shadow: 4px 4px 0 -1px #ffffff, 4px 4px 0 0 #d8dbdf, 8px 8px 0 -1px #ffffff, 8px 8px 0 0 #d8dbdf, 0 24px 48px rgba(0,0,0,.06); }
+  .bk-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #d8dbdf; }
+  .bk-book::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; background: rgba(23,23,23,.025); pointer-events: none; }
+  .bk-page { position: relative; padding: 48px 48px 64px; min-width: 0; }
+  .bk-left { display: flex; flex-direction: column; }
+  .bk-folio { position: absolute; bottom: 20px; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .08em; }
+  .bk-left .bk-folio { left: 48px; } .bk-right .bk-folio { right: 48px; }
+  .bk-left h1 { font-size: 44px !important; line-height: 52px !important; }
+  .bk-colo { margin-top: auto; padding-top: 32px; }
+  .bk-colo-h { margin: 0 0 8px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e5533d; }
+  .bk-colo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border-top: 1px solid #171717; }
+  .bk-colo dt, .bk-colo dd { margin: 0; padding: 8px 0; border-bottom: 1px dashed #b5bac4; font-size: 14px; line-height: 22px; }
+  .bk-colo dt { font-weight: 600; color: var(--text-tertiary); }
+  .bk-colo dd { font-weight: 600; color: #171717; text-align: right; padding-left: 16px; }
+  .bk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid #171717; }
+  .bk-ch h2 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 800; color: #000; }
+  .bk-ch span { font-family: var(--font-bn); font-size: 18px; color: #e5533d; }
+  .bk-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .bk-toc a { display: grid; grid-template-columns: 36px auto minmax(16px,1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; color: #171717; border-radius: 4px; transition: color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover { color: #c43d29; transform: translateX(6px); }
+  .bk-n { font-size: 13px; font-weight: 800; color: #e5533d; font-variant-numeric: tabular-nums; }
+  .bk-t { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .bk-t i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover .bk-t i { transform: rotate(-14deg) scale(1.25); }
+  .bk-dots { border-bottom: 2px dotted #b5bac4; transform: translateY(-4px); }
+  .bk-p { font-size: 14px; font-weight: 600; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .bk-toc li.pro .bk-n { color: #6a7282; }
+  .bk-toc li.pro .bk-t { font-style: italic; font-weight: 500; }
+  section.bk-hero .cs-ring { display: none !important; }
+  section.cs-tile[id^="ch-"] { scroll-margin-top: 72px; }
+  @media (max-width: 900px) {
+    .bk-book { grid-template-columns: 1fr; }
+    .bk-book::before, .bk-book::after { display: none; }
+    .bk-right { border-top: 1px dashed #b5bac4; }
+    .bk-page { padding: 32px 24px 56px; }
+    .bk-left .bk-folio { left: 24px; } .bk-right .bk-folio { right: 24px; }
+    .bk-left h1 { font-size: 36px !important; line-height: 44px !important; }
+  }
+  .nav-kebab { display: none; }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .nav-kebab { display: flex !important; }
+    .footer-nav-section { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="index.html" data-hover="" style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <ul class="nav-links" style="display:flex;gap:32px;align-items:center;list-style:none;margin:0;padding:0">
+      <li><a href="index.html#about" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">About</a></li>
+      <li><a href="index.html#work" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Work</a></li>
+      <li><a href="index.html#testimonials" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Praise</a></li>
+      <li><a href="resume.html" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Resume</a></li>
+      <li><a href="index.html#contact" class="btn-primary" style="display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:14px;line-height:24px;font-weight:600" data-hover="">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-kebab" onClick="{{ toggleMenu }}" aria-label="Menu" style="align-items:center;justify-content:center;width:36px;height:36px;background:var(--bg-surface);border:1px solid var(--border-card);border-radius:8px;cursor:pointer;color:var(--text-primary)">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="60" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="128" cy="196" r="16"/></svg>
+    </button>
+  </nav>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:58px;left:0;right:0;z-index:39;background:var(--bg-surface);box-shadow:var(--shadow-topbar);display:flex;flex-direction:column;padding:8px 16px 16px">
+      <a href="index.html#about" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">About</a>
+      <a href="index.html#work" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Work</a>
+      <a href="index.html#testimonials" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Praise</a>
+      <a href="resume.html" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Resume</a>
+      <a href="index.html#contact" onClick="{{ closeMenu }}" class="btn-primary" style="margin-top:16px;display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">Contact</a>
+    </div>
+  </sc-if>
+  <div class="scroll-rail" aria-hidden="true"><div ref="{{ railRef }}" class="scroll-fill"></div><span ref="{{ rocketRef }}" class="scroll-rocket">🚀</span></div>
+
+
+  
+  <section class="bk-hero" style="position:relative;padding:clamp(112px,16vh,160px) clamp(16px,4vw,48px) 88px;border-bottom:1px solid #d8dbdf;overflow:hidden">
+    <div class="cs-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="csCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-size="12" font-weight="700" letter-spacing="3" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#csCircle">TEST REPORTING ✦ CASE STUDY ✦ </textPath></text></svg><div class="cs-ring-core">📊</div></div>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="রিপোর্ট" style="position:relative;display:block;font-family:var(--font-bn);font-size:14vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">রিপোর্ট</span>
+    </div>
+    <div style="position:relative;z-index:2"><div class="bk-book">
+      <div class="bk-page bk-left">
+      <span style="font-size:12px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:20px">doselect (Naukri ecosystem) // a monday-morning story <span class="emo-float" aria-hidden="true">📋</span></span>
+      <h1 style="font-weight:800;font-size:48px;line-height:57.6px;color:var(--text-heading);margin:0 0 8px">test listing &amp; reports<span style="color:#e5533d">.</span> <span class="emo-wave" aria-hidden="true">📊</span></h1>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:18px;color:#6a7282;margin-bottom:24px">
+        <span data-text="পরীক্ষার রিপোর্ট" style="position:relative;display:inline-block;font-family:var(--font-bn)" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.2s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.2s steps(1) infinite">পরীক্ষার রিপোর্ট</span>
+        <span style="font-size:.5em;letter-spacing:.06em;text-transform:uppercase;opacity:.6">Test reporting</span>
+      </span>
+      <p style="font-size:18px;line-height:29px;color:var(--text-secondary);margin:8px 0 0">A recruiter opens DoSelect with three questions. The old product made them dig for every answer — this is the story of answering each one on the first screen.</p>
+    
+      <div class="bk-colo"><p class="bk-colo-h">Colophon</p><dl><dt>Role</dt><dd>Lead UX Designer</dd><dt>Company</dt><dd>Naukri.com / DoSelect</dd><dt>Scope</dt><dd>Tests list · Test report · Candidate report</dd><dt>Inputs</dt><dd>Usage data · UX audit · Prototype</dd></dl></div><span class="bk-folio">i</span></div>
+      <nav class="bk-page bk-right" aria-label="Contents"><div class="bk-ch"><h2>Contents</h2><span>সূচিপত্র</span></div><ol class="bk-toc"><li class=""><a href="#ch-01" data-hover=""><span class="bk-n">01</span><span class="bk-t">what does a recruiter’s monday look like <i aria-hidden="true">☕</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">3</span></a></li><li class=""><a href="#ch-02" data-hover=""><span class="bk-n">02</span><span class="bk-t">what story did the numbers tell <i aria-hidden="true">🔢</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">4</span></a></li><li class=""><a href="#ch-03" data-hover=""><span class="bk-n">03</span><span class="bk-t">what was on the audit wall <i aria-hidden="true">🕵️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">5</span></a></li><li class=""><a href="#ch-04" data-hover=""><span class="bk-n">04</span><span class="bk-t">which of my tests needs me <i aria-hidden="true">🗂️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">6</span></a></li><li class=""><a href="#ch-05" data-hover=""><span class="bk-n">05</span><span class="bk-t">how is this test going <i aria-hidden="true">📈</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">7</span></a></li><li class=""><a href="#ch-06" data-hover=""><span class="bk-n">06</span><span class="bk-t">can I trust this candidate <i aria-hidden="true">🛡️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">8</span></a></li><li class=""><a href="#ch-07" data-hover=""><span class="bk-n">07</span><span class="bk-t">one report, five kinds of test <i aria-hidden="true">🧩</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">9</span></a></li><li class=""><a href="#ch-08" data-hover=""><span class="bk-n">08</span><span class="bk-t">what does the whole answer look like <i aria-hidden="true">🎬</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">12</span></a></li><li class=""><a href="#ch-09" data-hover=""><span class="bk-n">09</span><span class="bk-t">how does the same monday look after <i aria-hidden="true">🌤️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">13</span></a></li></ol><span class="bk-folio">ii</span></nav>
+    </div>
+  </div>
+  </section>
+
+  <div class="cs-band" aria-label="Topics: tests list, test report, candidate report, proctoring verdict, usage data, ux audit"><div class="cs-band-track"><span style="display:contents"><span>tests list</span><span aria-hidden="true">✦</span><span>test report</span><span aria-hidden="true">✦</span><span>candidate report</span><span aria-hidden="true">✦</span><span>proctoring verdict</span><span aria-hidden="true">✦</span><span>usage data</span><span aria-hidden="true">✦</span><span>ux audit</span><span aria-hidden="true">✦</span></span><span aria-hidden="true" style="display:contents"><span>tests list</span><span aria-hidden="true">✦</span><span>test report</span><span aria-hidden="true">✦</span><span>candidate report</span><span aria-hidden="true">✦</span><span>proctoring verdict</span><span aria-hidden="true">✦</span><span>usage data</span><span aria-hidden="true">✦</span><span>ux audit</span><span aria-hidden="true">✦</span></span></div></div>
+
+  <section id="ch-01" class="cs-tile cs-white" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 01</span><span class="cs-ghost" aria-hidden="true">☕</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সোমবার" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সোমবার</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what does a recruiter’s monday look like<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="☕" aria-label="Celebrate: what does a recruiter’s monday look like"><span aria-hidden="true">☕</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">সোমবার</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">the setting</span></span>
+
+      <p class="onb-p">Tests are created once. After that, recruiters live in two places — the tests list and the reports — and every visit starts with the same three questions.</p>
+      <div class="rp-browser"><div class="rp-bar"><i></i><i></i><i></i><span>app.doselect.com/tests</span></div><video class="" src="assets/rep/list-flow.mp4" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video></div>
+    </div>
+  </section>
+
+  <section id="ch-02" class="cs-tile cs-lilac" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 02</span><span class="cs-ghost" aria-hidden="true">🔢</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="তথ্য" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">তথ্য</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what story did the numbers tell<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🔢" aria-label="Celebrate: what story did the numbers tell"><span aria-hidden="true">🔢</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">তথ্য</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">usage data</span></span>
+
+      <p class="onb-p">Before redrawing a single screen, I followed the candidates through the usage data.</p>
+      <div class="rp-nums"><div class="rp-num"><span class="big">30,462</span><div><p>candidates were invited to a test.</p><span class="bar"><i style="width:100.0%"></i></span></div></div><div class="rp-num"><span class="big">22,533</span><div><p>actually showed up — so 1 in 4 never did.</p><span class="bar"><i style="width:74.0%"></i></span></div></div><div class="rp-num"><span class="big">21,726</span><div><p>were watched by proctoring the whole way through.</p><span class="bar"><i style="width:71.3%"></i></span></div></div><div class="rp-num"><span class="big">4,592</span><div><p>came out with a <b>Severe</b> verdict — someone has to look at each one.</p><span class="bar"><i style="width:15.1%"></i></span></div></div></div>
+      <div class="rp-aside">
+        <div><p class="rp-asideh">What recruiters switch on</p><ul class="rp-chk"><li><span>Advanced proctoring</span><b>86% of proctored tests</b></li><li><span>Plagiarism check</span><b>34% of coding tests</b></li><li><span>Audio proctoring</span><b>18% of tests</b></li><li><span>ID verification</span><b>5% of tests</b></li></ul></div>
+        <p class="rp-moral">So the plot was clear: <b>almost every report carries proctoring evidence</b>, and one in five needs a closer look. Webcam evidence earns space on every report; the niche checks can wait one click away.</p>
+      </div>
+      <p class="onb-note"><span class="onb-src">Usage data</span> Tests, invites, attempts, verdicts and proctoring settings across the platform.</p>
+    </div>
+  </section>
+
+  <section id="ch-03" class="cs-tile cs-amber" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 03</span><span class="cs-ghost" aria-hidden="true">🕵️</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="পুরনো" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">পুরনো</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what was on the audit wall<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🕵️" aria-label="Celebrate: what was on the audit wall"><span aria-hidden="true">🕵️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">পুরনো</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">the audit</span></span>
+
+      <p class="onb-p">I walked the live tests list and candidate report screen by screen and pinned every point of friction. Fourteen notes, three clusters.</p>
+      <div class="rp-wall"><div class="rp-col"><p class="rp-colh">Tests list</p><p class="rp-note" style="--r:-2deg"><span>#1.1</span>“Create new test” lives inside the search bar</p><p class="rp-note" style="--r:1.5deg"><span>#1.2</span>Points and problem counts — clutter, not meaning</p><p class="rp-note" style="--r:-1deg"><span>#1.3</span>“10 candidates”: invited or finished?</p><p class="rp-note" style="--r:2deg"><span>#1.4</span>A status dot nobody can read</p><p class="rp-note" style="--r:-1.5deg"><span>#1.5</span>Skills being tested aren’t shown</p></div><div class="rp-col"><p class="rp-colh">Candidate report</p><p class="rp-note" style="--r:-2deg"><span>#2.1</span>6,000px for one candidate</p><p class="rp-note" style="--r:1.5deg"><span>#2.2</span>Score, verdict and identity scattered</p><p class="rp-note" style="--r:-1deg"><span>#2.3</span>No reason given for pass or fail</p><p class="rp-note" style="--r:2deg"><span>#2.4</span>Proctoring = four counts and a link</p><p class="rp-note" style="--r:-1.5deg"><span>#2.5</span>Video and event log on different screens</p></div><div class="rp-col"><p class="rp-colh">Getting around</p><p class="rp-note" style="--r:-2deg"><span>#3.1</span>Each report is a new page</p><p class="rp-note" style="--r:1.5deg"><span>#3.2</span>No “next candidate”</p><p class="rp-note" style="--r:-1deg"><span>#3.3</span>Clone sends you elsewhere</p><p class="rp-note" style="--r:2deg"><span>#3.4</span>Back loses your place</p></div></div>
+    </div>
+  </section>
+
+  <section id="ch-04" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 04</span><span class="cs-ghost" aria-hidden="true">🗂️</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রশ্ন" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রশ্ন</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+<div class="rp-q" id="q1"><span class="rp-qn">Q1</span><div>      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">which of my tests needs me<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🗂️" aria-label="Celebrate: which of my tests needs me"><span aria-hidden="true">🗂️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রশ্ন ১</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">question one</span></span>
+</div></div>
+      <p class="onb-p">Recruiters arrive with a short list in their head. The old list made them decode icons and points to find it. Drag to compare.</p>
+      <div class="cmp" style="--pos:50%" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Then and now: the tests list. Drag or use the arrow keys to compare.">
+      <img class="cmp-a" src="assets/rep/n-list-full.jpg" alt="Now: the tests list" loading="lazy" draggable="false" />
+      <div class="cmp-b"><img src="assets/rep/old-list-full.jpg" alt="Then: the tests list" loading="lazy" draggable="false" /></div>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,0,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span></span>
+      <span class="cmp-tag then">Then · icons, points, a bare count</span><span class="cmp-tag now">Now · outcomes per test</span>
+      <span class="cmp-hint" aria-hidden="true">Drag to compare</span>
+    </div><ol class="rp-calls"><li><span class="n">01</span><div><p class="t">Show outcomes, not points</p><p class="d">Each row reads “90 of 500 completed”, then Passed and Good matches. Points and problem counts are gone; a Skills chip says what the test checks.</p><p class="ev"><span class="rp-tag data">Data</span> 1 in 4 invites never attempted <span class="rp-tag aud">Audit</span> 1.2 · 1.3 · 1.4</p></div></li><li><span class="n">02</span><div><p class="t">Say what a test is</p><p class="d">Status as a word — Active, Draft, Expired, Ready to use — and type chips with counts across the top.</p><p class="ev"><span class="rp-tag aud">Audit</span> 2.4 status dot</p></div></li><li><span class="n">03</span><div><p class="t">One primary action, two row actions</p><p class="d">“Create new test” moves to the header. Rows keep just Report and Clone; Edit appears only on drafts.</p><p class="ev"><span class="rp-tag aud">Audit</span> 1.1 · 2.1 · 2.2 · 2.3</p></div></li></ol>
+    </div>
+  </section>
+
+  <section id="ch-05" class="cs-tile cs-white" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 05</span><span class="cs-ghost" aria-hidden="true">📈</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রশ্ন" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রশ্ন</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+<div class="rp-q" id="q2"><span class="rp-qn">Q2</span><div>      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">how is this test going<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="📈" aria-label="Celebrate: how is this test going"><span aria-hidden="true">📈</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রশ্ন ২</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">question two</span></span>
+</div></div>
+      <p class="onb-p">There was no test-level view before — the only way to understand a test was to open candidates one at a time.</p>
+      <figure class="rp-shot"><img src="assets/rep/n-report.jpg" alt="Test report with funnel and candidate table" loading="lazy" /><span class="rp-pin" style="left:41%;top:29%">1</span><span class="rp-pin" style="left:91%;top:36%">2</span><span class="rp-pin" style="left:70%;top:42.5%">3</span><span class="rp-pin" style="left:62%;top:49%">4</span></figure><ol class="rp-calls four"><li><span class="n">01</span><div><p class="t">A funnel on top</p><p class="d">Invited → Started → Completed → Passed → Good matches. Drop-off is the first thing you see.</p><p class="ev"><span class="rp-tag data">Data</span> 30,462 → 22,533</p></div></li><li><span class="n">02</span><div><p class="t">Search and filters right under it</p><p class="d">Find a person or narrow by match, result or proctoring.</p><p class="ev"><span class="rp-tag goal">Goal</span> stay in flow</p></div></li><li><span class="n">03</span><div><p class="t">The fix next to the problem</p><p class="d">Re-send and Extend time sit above the list, with an AI nudge for who to chase.</p><p class="ev"><span class="rp-tag data">Data</span> 26% never attempted</p></div></li><li><span class="n">04</span><div><p class="t">A table you can decide from</p><p class="d">Match, score, result and the proctoring verdict in every row.</p><p class="ev"><span class="rp-tag data">Data</span> 21% Severe</p></div></li></ol>
+    </div>
+  </section>
+
+  <section id="ch-06" class="cs-tile cs-lilac" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 06</span><span class="cs-ghost" aria-hidden="true">🛡️</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রশ্ন" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রশ্ন</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+<div class="rp-q" id="q3"><span class="rp-qn">Q3</span><div>      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">can I trust this candidate<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🛡️" aria-label="Celebrate: can I trust this candidate"><span aria-hidden="true">🛡️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রশ্ন ৩</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">question three</span></span>
+</div></div>
+      <p class="onb-p">This is where recruiters spend their time — and where the old report was a 6,000px scroll.</p>
+      <div class="cmp" style="--pos:50%" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Then and now: the candidate report. Drag or use the arrow keys to compare.">
+      <img class="cmp-a" src="assets/rep/n-cand-full.jpg" alt="Now: the candidate report" loading="lazy" draggable="false" />
+      <div class="cmp-b"><img src="assets/rep/old-overview-full.jpg" alt="Then: the candidate report" loading="lazy" draggable="false" /></div>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,0,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span></span>
+      <span class="cmp-tag then">Then · a full page</span><span class="cmp-tag now">Now · a panel over the list</span>
+      <span class="cmp-hint" aria-hidden="true">Drag to compare</span>
+    </div><ol class="rp-calls"><li><span class="n">01</span><div><p class="t">Open candidates in a panel</p><p class="d">The list stays behind; previous and next move through candidates without a page load.</p><p class="ev"><span class="rp-tag aud">Audit</span> moving around</p></div></li><li><span class="n">02</span><div><p class="t">Put the decision on top</p><p class="d">Score ring, Passed, rank, time taken and the proctoring verdict in one glance.</p><p class="ev"><span class="rp-tag aud">Audit</span> 1.1 identity</p></div></li><li><span class="n">03</span><div><p class="t">Let the AI explain itself</p><p class="d">“Our AI’s take” says why in plain words, lists top skills and flags anything that needs validation.</p><p class="ev"><span class="rp-tag aud">Audit</span> 1.2 · 1.3 transparency</p></div></li></ol><p class="rp-sub">Then, the evidence — drag each to compare</p><div class="rp-evs"><div class="rp-ev"><div class="rp-evt"><p class="rp-evh">Proctoring</p><p class="d">One verdict, details on demand: identity, navigation, plagiarism, audio and webcam, with flagged rows called out.</p><p class="ev"><span class="rp-tag data">Data</span> 96% proctored · 21% Severe</p></div><div class="cmp" style="--pos:50%" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Then and now: Proctoring. Drag or use the arrow keys to compare.">
+      <img class="cmp-a" src="assets/rep/n-proct-full.jpg" alt="Now: Proctoring" loading="lazy" draggable="false" />
+      <div class="cmp-b"><img src="assets/rep/old-proctor-full.jpg" alt="Then: Proctoring" loading="lazy" draggable="false" /></div>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,0,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span></span>
+      <span class="cmp-tag then">Then · four counts</span><span class="cmp-tag now">Now · a verdict with grouped evidence</span>
+      <span class="cmp-hint" aria-hidden="true">Drag to compare</span>
+    </div></div><div class="rp-ev"><div class="rp-evt"><p class="rp-evh">Solutions</p><p class="d">An accepted / rejected bar, problems grouped by skill, plagiarism inline next to each answer.</p><p class="ev"><span class="rp-tag data">Data</span> plagiarism on 34% of coding tests</p></div><div class="cmp" style="--pos:50%" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Then and now: Solutions. Drag or use the arrow keys to compare.">
+      <img class="cmp-a" src="assets/rep/n-sol-full.jpg" alt="Now: Solutions" loading="lazy" draggable="false" />
+      <div class="cmp-b"><img src="assets/rep/old-solutions-full.jpg" alt="Then: Solutions" loading="lazy" draggable="false" /></div>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,0,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span></span>
+      <span class="cmp-tag then">Then · one long table</span><span class="cmp-tag now">Now · grouped by skill</span>
+      <span class="cmp-hint" aria-hidden="true">Drag to compare</span>
+    </div></div><div class="rp-ev"><div class="rp-evt"><p class="rp-evh">Video</p><p class="d">Violations marked on the video, candidate and screen recordings as tabs, the activity log right below.</p><p class="ev"><span class="rp-tag data">Data</span> 86% Advanced proctoring</p></div><div class="cmp" style="--pos:50%" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Then and now: Video. Drag or use the arrow keys to compare.">
+      <img class="cmp-a" src="assets/rep/n-video-full.jpg" alt="Now: Video" loading="lazy" draggable="false" />
+      <div class="cmp-b"><img src="assets/rep/old-timeline-full.jpg" alt="Then: Video" loading="lazy" draggable="false" /></div>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,0,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span></span>
+      <span class="cmp-tag then">Then · a separate log</span><span class="cmp-tag now">Now · markers on the timeline</span>
+      <span class="cmp-hint" aria-hidden="true">Drag to compare</span>
+    </div></div></div>
+    </div>
+  </section>
+
+  <section id="ch-07" class="cs-tile cs-amber" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 07</span><span class="cs-ghost" aria-hidden="true">🧩</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রকার" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রকার</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">one report, five kinds of test<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧩" aria-label="Celebrate: one report, five kinds of test"><span aria-hidden="true">🧩</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রকার</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">use cases</span></span>
+
+      <p class="onb-p">The old candidate report drew the same skeleton for every test, so language tests showed empty coding blocks and tests without a JD looked identical to ones with one. The new report keeps one frame and swaps in only the areas each test can fill.</p>
+      <div class="uc-tw"><table class="uc-mx"><thead><tr><th>Report area</th><th><span>💼</span>Role-based · with JD</th><th><span>💻</span>Coding test</th><th><span>🎙️</span>SpeechSense test</th><th><span>📄</span>No JD uploaded</th><th><span>🤝</span>Behavioural / non-tech</th></tr></thead><tbody><tr><th>Score &amp; result</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td></tr><tr><th>Grade · CEFR</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>Rank &amp; time taken</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td></tr><tr><th>Proctoring verdict</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td></tr><tr><th>Avg. code quality</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>AI’s take &amp; match</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>Upload-JD prompt</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td></tr><tr><th>Top skills</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td></tr><tr><th>Competency breakdown</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>Needs validation</th><td><b class="y" aria-label="Shown">✓</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>Code + plagiarism in solutions</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr><tr><th>Audio proctoring rows</th><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="y" aria-label="Shown">✓</b></td><td><b class="n" aria-label="Not shown">—</b></td><td><b class="n" aria-label="Not shown">—</b></td></tr></tbody></table></div>
+      <p style="margin:12px 0 40px;font-size:12px;line-height:22px;color:var(--text-tertiary)">✓ shown · — not shown. Proctoring rows for ID and audio also appear only when the recruiter switched those checks on. “Then” images are parts of a live production report.</p>
+      <div class="uc" data-uc=""><div class="uc-tabs" role="group" aria-label="Choose a kind of test"><button type="button" class="uc-tab is-on" data-uc-go="0" aria-pressed="true"><span>💼</span>Role-based · with JD</button><button type="button" class="uc-tab" data-uc-go="1" aria-pressed="false"><span>💻</span>Coding test</button><button type="button" class="uc-tab" data-uc-go="2" aria-pressed="false"><span>🎙️</span>SpeechSense test</button><button type="button" class="uc-tab" data-uc-go="3" aria-pressed="false"><span>📄</span>No JD uploaded</button><button type="button" class="uc-tab" data-uc-go="4" aria-pressed="false"><span>🤝</span>Behavioural / non-tech</button></div><div class="uc-panel is-on" data-uc-i="0"><div class="uc-head"><p class="uc-ex">Example · Inside Sales Associate</p><p class="uc-when">The default: a role test with a JD, so the AI can judge fit.</p></div><div class="uc-cols"><div><p class="lab">What the report shows</p><ul class="onb-pts"><li>Score, result, rank, time and proctoring verdict up top</li><li>“Our AI’s take” with a Good / Average / Poor match</li><li>Top skills with scores</li><li>Needs validation — only if results look inconsistent</li></ul></div><div class="onb-dec-seen"><p class="lab">What the old report did</p><ul><li>One long page for every candidate, same layout for every test</li><li>Score as “35.0 / 610 (5.7%) · based on latest score”</li><li>Proficiency bars with no takeaway</li></ul></div><div><p class="lab">Why</p><ul class="onb-pts why"><li>Most reviews end at the top card — so score, verdict and fit sit there</li><li>Audit 1.2 · 1.3: the verdict had to explain itself</li></ul></div></div><div class="uc-pairs"><div class="uc-pair"><p class="uc-ph"><b>01</b>The top of the report</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-hero.jpg" alt="Then: Nine stats in a grid; the verdict sits among them and there’s no rank" loading="lazy" /><figcaption>Nine stats in a grid; the verdict sits among them and there’s no rank</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/rl-top.jpg" alt="Now: Score with its result, then rank, time taken and the proctoring verdict" loading="lazy" /><figcaption>Score with its result, then rank, time taken and the proctoring verdict</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>02</b>Performance insights → the AI’s take</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-insights.jpg" alt="Then: Ten identical 100% bars and 40 tags with no takeaway" loading="lazy" /><figcaption>Ten identical 100% bars and 40 tags with no takeaway</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/rl-ai.jpg" alt="Now: A written verdict, a match label, top skills and what needs a second look" loading="lazy" /><figcaption>A written verdict, a match label, top skills and what needs a second look</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>03</b>Everything below</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-empty.jpg" alt="Then: Sections rendered even with nothing in them" loading="lazy" /><figcaption>Sections rendered even with nothing in them</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/rl-rest.jpg" alt="Now: Four sections, collapsed until you need them" loading="lazy" /><figcaption>Four sections, collapsed until you need them</figcaption></figure></div></div></div></div><div class="uc-panel" data-uc-i="1"><div class="uc-head"><p class="uc-ex">Example · Full Stack Developer</p><p class="uc-when">Tests with coding questions add evidence about how the code was written.</p></div><div class="uc-cols"><div><p class="lab">What the report shows</p><ul class="onb-pts"><li>An extra header tile: average code quality</li><li>AI take calls out plagiarism in plain words</li><li>Solutions open in place: code, code quality and plagiarism with top matches</li></ul></div><div class="onb-dec-seen"><p class="lab">What the old report did</p><ul><li>Code quality in its own block: “4.8 / 5 avg. code quality” + “Level 1 in Java”</li><li>Plagiarism and the answer on different screens</li></ul></div><div><p class="lab">Why</p><ul class="onb-pts why"><li><span class="rp-tag data">Data</span> 446 of 2,020 tests have coding questions — the tile only appears there</li><li><span class="rp-tag data">Data</span> plagiarism is on for 34% of coding tests, so the match sits next to the code</li></ul></div></div><div class="uc-pairs"><div class="uc-pair"><p class="uc-ph"><b>01</b>Code quality</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-hero.jpg" alt="Then: “0.9 / 5 avg. code quality score” is one of nine equal stats" loading="lazy" /><figcaption>“0.9 / 5 avg. code quality score” is one of nine equal stats</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/fs-kpis.jpg" alt="Now: Avg. code quality becomes a header tile — only on coding tests" loading="lazy" /><figcaption>Avg. code quality becomes a header tile — only on coding tests</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>02</b>Plagiarism in the summary</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-quality.jpg" alt="Then: A generic quality sentence; plagiarism is a separate stat up top" loading="lazy" /><figcaption>A generic quality sentence; plagiarism is a separate stat up top</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/fs-sum.jpg" alt="Now: The AI’s summary names the plagiarism and what to do about it" loading="lazy" /><figcaption>The AI’s summary names the plagiarism and what to do about it</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>03</b>The coding answer</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-coding.jpg" alt="Then: A small icon beside the problem name" loading="lazy" /><figcaption>A small icon beside the problem name</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/fs-sol.jpg" alt="Now: The answer, code quality and the top matching submissions in one place" loading="lazy" /><figcaption>The answer, code quality and the top matching submissions in one place</figcaption></figure></div></div></div></div><div class="uc-panel" data-uc-i="2"><div class="uc-head"><p class="uc-ex">Example · Customer Success Executive</p><p class="uc-when">Spoken-English tests are graded, not scored.</p></div><div class="uc-cols"><div><p class="lab">What the report shows</p><ul class="onb-pts"><li>Grade (CEFR C1 · Proficient user) replaces the score ring</li><li>A CEFR card that says what the level means</li><li>Every competency with a bar and a one-line explanation</li><li>Audio checks — other voices, ambient noise — in proctoring</li></ul></div><div class="onb-dec-seen"><p class="lab">What the old report did</p><ul><li>“Basic User – A1 Breakthrough” plus eight bars</li><li>“Score – 17/100” against bands 0–25 … 76–100 with no meaning attached</li><li>The same coding-style sections underneath, mostly empty</li></ul></div><div><p class="lab">Why</p><ul class="onb-pts why"><li>Language hiring decides on the level, so the grade leads</li><li>A number without a description was being read as a percentage</li><li><span class="rp-tag data">Data</span> audio proctoring on 18% of tests — it appears only where it’s on</li></ul></div></div><div class="uc-pairs"><div class="uc-pair"><p class="uc-ph"><b>01</b>The headline result</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-hero.jpg" alt="Then: Every test opens on a marks score — even a language test" loading="lazy" /><figcaption>Every test opens on a marks score — even a language test</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/cs-top.jpg" alt="Now: Grade C1 · Proficient user replaces the score ring" loading="lazy" /><figcaption>Grade C1 · Proficient user replaces the score ring</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>02</b>What the level means</p><div class="uc-pg solo"><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/cs-cefr.jpg" alt="Now: A CEFR card says what the level means in plain words" loading="lazy" /><figcaption>A CEFR card says what the level means in plain words</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>03</b>Skill by skill</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-insights.jpg" alt="Then: Bars at 100% with no explanation of the number" loading="lazy" /><figcaption>Bars at 100% with no explanation of the number</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/cs-comp.jpg" alt="Now: Each competency with a bar and one line on what the score means" loading="lazy" /><figcaption>Each competency with a bar and one line on what the score means</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>04</b>Audio proctoring</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-proctor.jpg" alt="Then: “2 secs Ambient Noise” as one counter among nine" loading="lazy" /><figcaption>“2 secs Ambient Noise” as one counter among nine</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/cs-audio.jpg" alt="Now: Voice and noise checks grouped and flagged with time" loading="lazy" /><figcaption>Voice and noise checks grouped and flagged with time</figcaption></figure></div></div></div></div><div class="uc-panel" data-uc-i="3"><div class="uc-head"><p class="uc-ex">Example · Python Developer</p><p class="uc-when">When there’s no JD, the AI can’t judge fit — so it doesn’t pretend to.</p></div><div class="uc-cols"><div><p class="lab">What the report shows</p><ul class="onb-pts"><li>Score, rank, time, proctoring (and code quality for coding)</li><li>An inline card: upload a JD to get the AI’s take</li><li>Top skills still shown from scores</li><li>No match label and no “needs validation”</li></ul></div><div class="onb-dec-seen"><p class="lab">What the old report did</p><ul><li>No AI layer at all — the report looked the same with or without a role</li></ul></div><div><p class="lab">Why</p><ul class="onb-pts why"><li>A fit verdict without the role would be a guess</li><li>The empty slot becomes a one-click way to turn the AI on</li></ul></div></div><div class="uc-pairs"><div class="uc-pair"><p class="uc-ph"><b>01</b>When there’s no JD</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-hero.jpg" alt="Then: “The cut-off percentage for this test is not defined” — and no fit signal at all" loading="lazy" /><figcaption>“The cut-off percentage for this test is not defined” — and no fit signal at all</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/py-nudge.jpg" alt="Now: A card that turns the AI on with one upload" loading="lazy" /><figcaption>A card that turns the AI on with one upload</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>02</b>Skills without a JD</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-insights.jpg" alt="Then: Proficiency bars only" loading="lazy" /><figcaption>Proficiency bars only</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/py-skills.jpg" alt="Now: Top skills still come from the scores" loading="lazy" /><figcaption>Top skills still come from the scores</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>03</b>The header</p><div class="uc-pg solo"><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/py-kpis.jpg" alt="Now: Score, rank, time, proctoring and code quality — no match label" loading="lazy" /><figcaption>Score, rank, time, proctoring and code quality — no match label</figcaption></figure></div></div></div></div><div class="uc-panel" data-uc-i="4"><div class="uc-head"><p class="uc-ex">Example · HR Generalist</p><p class="uc-when">Subjective roles are judged on competencies, not on code.</p></div><div class="uc-cols"><div><p class="lab">What the report shows</p><ul class="onb-pts"><li>No code-quality tile — there’s no code</li><li>Top skills are competencies: Labour law, Communication, HR operations</li><li>Same JD nudge when there’s no role description</li></ul></div><div class="onb-dec-seen"><p class="lab">What the old report did</p><ul><li>Technical blocks rendered anyway: “No proficiency data found”, “No activity to show up”</li><li>Problem types and languages listed for a non-coding test</li></ul></div><div><p class="lab">Why</p><ul class="onb-pts why"><li><span class="rp-tag aud">Audit</span> 1.4: subjective roles need skill-based evaluation</li><li>Sections without data are removed, not left empty</li></ul></div></div><div class="uc-pairs"><div class="uc-pair"><p class="uc-ph"><b>01</b>Tiles that fit the test</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-tech.jpg" alt="Then: “Technologies used: Python” shown whatever the test" loading="lazy" /><figcaption>“Technologies used: Python” shown whatever the test</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/hr-kpis.jpg" alt="Now: Rank, time and proctoring — no code-quality tile" loading="lazy" /><figcaption>Rank, time and proctoring — no code-quality tile</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>02</b>Competencies, not code</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-insights.jpg" alt="Then: Aptitude-style proficiency bars" loading="lazy" /><figcaption>Aptitude-style proficiency bars</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><img src="assets/rep/uc/hr-skills.jpg" alt="Now: Top skills are the role’s competencies" loading="lazy" /><figcaption>Top skills are the role’s competencies</figcaption></figure></div></div><div class="uc-pair"><p class="uc-ph"><b>03</b>Empty sections</p><div class="uc-pg"><figure class="uc-side then"><span class="uc-tag">Then</span><img src="assets/rep/uc/old-empty.jpg" alt="Then: “No proficiency data found” · “No activity to show yet”" loading="lazy" /><figcaption>“No proficiency data found” · “No activity to show yet”</figcaption></figure><figure class="uc-side now"><span class="uc-tag">Now</span><div class="uc-none">Not shown</div><figcaption>Removed — no data, no section</figcaption></figure></div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="ch-08" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 08</span><span class="cs-ghost" aria-hidden="true">🎬</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="একটানা" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">একটানা</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what does the whole answer look like<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🎬" aria-label="Celebrate: what does the whole answer look like"><span aria-hidden="true">🎬</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">একটানা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">in one take</span></span>
+
+      <p class="onb-p">Opening a candidate, reading the AI’s take, checking proctoring, solutions and video — then moving to the next one.</p>
+      <div class="rp-browser"><div class="rp-bar"><i></i><i></i><i></i><span>app.doselect.com/tests/inside-sales</span></div><video class="" src="assets/rep/cand-flow.mp4" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video></div>
+    </div>
+  </section>
+
+  <section id="ch-09" class="cs-tile cs-dark" style="position:relative;color:#ffffff;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 09</span><span class="cs-ghost" aria-hidden="true">🌤️</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(255,255,255,0.03);font-weight:700">
+      <span data-text="পরিমাপ" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">পরিমাপ</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;margin:0">how does the same monday look after<span style="color:#f4a497">?</span><button type="button" class="emo-sticker on-dark" data-burst="🌤️" aria-label="Celebrate: how does the same monday look after"><span aria-hidden="true">🌤️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:rgba(255,255,255,.4);margin:8px 0 4px"><span style="font-family:var(--font-bn)">পরিমাপ</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">epilogue</span></span>
+
+      <div class="rp-tw"><table class="rp-t"><thead><tr><th>The job</th><th>Then</th><th>Now</th></tr></thead><tbody><tr><td>Find the test that needs attention</td><td class="b">Decode icons, points and a bare count</td><td class="n">Read “completed of invited” per row</td></tr><tr><td>See how a test is going</td><td class="b">Open candidates one by one</td><td class="n">A funnel at the top of the report</td></tr><tr><td>Decide on a clear candidate</td><td class="b">Scroll a 6,000px page</td><td class="n">Score, verdict and AI summary up top</td></tr><tr><td>Investigate a Severe verdict</td><td class="b">Read counts, then hunt through video and log</td><td class="n">Flagged evidence with markers on the video</td></tr><tr><td>Move to the next candidate</td><td class="b">Back, find the row, open again</td><td class="n">One click on “Next”</td></tr></tbody></table></div>
+      <p class="rp-asideh" style="margin-top:48px;color:#fff">Baselines to measure against</p>
+      <div class="rp-base"><div><b>96.42%</b><span>proctored attempts</span></div><div><b>21.14%</b><span>Severe verdicts to review</span></div><div><b>74%</b><span>attempted of invited</span></div><div><b>33.63%</b><span>coding tests with plagiarism check</span></div></div>
+      <p class="rp-small">From the usage data. Post-launch results will be added here.</p>
+      <div class="rp-quotes"><blockquote>Settings usage tells you what deserves space — and what can wait behind a click.</blockquote><blockquote>A verdict without a reason doesn’t get trusted.</blockquote><blockquote>Keep the list in view, and reviewing becomes a rhythm.</blockquote></div>
+    </div>
+  </section>
+
+  <section class="footer-nav-section" style="padding:64px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div>
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 12px">Back to portfolio</p>
+      <a href="index.html" class="btn-secondary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All work <span class="emo-nudge" aria-hidden="true">👈</span></a>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 4px">Next case study</p>
+      <a href="candidate-onboarding.html" class="btn-primary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600"><span class="emo-nudge" aria-hidden="true">👉</span> Candidate Onboarding<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </section>
+
+  <footer style="padding:24px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <span style="font-weight:700;font-size:14px;color:#171717">Debarashmi Roy</span>
+    <span style="font-size:10px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.1em">Test Reporting · 2026</span>
+  </footer>
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { mobileMenuOpen: false };
+  toggleMenu = () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMenu = () => this.setState({ mobileMenuOpen: false });
+
+  constructor(props) {
+    super(props);
+    this.navRef = React.createRef();
+    this.railRef = React.createRef();
+    this.rocketRef = React.createRef();
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(255,255,255,0.96)" : "transparent";
+      n.style.boxShadow = on ? "0px 3px 6px 0px rgba(0,0,0,0.16)" : "none";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const f = this.railRef.current, r = this.rocketRef.current;
+      if (f) f.style.width = (p * 100) + "%";
+      if (r) { r.style.left = (p * 100) + "%"; r.textContent = p > 0.985 ? "🏁" : "🚀"; r.style.transform = p > 0.985 ? "translateX(-100%)" : "translateX(-50%) rotate(45deg)"; }
+    };
+    window.addEventListener("scroll", this.onProgress, { passive: true });
+    window.addEventListener("resize", this.onProgress, { passive: true });
+    this.onProgress();
+
+    const FUN = ["✨", "🎉", "💜", "🚀", "🤖", "⭐", "🔥"];
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.onBurst = (e) => {
+      const b = e.target.closest && e.target.closest("[data-burst]");
+      if (!b || calm) return;
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement("span");
+        s.className = "emo-burst";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = k % 3 === 0 ? b.dataset.burst : FUN[Math.floor(Math.random() * FUN.length)];
+        const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.5;
+        const dist = 60 + Math.random() * 70;
+        s.style.left = cx + "px";
+        s.style.top = cy + "px";
+        s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(ang) * dist - 30 + "px");
+        s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    };
+    document.addEventListener("click", this.onBurst);
+
+    // ---- new-flow slideshow
+    const ssShow = (root, i) => {
+      const slides = root.querySelectorAll(".onb-ss-slide");
+      const n = slides.length; if (!n) return;
+      const k = ((i % n) + n) % n;
+      root.dataset.ssIdx = String(k);
+      slides.forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-hidden", j === k ? "false" : "true"); });
+      root.querySelectorAll(".onb-ss-cap").forEach((el, j) => el.classList.toggle("is-on", j === k));
+      root.querySelectorAll(".onb-ss-pslide").forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-hidden", j === k ? "false" : "true"); });
+      root.querySelectorAll(".onb-ss-th").forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-current", j === k ? "true" : "false"); });
+      const c = root.querySelector(".onb-ss-count"); if (c) c.textContent = (k + 1) + " / " + n;
+    };
+    this.onSSClick = (e) => {
+      const t = e.target.closest && e.target.closest("[data-ss-step],[data-ss-go]");
+      if (!t) return;
+      const root = t.closest("[data-ss]"); if (!root) return;
+      const cur = Number(root.dataset.ssIdx || 0);
+      ssShow(root, t.dataset.ssGo != null ? Number(t.dataset.ssGo) : cur + Number(t.dataset.ssStep));
+    };
+    this.onSSKey = (e) => {
+      const root = e.target.closest && e.target.closest("[data-ss]");
+      if (!root || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault();
+      ssShow(root, Number(root.dataset.ssIdx || 0) + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    document.addEventListener("click", this.onSSClick);
+    document.addEventListener("keydown", this.onSSKey);
+    const cmpSet = (c, v) => { v = Math.max(0, Math.min(100, v)); c.style.setProperty("--pos", v + "%"); c.setAttribute("aria-valuenow", String(Math.round(v))); c.classList.add("used"); };
+    this.cmpDrag = null;
+    this.onCmpDown = (e) => { const c = e.target.closest && e.target.closest(".cmp"); if (!c) return; e.preventDefault(); this.cmpDrag = c; c.classList.add("drag"); const r = c.getBoundingClientRect(); cmpSet(c, (e.clientX - r.left) / r.width * 100); try { c.setPointerCapture(e.pointerId); } catch (x) {} };
+    this.onCmpMove = (e) => { const c = this.cmpDrag; if (!c) return; const r = c.getBoundingClientRect(); cmpSet(c, (e.clientX - r.left) / r.width * 100); };
+    this.onCmpUp = () => { if (this.cmpDrag) this.cmpDrag.classList.remove("drag"); this.cmpDrag = null; };
+    this.onCmpKey = (e) => { const c = e.target.closest && e.target.closest(".cmp"); if (!c) return; const cur = Number(c.getAttribute("aria-valuenow") || 50); let v = null; if (e.key === "ArrowLeft") v = cur - 5; else if (e.key === "ArrowRight") v = cur + 5; else if (e.key === "Home") v = 0; else if (e.key === "End") v = 100; if (v === null) return; e.preventDefault(); cmpSet(c, v); };
+    document.addEventListener("pointerdown", this.onCmpDown);
+    document.addEventListener("pointermove", this.onCmpMove);
+    document.addEventListener("pointerup", this.onCmpUp);
+    document.addEventListener("pointercancel", this.onCmpUp);
+    document.addEventListener("keydown", this.onCmpKey);
+    this.onUc = (e) => { const b = e.target.closest && e.target.closest("[data-uc-go]"); if (!b) return; const root = b.closest("[data-uc]"); const k = b.getAttribute("data-uc-go"); root.querySelectorAll("[data-uc-go]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); }); root.querySelectorAll("[data-uc-i]").forEach((x) => x.classList.toggle("is-on", x.getAttribute("data-uc-i") === k)); };
+    document.addEventListener("click", this.onUc);
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.checkTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.onProgress);
+    window.removeEventListener("resize", this.onProgress);
+    document.removeEventListener("click", this.onBurst);
+    document.removeEventListener("click", this.onSSClick);
+    document.removeEventListener("keydown", this.onSSKey);
+    document.removeEventListener("pointerdown", this.onCmpDown);
+    document.removeEventListener("pointermove", this.onCmpMove);
+    document.removeEventListener("pointerup", this.onCmpUp);
+    document.removeEventListener("pointercancel", this.onCmpUp);
+    document.removeEventListener("keydown", this.onCmpKey);
+    document.removeEventListener("click", this.onUc);
+  }
+
+  renderVals() {
+    return {
+      yes: true,
+      navRef: this.navRef,
+      railRef: this.railRef,
+      rocketRef: this.rocketRef,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+    };
+  }
+}
+
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

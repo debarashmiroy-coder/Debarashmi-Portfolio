@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06); --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif; --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--doiq-primary-600); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  .btn-primary:hover { background: var(--doiq-primary-700) !important; color: #fff !important; }
+  .btn-secondary:hover { background: var(--doiq-primary-50) !important; color: var(--doiq-primary-700) !important; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- emoji micro-interactions ---------- */
+  @keyframes emo-pop { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.25) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes emo-wiggle { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-18deg) scale(1.15); } 40% { transform: rotate(14deg) scale(1.15); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+  @keyframes emo-wave { 0%,60%,100% { transform: rotate(0deg); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes emo-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes emo-bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-6px) scale(1.2); } 65% { transform: translateY(1px) scale(.95); } }
+  @keyframes emo-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes emo-fly { 0% { transform: translate(-50%,-50%) scale(.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; } }
+  .emo-sticker { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; border: 0; border-radius: 16px; background: var(--doiq-primary-50); cursor: pointer; transform: scale(0); opacity: 0; transition: background-color .2s ease; }
+  .emo-sticker.on-dark { background: rgba(244,164,151,0.16); }
+  [data-fade-done="1"] .emo-sticker, .emo-sticker.now { animation: emo-pop .7s cubic-bezier(.34,1.56,.64,1) .25s forwards; }
+  .emo-sticker:hover { background: var(--doiq-primary-100); }
+  .emo-sticker:hover > span, h2:hover .emo-sticker > span { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-sticker:active > span { transform: scale(.8); }
+  .emo-wave { display: inline-block; transform-origin: 70% 80%; animation: emo-wave 2.2s ease .6s 2; cursor: default; }
+  h1:hover .emo-wave { animation: emo-wave 1.2s ease infinite; }
+  .emo-float { display: inline-block; animation: emo-float 3.2s ease-in-out infinite; }
+  .emo-li { display: inline-block; width: 20px; flex-shrink: 0; font-size: 14px; line-height: 24px; text-align: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .emo-row { transition: transform .25s ease; }
+  .emo-row:hover { transform: translateX(4px); }
+  .emo-row:hover .emo-li { animation: emo-bounce .5s ease; }
+  .emo-chip { display: inline-block; margin-right: 4px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  button:hover .emo-chip { transform: scale(1.35) rotate(-12deg); }
+  .emo-nudge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-primary:hover .emo-nudge { transform: translateX(6px) rotate(-10deg) scale(1.2); }
+  .btn-secondary:hover .emo-nudge { transform: translateX(-6px) rotate(10deg) scale(1.2); }
+  .emo-peek-wrap { position: relative; }
+  .emo-peek { position: absolute; right: 16px; bottom: -8px; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(24px) rotate(-12deg); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; z-index: 3; }
+  .emo-peek-wrap:hover .emo-peek { opacity: 1; transform: translateY(-20px) rotate(8deg); }
+  .emo-heart { display: inline-block; animation: emo-beat 1.6s ease infinite; }
+  .emo-burst { position: fixed; z-index: 80; pointer-events: none; font-size: 24px; line-height: 1; animation: emo-fly .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .scroll-rail { position: fixed; top: 58px; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+  .scroll-fill { height: 100%; width: 0; background: var(--doiq-primary-600); border-radius: 0 4px 4px 0; }
+  .scroll-rocket { position: absolute; top: -9px; left: 0; font-size: 16px; line-height: 1; transform: translateX(-50%) rotate(45deg); transition: left .08s linear; }
+  @media (prefers-reduced-motion: reduce) {
+    .emo-sticker, [data-fade-done="1"] .emo-sticker { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .emo-wave, .emo-float, .emo-heart, .emo-burst { animation: none !important; }
+    .emo-row:hover { transform: none; }
+  }
+
+  /* ---------- funky case-study layout ---------- */
+  @keyframes cs-spin { to { transform: rotate(360deg); } }
+  @keyframes cs-drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(-14px,12px) rotate(10deg); } }
+  @keyframes cs-band { to { transform: translateX(-50%); } }
+  .cs-tile { position: relative; overflow: hidden; width: calc(100% - 2 * clamp(12px,3vw,32px)); max-width: 1040px; margin: 16px auto; border-radius: 16px; padding: clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) !important; }
+  .cs-white { background: #ffffff; border: 1px solid #d8dbdf; }
+  .cs-lilac { background: #fdecea; border: 1px solid #f9c5bd; }
+  .cs-amber { background: #fff9eb; border: 1px solid #feda89; }
+  .cs-mint { background: #f2fbf2; border: 1px solid #c6ecc6; }
+  .cs-dark { background: #171717; border: 1px solid #171717; }
+  .cs-chapter { position: absolute; top: 20px; left: clamp(20px,5vw,64px); z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 36px; background: #171717; color: #ffffff; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .06em; transform: rotate(var(--r, -3deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-dark .cs-chapter { background: #ffffff; color: #171717; }
+  .cs-tile:hover .cs-chapter { transform: rotate(calc(var(--r, -3deg) * -1.6)) scale(1.06); }
+  .cs-ghost { position: absolute; right: 24px; top: 16px; z-index: 1; font-size: 88px; line-height: 1; opacity: .16; pointer-events: none; animation: cs-drift 8s ease-in-out infinite; }
+  .cs-tile > *:not(.cs-ghost):not(.cs-chapter) { position: relative; z-index: 2; }
+  .cs-tile > div[style*="position:absolute"] { position: absolute !important; z-index: 1 !important; }
+  .cs-box { background: #ffffff; border-radius: 8px; }
+  .cs-dark .cs-box { background: rgba(255,255,255,0.04); }
+  .cs-ring { position: absolute; right: clamp(24px,7vw,112px); top: 50%; width: 180px; height: 180px; transform: translateY(-40%); z-index: 2; pointer-events: none; }
+  .cs-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cs-spin 20s linear infinite; }
+  .cs-ring-core { position: absolute; inset: 38px; border-radius: 50%; background: var(--doiq-primary-600); display: flex; align-items: center; justify-content: center; font-size: 48px; line-height: 1; }
+  .cs-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cs-meta-tile { min-width: 140px; padding: 12px 16px; border-radius: 16px; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-meta-tile:hover { transform: rotate(calc(var(--r, 0deg) * -1.5)) scale(1.04); }
+  .cs-meta-tile p { margin: 0; }
+  .cs-meta-tile .k { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .cs-meta-tile .v { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .cs-band { position: relative; z-index: 3; margin: -12px -24px 8px; padding: 12px 0; background: var(--doiq-primary-600); color: #ffffff; transform: rotate(-1.5deg); overflow: hidden; }
+  .cs-band-track { display: flex; gap: 28px; width: max-content; white-space: nowrap; animation: cs-band 30s linear infinite; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: lowercase; }
+  .cs-band:hover .cs-band-track { animation-play-state: paused; }
+  @media (max-width: 1024px) { .cs-ring { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-ring svg, .cs-ghost, .cs-band-track { animation: none !important; }
+    .cs-band { overflow-x: auto; }
+  }
+
+  /* ---------- book contents hero ---------- */
+  .bk-book { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: #ffffff; border: 1px solid #d8dbdf; border-radius: 4px 8px 8px 4px; box-shadow: 4px 4px 0 -1px #ffffff, 4px 4px 0 0 #d8dbdf, 8px 8px 0 -1px #ffffff, 8px 8px 0 0 #d8dbdf, 0 24px 48px rgba(0,0,0,.06); }
+  .bk-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #d8dbdf; }
+  .bk-book::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; background: rgba(23,23,23,.025); pointer-events: none; }
+  .bk-page { position: relative; padding: 48px 48px 64px; min-width: 0; }
+  .bk-left { display: flex; flex-direction: column; }
+  .bk-folio { position: absolute; bottom: 20px; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .08em; }
+  .bk-left .bk-folio { left: 48px; } .bk-right .bk-folio { right: 48px; }
+  .bk-left h1 { font-size: 44px !important; line-height: 52px !important; }
+  .bk-colo { margin-top: auto; padding-top: 32px; }
+  .bk-colo-h { margin: 0 0 8px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e5533d; }
+  .bk-colo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border-top: 1px solid #171717; }
+  .bk-colo dt, .bk-colo dd { margin: 0; padding: 8px 0; border-bottom: 1px dashed #b5bac4; font-size: 14px; line-height: 22px; }
+  .bk-colo dt { font-weight: 600; color: var(--text-tertiary); }
+  .bk-colo dd { font-weight: 600; color: #171717; text-align: right; padding-left: 16px; }
+  .bk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid #171717; }
+  .bk-ch h2 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 800; color: #000; }
+  .bk-ch span { font-family: var(--font-bn); font-size: 18px; color: #e5533d; }
+  .bk-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .bk-toc a { display: grid; grid-template-columns: 36px auto minmax(16px,1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; color: #171717; border-radius: 4px; transition: color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover { color: #c43d29; transform: translateX(6px); }
+  .bk-n { font-size: 13px; font-weight: 800; color: #e5533d; font-variant-numeric: tabular-nums; }
+  .bk-t { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .bk-t i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover .bk-t i { transform: rotate(-14deg) scale(1.25); }
+  .bk-dots { border-bottom: 2px dotted #b5bac4; transform: translateY(-4px); }
+  .bk-p { font-size: 14px; font-weight: 600; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .bk-toc li.pro .bk-n { color: #6a7282; }
+  .bk-toc li.pro .bk-t { font-style: italic; font-weight: 500; }
+  section.bk-hero .cs-ring { display: none !important; }
+  section.cs-tile[id^="ch-"] { scroll-margin-top: 72px; }
+  @media (max-width: 900px) {
+    .bk-book { grid-template-columns: 1fr; }
+    .bk-book::before, .bk-book::after { display: none; }
+    .bk-right { border-top: 1px dashed #b5bac4; }
+    .bk-page { padding: 32px 24px 56px; }
+    .bk-left .bk-folio { left: 24px; } .bk-right .bk-folio { right: 24px; }
+    .bk-left h1 { font-size: 36px !important; line-height: 44px !important; }
+  }
+  .nav-kebab { display: none; }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .nav-kebab { display: flex !important; }
+    .footer-nav-section { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="index.html" data-hover="" style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <ul class="nav-links" style="display:flex;gap:32px;align-items:center;list-style:none;margin:0;padding:0">
+      <li><a href="index.html#about" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">About</a></li>
+      <li><a href="index.html#work" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Work</a></li>
+      <li><a href="index.html#testimonials" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Praise</a></li>
+      <li><a href="resume.html" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Resume</a></li>
+      <li><a href="index.html#contact" class="btn-primary" style="display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:14px;line-height:24px;font-weight:600" data-hover="">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-kebab" onClick="{{ toggleMenu }}" aria-label="Menu" style="align-items:center;justify-content:center;width:36px;height:36px;background:var(--bg-surface);border:1px solid var(--border-card);border-radius:8px;cursor:pointer;color:var(--text-primary)">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="60" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="128" cy="196" r="16"/></svg>
+    </button>
+  </nav>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:58px;left:0;right:0;z-index:39;background:var(--bg-surface);box-shadow:var(--shadow-topbar);display:flex;flex-direction:column;padding:8px 16px 16px">
+      <a href="index.html#about" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">About</a>
+      <a href="index.html#work" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Work</a>
+      <a href="index.html#testimonials" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Praise</a>
+      <a href="resume.html" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Resume</a>
+      <a href="index.html#contact" onClick="{{ closeMenu }}" class="btn-primary" style="margin-top:16px;display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">Contact</a>
+    </div>
+  </sc-if>
+  <div class="scroll-rail" aria-hidden="true"><div ref="{{ railRef }}" class="scroll-fill"></div><span ref="{{ rocketRef }}" class="scroll-rocket">🚀</span></div>
+
+  <section class="bk-hero" style="position:relative;padding:clamp(112px,16vh,160px) clamp(16px,4vw,48px) 88px;border-bottom:1px solid #d8dbdf;overflow:hidden">
+    <div class="cs-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="csCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-size="12" font-weight="700" letter-spacing="3" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#csCircle">AI INTERVIEWS ✦ CASE STUDY ✦ </textPath></text></svg><div class="cs-ring-core">🤖</div></div>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সাক্ষাৎকার" style="position:relative;display:block;font-family:var(--font-bn);font-size:14vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সাক্ষাৎকার</span>
+    </div>
+    <div style="position:relative;z-index:2"><div class="bk-book">
+      <div class="bk-page bk-left">
+      <span style="font-size:12px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:20px">doselect (Naukri ecosystem) // Lead Product Designer <span class="emo-float" aria-hidden="true">🤖</span></span>
+      <h1 style="font-weight:800;font-size:48px;line-height:57.6px;color:var(--text-heading);margin:0 0 8px">ai interviews<span style="color:#e5533d">.</span> <span class="emo-wave" aria-hidden="true">👋</span></h1>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:18px;color:#6a7282;margin-bottom:24px">
+        <span data-text="এআই সাক্ষাৎকার" style="position:relative;display:inline-block;font-family:var(--font-bn)" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.2s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.2s steps(1) infinite">এআই সাক্ষাৎকার</span>
+        <span style="font-size:.5em;letter-spacing:.06em;text-transform:uppercase;opacity:.6">AI Interviews</span>
+      </span>
+    
+      <div class="bk-colo"><p class="bk-colo-h">Colophon</p><dl><dt>Role</dt><dd>Lead UX Designer</dd><dt>Company</dt><dd>Naukri.com / Doselect</dd><dt>Timeline</dt><dd>2024 · Ongoing</dd><dt>Tools</dt><dd>Figma · Jira</dd></dl></div><span class="bk-folio">i</span></div>
+      <nav class="bk-page bk-right" aria-label="Contents"><div class="bk-ch"><h2>Contents</h2><span>সূচিপত্র</span></div><ol class="bk-toc"><li class=""><a href="#ch-01" data-hover=""><span class="bk-n">01</span><span class="bk-t">why was this worth solving? <i aria-hidden="true">🤔</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">3</span></a></li><li class=""><a href="#ch-02" data-hover=""><span class="bk-n">02</span><span class="bk-t">what did we set out to change? <i aria-hidden="true">🎯</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">4</span></a></li><li class=""><a href="#ch-03" data-hover=""><span class="bk-n">03</span><span class="bk-t">how did we approach research? <i aria-hidden="true">🔍</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">5</span></a></li><li class=""><a href="#ch-04" data-hover=""><span class="bk-n">04</span><span class="bk-t">what patterns emerged from research? <i aria-hidden="true">🧩</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">6</span></a></li><li class=""><a href="#ch-05" data-hover=""><span class="bk-n">05</span><span class="bk-t">what approach did we choose and why <i aria-hidden="true">🛣️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">7</span></a></li><li class=""><a href="#ch-06" data-hover=""><span class="bk-n">06</span><span class="bk-t">interview dashboard <i aria-hidden="true">📊</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">8</span></a></li><li class=""><a href="#ch-07" data-hover=""><span class="bk-n">07</span><span class="bk-t">chat based interview creation <i aria-hidden="true">💬</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">9</span></a></li><li class=""><a href="#ch-08" data-hover=""><span class="bk-n">08</span><span class="bk-t">ai-powered evaluation interface <i aria-hidden="true">🧪</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">10</span></a></li><li class=""><a href="#ch-09" data-hover=""><span class="bk-n">09</span><span class="bk-t">candidate management tool <i aria-hidden="true">🗂️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">11</span></a></li><li class=""><a href="#ch-10" data-hover=""><span class="bk-n">10</span><span class="bk-t">how did candidates experience AI interviews <i aria-hidden="true">😬</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">12</span></a></li><li class=""><a href="#ch-11" data-hover=""><span class="bk-n">11</span><span class="bk-t">what changed after this went live <i aria-hidden="true">📈</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">13</span></a></li><li class=""><a href="#ch-12" data-hover=""><span class="bk-n">12</span><span class="bk-t">what worked—and what still worries us <i aria-hidden="true">🎢</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">14</span></a></li></ol><span class="bk-folio">ii</span></nav>
+    </div>
+  </div>
+  </section>
+
+  <div class="cs-band" aria-label="Topics: ai interviews, conversational ux, recruiter research, proctoring, scorecards, doiq"><div class="cs-band-track"><span style="display:contents"><span>ai interviews</span><span aria-hidden="true">✦</span><span>conversational ux</span><span aria-hidden="true">✦</span><span>recruiter research</span><span aria-hidden="true">✦</span><span>proctoring</span><span aria-hidden="true">✦</span><span>scorecards</span><span aria-hidden="true">✦</span><span>doiq</span><span aria-hidden="true">✦</span></span><span aria-hidden="true" style="display:contents"><span>ai interviews</span><span aria-hidden="true">✦</span><span>conversational ux</span><span aria-hidden="true">✦</span><span>recruiter research</span><span aria-hidden="true">✦</span><span>proctoring</span><span aria-hidden="true">✦</span><span>scorecards</span><span aria-hidden="true">✦</span><span>doiq</span><span aria-hidden="true">✦</span></span></div></div>
+
+  <section id="ch-01" class="cs-tile cs-white" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 01</span><span class="cs-ghost" aria-hidden="true">🤔</span>
+    <div style="position:absolute;left:0;bottom:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সমস্যা" style="position:relative;display:block;font-family:var(--font-bn);font-size:18vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সমস্যা</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">why was this worth solving?<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🤔" aria-label="Celebrate: why was this worth solving?"><span aria-hidden="true">🤔</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px">
+        <span style="font-family:var(--font-bn)">সমস্যার মূল্য</span>
+        <span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">value of the problem</span>
+      </span>
+      <div style="margin-top:32px;display:grid;grid-template-columns:1fr;gap:32px">
+        <div style="font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0">From recruiter interviews and sales feedback, we observed that <strong style="font-weight:600;color:#171717">early interview rounds were increasingly being deprioritized by hiring managers.</strong></p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong style="font-weight:600;color:#171717">7 out of 10 recruiters</strong> said first-round interviews mostly focused on basic validation like communication, fundamentals, and intent</li>
+            <li><strong style="font-weight:600;color:#171717">Most recruiters</strong> estimated that despite being simple, these rounds <strong style="font-weight:600;color:#171717">consumed roughly one-third of total interviewer time per role</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Several recruiters</strong> shared that senior hiring managers frequently <strong style="font-weight:600;color:#171717">delayed or skipped first rounds</strong>, directly impacting time-to-hire</li>
+          </ul>
+        </div>
+        <div style="font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0">In parallel, recruiters mentioned that <strong style="font-weight:600;color:#171717">DoSelect's Manual Interviews were increasingly replaced by Google Meet / MS Teams</strong> with plugins, which led to:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li>Lower repeat usage of Manual Interviews</li>
+            <li>Reduced perceived differentiation from generic meeting tools</li>
+            <li>Drop-offs after interview scheduling</li>
+          </ul>
+          <p style="margin:0;font-weight:600;color:#171717">Together, recruiters described first-round screening as a high-effort, low-value bottleneck, making it a strong candidate for automation.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:64px">
+        <p style="font-size:16px;color:var(--text-secondary);margin:0 0 32px">Across recruiter interviews and internal usage reviews, three issues consistently surfaced:</p>
+        <div style="display:grid;grid-template-columns:1fr;border:1px solid var(--divider);border-radius:8px;overflow:hidden;background:#ffffff">
+          <div style="padding:24px;background:#ffffff;border-bottom:1px solid #d8dbdf">
+            <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 16px">high interviewer fatigue.</p>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">😮‍💨</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Most recruiters said hiring managers spent multiple hours each week on repetitive first-round interviews</span></li>
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">😮‍💨</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Several recruiters mentioned that once managers evaluated 10–12 candidates for a role, interview quality dropped or interviews were postponed</span></li>
+            </ul>
+          </div>
+          <div style="padding:24px;background:#ffffff;border-bottom:1px solid #d8dbdf">
+            <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 16px">longer time-to-hire.</p>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">⏳</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">2 out of 3 recruiters reported that first-round scheduling alone added nearly a week in bulk hiring scenarios</span></li>
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">⏳</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">These delays compounded when interviewer availability was limited</span></li>
+            </ul>
+          </div>
+          <div style="padding:24px;background:#ffffff">
+            <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 16px">inconsistent evaluations.</p>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🎲</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">More than half the recruiters said the same candidate could receive different outcomes depending on the interviewer</span></li>
+              <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🎲</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Feedback quality varied widely based on interviewer context, mood, or time constraints</span></li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:20px;border:1px solid var(--doiq-primary-200);border-radius:8px;background:var(--doiq-primary-50)">
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0">Manual Interviews reinforced these problems by requiring constant hiring manager involvement, making the system slow, dependency-heavy, and difficult to scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-02" class="cs-tile cs-lilac" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 02</span><span class="cs-ghost" aria-hidden="true">🎯</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:40px;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div>
+        <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what did we set out to change?<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🎯" aria-label="Celebrate: what did we set out to change?"><span aria-hidden="true">🎯</span></button></h2>
+        <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">পরিবর্তন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">change</span></span>
+        <div style="margin-top:32px;font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0">Based on recruiter expectations shared during interviews, we defined success as:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong style="font-weight:600;color:#171717">Reducing recruiter coordination effort</strong> in early screening</li>
+            <li>Bringing <strong style="font-weight:600;color:#171717">first-round turnaround time down from days to hours</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Standardizing evaluations</strong> so candidates could be compared reliably</li>
+            <li>Improving <strong style="font-weight:600;color:#171717">candidate completion</strong> through <strong style="font-weight:600;color:#171717">asynchronous, flexible interviews</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Retaining recruiters within the DoSelect ecosystem</strong> instead of external tools</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what did we need to learn first?<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧠" aria-label="Celebrate: what did we need to learn first?"><span aria-hidden="true">🧠</span></button></h2>
+        <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">শিক্ষা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">learning</span></span>
+        <div style="margin-top:32px;font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0">Before designing solutions, we aligned on a few key research questions:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li>Why did recruiters <strong style="font-weight:600;color:#171717">stop using Manual Interviews</strong> after initial adoption?</li>
+            <li><strong style="font-weight:600;color:#171717">Which interview steps required the most effort but contributed the least to decision confidence?</strong></li>
+            <li>Where were recruiters <strong style="font-weight:600;color:#171717">comfortable allowing AI to replace human effort</strong>?</li>
+          </ul>
+          <p style="margin:0">A <strong style="font-weight:600;color:#171717">recurring theme</strong> across interviews was reducing dependency on hiring managers for question creation (which often delayed the process by 2–3 days) and first-round evaluation, which was often rushed or skipped.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-03" class="cs-tile cs-amber" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 03</span><span class="cs-ghost" aria-hidden="true">🔍</span>
+    <div style="position:absolute;left:0;bottom:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="গবেষণা" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 5s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 5s steps(1) infinite">গবেষণা</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">how did we approach research?<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🔍" aria-label="Celebrate: how did we approach research?"><span aria-hidden="true">🔍</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">গবেষণা পদ্ধতি</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">research approach</span></span>
+      <p style="font-size:16px;color:var(--text-secondary);margin:16px 0 40px">We triangulated insights from multiple sources:</p>
+      <div style="display:grid;grid-template-columns:1fr;gap:24px">
+        <div style="border:1px solid #d8dbdf;background:#ffffff;padding:24px;height:100%">
+          <div style="width:24px;height:2px;background:#e5533d;margin-bottom:16px"></div>
+          <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 12px">recruiter interviews.</p>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0">10+ recruiters from active DoSelect customers · 6 recruiters from churned or low-usage accounts</p>
+        </div>
+        <div style="border:1px solid #d8dbdf;background:#ffffff;padding:24px;height:100%">
+          <div style="width:24px;height:2px;background:#e5533d;margin-bottom:16px"></div>
+          <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 12px">stakeholder discussions.</p>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0">Product and Engineering teams · Sales feedback from lost or stalled deals</p>
+        </div>
+        <div style="border:1px solid #d8dbdf;background:#ffffff;padding:24px;height:100%">
+          <div style="width:24px;height:2px;background:#e5533d;margin-bottom:16px"></div>
+          <p style="font-weight:600;font-size:16px;color:#e5533d;margin:0 0 12px">internal data reviews.</p>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0">Interview setup drop-off points · Average time-to-hire by role type</p>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);margin:24px 0 0">This helped confirm that <strong style="font-weight:600;color:#171717">patterns were consistent</strong> and not anecdotal.</p>
+    </div>
+  </section>
+
+
+  <section id="ch-04" class="cs-tile cs-mint" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 04</span><span class="cs-ghost" aria-hidden="true">🧩</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what patterns emerged from research?<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧩" aria-label="Celebrate: what patterns emerged from research?"><span aria-hidden="true">🧩</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">নিদর্শন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">patterns</span></span>
+      <p style="font-size:16px;color:var(--text-secondary);margin:16px 0 40px">Four insights strongly shaped the product direction:</p>
+      <div style="display:grid;grid-template-columns:1fr;gap:32px">
+        <div style="border:1px solid #d8dbdf;border-radius:8px;background:var(--bg-surface);padding:24px">
+          <p style="font-weight:600;font-size:18px;color:#e5533d;margin:0 0 16px">introductory screening is the highest ROI use case for AI.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🤖</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Around 7 out of 10 recruiters said they were comfortable using AI for first-round screening</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🤖</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Only 1–2 recruiters expressed comfort with AI making final hiring decisions</span></li>
+          </ul>
+        </div>
+        <div style="border:1px solid #d8dbdf;border-radius:8px;background:var(--bg-surface);padding:24px">
+          <p style="font-weight:600;font-size:18px;color:#e5533d;margin:0 0 16px">hiring managers actively avoid early-stage efforts.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🙅</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">More than 8 out of 10 recruiters said managers did not want to write interview questions</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🙅</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Roughly two-thirds said managers preferred not to evaluate early-stage candidates</span></li>
+          </ul>
+        </div>
+        <div style="border:1px solid #d8dbdf;border-radius:8px;background:var(--bg-surface);padding:24px">
+          <p style="font-weight:600;font-size:18px;color:#e5533d;margin:0 0 16px">bulk hiring amplifies inefficiencies.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">📦</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Recruiters handling 50–200 candidates per role were the most vocal about delays and fatigue</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">📦</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">These recruiters perceived AI-led screening as the highest value</span></li>
+          </ul>
+        </div>
+        <div style="border:1px solid #d8dbdf;border-radius:8px;background:var(--bg-surface);padding:24px">
+          <p style="font-weight:600;font-size:18px;color:#e5533d;margin:0 0 16px">trust is non-negotiable.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🔒</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Nearly every recruiter interviewed raised concerns around impersonation, plagiarism, or misuse</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🔒</span><span style="font-size:14px;color:var(--text-secondary);line-height:1.7">Proctoring was consistently described as a baseline requirement</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-05" class="cs-tile cs-dark" style="position:relative;color:#ffffff;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 05</span><span class="cs-ghost" aria-hidden="true">🛣️</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(255,255,255,0.03);font-weight:700">
+      <span data-text="পদ্ধতি" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-a 4.4s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.4s steps(1) infinite">পদ্ধতি</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;margin:0">what approach did we choose and why<span style="color:#f4a497">?</span><button type="button" class="emo-sticker on-dark" data-burst="🛣️" aria-label="Celebrate: what approach did we choose and why"><span aria-hidden="true">🛣️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:rgba(255,255,255,.4);margin:8px 0 24px"><span style="font-family:var(--font-bn)">পদ্ধতি নির্বাচন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase">choosing the approach</span></span>
+      <div style="display:grid;grid-template-columns:1fr;gap:40px">
+        <div style="font-size:16px;color:rgba(255,255,255,.7);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0">Based on recruiter confidence levels, <strong style="color:#FFFFFF">we committed to an MVP-first, scalable approach</strong> focused on <strong style="color:#FFFFFF">automating introductory screening</strong>, covering roughly 60% of early-stage effort.</p>
+          <p style="margin:0">Key decisions informed by recruiter interviews:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong style="color:#FFFFFF">AI Interviews handled introductory validation only</strong></li>
+            <li><strong style="color:#FFFFFF">Questions were dynamically generated</strong> using role, experience, and skill expectations</li>
+            <li><strong style="color:#FFFFFF">Evaluations were structured and explainable</strong>, with scorecards preferred over free-text</li>
+            <li><strong style="color:#FFFFFF">Recruiters could complete setup independently, in under 10 minutes</strong></li>
+          </ul>
+        </div>
+        <div style="font-size:16px;color:rgba(255,255,255,.7);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0">We chose a <strong style="color:#FFFFFF">conversational chatbot flow over forms</strong> because recruiters naturally described hiring needs conversationally and found long forms exhausting during high-volume hiring.</p>
+          <p style="margin:0">What interviews and testing revealed:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong style="color:#FFFFFF">Recruiters thought through role expectations</strong> before exact questions</li>
+            <li><strong style="color:#FFFFFF">2 out of 3 recruiters reported form fatigue</strong></li>
+            <li><strong style="color:#FFFFFF">Progressive refinement</strong> of inputs was preferred</li>
+            <li>A <strong style="color:#FFFFFF">DoIQ-powered chatbot enabled ~30% faster setup</strong>, fewer post-creation edits, and higher confidence in AI-generated questions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-06" class="cs-tile cs-white" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 06</span><span class="cs-ghost" aria-hidden="true">📊</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">interview dashboard<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="📊" aria-label="Celebrate: interview dashboard"><span aria-hidden="true">📊</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">সাক্ষাৎকার তালিকা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">interview dashboard</span></span>
+      <div style="margin:16px 0 32px;font-size:16px;color:var(--text-secondary);line-height:1.8;max-width:100%;display:flex;flex-direction:column;gap:12px">
+        <p style="margin:0">We designed a dashboard to manage <strong style="font-weight:600;color:#171717">AI interviews</strong>, aimed at improving efficiency and nudging recruiters toward <strong style="font-weight:600;color:#171717">AI adoption</strong> by clearly highlighting its <strong style="font-weight:600;color:#171717">time-saving benefits</strong>.</p>
+        <p style="margin:0">Key features:</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+          <li><strong style="font-weight:600;color:#171717">Activity at a glance:</strong> interviews completed and hours saved this week, so the value of AI interviews is visible every time a recruiter lands here</li>
+          <li><strong style="font-weight:600;color:#171717">Funnel view:</strong> Invited → Incomplete → Completed → Shortlisted, to spot where candidates drop off</li>
+          <li><strong style="font-weight:600;color:#171717">Campaign list:</strong> schedule, interview length, question count and stage counts for every running campaign, one click from its candidates</li>
+          <li><strong style="font-weight:600;color:#171717">Interview pins:</strong> a usage meter that warns early when the plan is running low</li>
+        </ul>
+      </div>
+      <div class="emo-peek-wrap"><span class="emo-peek" aria-hidden="true">👀</span><div style="overflow:hidden;border-radius:8px">
+        <img src="assets/ai/dash.jpg" alt="Interview Agent dashboard with activity, funnel and campaigns" style="display:block;width:100%" />
+      </div></div>
+    </div>
+  </section>
+
+
+  <section id="ch-07" class="cs-tile cs-lilac" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 07</span><span class="cs-ghost" aria-hidden="true">💬</span>
+    <div style="position:absolute;right:0;bottom:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="কথোপকথন" style="position:relative;display:block;font-family:var(--font-bn);font-size:14vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.8s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.8s steps(1) infinite">কথোপকথন</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">chat based interview creation<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="💬" aria-label="Celebrate: chat based interview creation"><span aria-hidden="true">💬</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">কথোপকথন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">conversation</span></span>
+      <p style="font-size:16px;color:var(--text-secondary);margin:16px 0 40px;max-width:100%">We replaced complex form flows with a conversational assistant that builds the interview alongside the recruiter — chat on the right, a live draft on the left. Upload a JD and the scope, questions and plan are filled in for you to review. For technical roles, a coding section can be switched on in the scope; coding questions are then picked from the library, with difficulty, language and time shown so they fit the interview length.</p>
+      <div><figure style="margin:0"><div style="position:relative;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden;background:#fff">
+          <span style="position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(23,23,23,.8);padding:4px 10px;border-radius:999px"><span style="width:6px;height:6px;border-radius:50%;background:#ef4444"></span>Live workflow</span>
+          <video src="assets/ai/create-flow-v2.mp4" style="display:block;width:100%" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video>
+        </div><figcaption style="margin-top:8px;font-size:12px;line-height:22px;color:var(--text-tertiary)">The whole setup, end to end: JD → scope → adding a coding section and picking a coding question from the library → candidates → launch.</figcaption></figure></div>
+    </div>
+  </section>
+
+
+  <section id="ch-08" class="cs-tile cs-amber" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 08</span><span class="cs-ghost" aria-hidden="true">🧪</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;align-items:start;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div>
+        <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">ai-powered evaluation interface<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧪" aria-label="Celebrate: ai-powered evaluation interface"><span aria-hidden="true">🧪</span></button></h2>
+        <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">মূল্যায়ন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">evaluation</span></span>
+        <div style="margin-top:24px;font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0">To assist recruiters in faster, more objective decisions, we designed a smart evaluation layer post-interview completion.</p>
+          <div>
+            <p style="margin:0"><strong style="font-weight:600;color:#171717">Automated Insights:</strong> Each candidate response is AI-evaluated with:</p>
+            <ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+              <li>Summaries</li>
+              <li>Confidence scores</li>
+              <li>Key behavioral highlights (tone, keywords, pauses)</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin:0"><strong style="font-weight:600;color:#171717">Proctoring Layer:</strong> Every video is scanned for violations:</p>
+            <ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+              <li>Face absence across frames</li>
+              <li>Presence of multiple faces</li>
+              <li>Tab switching and application focus loss</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="emo-peek-wrap"><span class="emo-peek" aria-hidden="true">🧐</span><figure style="margin:0"><div style="position:relative;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden;background:#fff">
+          <span style="position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(23,23,23,.8);padding:4px 10px;border-radius:999px"><span style="width:6px;height:6px;border-radius:50%;background:#ef4444"></span>Live workflow</span>
+          <video src="assets/ai/report-flow.mp4" style="display:block;width:100%" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video>
+        </div><figcaption style="margin-top:8px;font-size:12px;line-height:22px;color:var(--text-tertiary)">Opening a report and moving through its three tabs.</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-09" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 09</span><span class="cs-ghost" aria-hidden="true">🗂️</span>
+    <div style="position:absolute;left:0;bottom:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রার্থী" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 5.2s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 5.2s steps(1) infinite">প্রার্থী</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">candidate management tool<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🗂️" aria-label="Celebrate: candidate management tool"><span aria-hidden="true">🗂️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রার্থী ব্যবস্থাপনা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">candidate management</span></span>
+      <div style="margin-top:24px;font-size:16px;color:var(--text-secondary);line-height:1.8;max-width:100%;display:flex;flex-direction:column;gap:12px">
+        <p style="margin:0">A unified view of all candidates invited to an AI interview — their status, scores, and actions — in a single scrollable list.</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+          <li>Tabs for Completed, Scheduled and Expired, with violations, fit and time taken in every row</li>
+          <li>Add profiles one by one or in bulk from a sheet, each with its own time slot</li>
+          <li>The assistant beside the list handles the follow-ups: reminders, reordering and downloading the report</li>
+        </ul>
+      </div>
+      <div style="margin-top:32px;display:grid;grid-template-columns:1fr;gap:24px">
+        <figure style="margin:0"><div style="position:relative;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden;background:#fff">
+          <span style="position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(23,23,23,.8);padding:4px 10px;border-radius:999px"><span style="width:6px;height:6px;border-radius:50%;background:#ef4444"></span>Live workflow</span>
+          <video src="assets/ai/invite-flow.mp4" style="display:block;width:100%" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video>
+        </div><figcaption style="margin-top:8px;font-size:12px;line-height:22px;color:var(--text-tertiary)">Switching tabs and adding more profiles to a running campaign.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-10" class="cs-tile cs-white" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 10</span><span class="cs-ghost" aria-hidden="true">😬</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;align-items:center;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div>
+        <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">how did candidates experience AI interviews<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="😬" aria-label="Celebrate: how did candidates experience AI interviews"><span aria-hidden="true">😬</span></button></h2>
+        <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 24px"><span style="font-family:var(--font-bn)">প্রার্থীর অভিজ্ঞতা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">candidate experience</span></span>
+        <div style="font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0"><strong style="font-weight:600;color:#171717">Early candidate feedback</strong> influenced refinements to the AI agent:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li>Several candidates <strong style="font-weight:600;color:#171717">expressed nervousness</strong> when interacting with AI</li>
+            <li><strong style="font-weight:600;color:#171717">Pauses were often perceived as failure</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Overly robotic responses reduced comfort</strong></li>
+          </ul>
+          <p style="margin:0">Key UX decisions included:</p>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong style="font-weight:600;color:#171717">Regional tone and friendly phrasing</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Smart fillers during pauses</strong></li>
+            <li><strong style="font-weight:600;color:#171717">No answer leakage</strong></li>
+            <li><strong style="font-weight:600;color:#171717">Optional feedback on request</strong></li>
+          </ul>
+          <p style="margin:0">Recruiters later reported <strong style="font-weight:600;color:#171717">fewer candidate complaints</strong> post-interview.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px"><figure style="margin:0"><div style="position:relative;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden;background:#fff">
+          <span style="position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(23,23,23,.8);padding:4px 10px;border-radius:999px"><span style="width:6px;height:6px;border-radius:50%;background:#ef4444"></span>Live workflow</span>
+          <video src="assets/ai/cand-nudge.mp4" style="display:block;width:100%" autoplay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsinline="{{ yes }}"></video>
+        </div><figcaption style="margin-top:8px;font-size:12px;line-height:22px;color:var(--text-tertiary)">Eva asks, the candidate answers, and a clear status (Speaking, Your turn, Listening, Thinking) means a pause never reads as failure. Proctoring stays calm: a toast for a minor issue, a short pause with steps for a bigger one, then the interview resumes. Ending leads to a thank-you and an optional survey.</figcaption></figure></div>
+      <a href="https://drive.google.com/file/d/1QQVtDhcxal_0ti-AkOGN83uSzrkQU_Tx/view" target="_blank" rel="noopener" data-hover="" style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-top:10px;display:inline-block">Watch the original recording ↗</a>
+    </div>
+  </section>
+
+
+  <section id="ch-11" class="cs-tile cs-lilac" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 11</span><span class="cs-ghost" aria-hidden="true">📈</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">what changed after this went live<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="📈" aria-label="Celebrate: what changed after this went live"><span aria-hidden="true">📈</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 24px"><span style="font-family:var(--font-bn)">পরিবর্তন</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">what changed</span></span>
+      <div style="font-size:16px;color:var(--text-secondary);line-height:1.8;max-width:100%;display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;font-weight:600;color:#171717">Beta outcomes</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+          <li><strong style="font-weight:600;color:#171717">Naukri internal teams adopted the product</strong> for pilot usage</li>
+          <li><strong style="font-weight:600;color:#171717">6 companies</strong> invited multiple candidates during beta</li>
+          <li><strong style="font-weight:600;color:#171717">70+ candidates</strong> were interviewed internally</li>
+        </ul>
+        <p style="margin:0;font-weight:600;color:#171717">Recruiter feedback highlighted:</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+          <li><strong style="font-weight:600;color:#171717">Recruiter involvement reduced</strong> by a lot</li>
+          <li><strong style="font-weight:600;color:#171717">Faster shortlisting cycles</strong></li>
+          <li><strong style="font-weight:600;color:#171717">Improved consistency in candidate evaluations</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-12" class="cs-tile cs-dark" style="position:relative;color:#ffffff;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 12</span><span class="cs-ghost" aria-hidden="true">🎢</span>
+    <div style="position:absolute;right:0;bottom:0;user-select:none;pointer-events:none;color:rgba(255,255,255,0.03);font-weight:700">
+      <span data-text="সাফল্য" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-a 4.3s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.3s steps(1) infinite">সাফল্য</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;margin:0">what worked—and what still worries us<span style="color:#f4a497">?</span><button type="button" class="emo-sticker on-dark" data-burst="🎢" aria-label="Celebrate: what worked—and what still worries us"><span aria-hidden="true">🎢</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:rgba(255,255,255,.4);margin:8px 0 32px"><span style="font-family:var(--font-bn)">সাফল্য ও শঙ্কা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase">success &amp; worry</span></span>
+      <div style="display:grid;grid-template-columns:1fr;gap:32px">
+        <div>
+          <p style="font-weight:600;font-size:16px;color:#f4a497;margin:0 0 16px">what worked well.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">✅</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">End-to-end interview creation without hiring manager involvement</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">✅</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Structured AI-driven scoring improved decision clarity</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">✅</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Chat-based creation significantly lowered setup friction</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">✅</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Proctoring increased trust in AI-led interviews</span></li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-weight:600;font-size:16px;color:#f4a497;margin:0 0 16px">open challenges &amp; learnings.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">⚠️</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Some candidates remained skeptical of AI evaluation</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">⚠️</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">A few recruiters raised concerns around transparency</span></li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-weight:600;font-size:16px;color:#f4a497;margin:0 0 16px">future opportunities.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🔮</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Stronger explainability of AI scoring</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🔮</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Hybrid AI + human validation for borderline candidates</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer-nav-section" style="padding:64px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div>
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 12px">Back to portfolio</p>
+      <a href="index.html" class="btn-secondary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All work <span class="emo-nudge" aria-hidden="true">👈</span></a>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 4px">Next case study</p>
+      <a href="ai-assessment-creation.html" class="btn-primary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600"><span class="emo-nudge" aria-hidden="true">👉</span> AI Assessment Creation<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </section>
+
+  <footer style="padding:24px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <span style="font-weight:700;font-size:14px;color:#171717">Debarashmi Roy</span>
+    <span style="font-size:12px;line-height:22px;color:var(--text-tertiary)">Made with <span class="emo-heart" aria-hidden="true">💜</span> and a lot of <span class="emo-float" aria-hidden="true">☕</span> · AI Interviews · 2024</span>
+  </footer>
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const STEPS = [
+  { title: "scope, pre-filled from the JD.", desc: "The recruiter attaches a JD. The assistant reads it and fills in role, experience, key skills and the interview window — everything stays editable." },
+  { title: "questions drafted to fit the time.", desc: "Introductory and conversational questions are generated from the skills, sized to the interview length. Reorder, reword, swap or delete before confirming." },
+  { title: "candidates and how CVs are collected.", desc: "Upload a sheet or add people by hand, choose whether the invite asks for a CV, and set one shared slot or individual windows." },
+  { title: "one plan, then launch.", desc: "A final brief shows exactly what the Interview Agent will run. One click launches the campaign and invites go out." },
+];
+
+class Component extends DCLogic {
+  state = { step: 0, mobileMenuOpen: false };
+  toggleMenu = () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMenu = () => this.setState({ mobileMenuOpen: false });
+
+  constructor(props) {
+    super(props);
+    this.navRef = React.createRef();
+    this.stepperRef = React.createRef();
+    this.railRef = React.createRef();
+    this.rocketRef = React.createRef();
+  }
+
+  goTo(i) {
+    clearInterval(this.stepTimer);
+    this.setState({ step: i });
+    if (!this.stepPaused) this.startSteps();
+  }
+
+  startSteps() {
+    clearInterval(this.stepTimer);
+    this.stepTimer = setInterval(() => {
+      this.setState((s) => ({ step: (s.step + 1) % STEPS.length }));
+    }, 3200);
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(255,255,255,0.96)" : "transparent";
+      n.style.boxShadow = on ? "0px 3px 6px 0px rgba(0,0,0,0.16)" : "none";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const f = this.railRef.current, r = this.rocketRef.current;
+      if (f) f.style.width = (p * 100) + "%";
+      if (r) { r.style.left = (p * 100) + "%"; r.textContent = p > 0.985 ? "🏁" : "🚀"; r.style.transform = p > 0.985 ? "translateX(-100%)" : "translateX(-50%) rotate(45deg)"; }
+    };
+    window.addEventListener("scroll", this.onProgress, { passive: true });
+    window.addEventListener("resize", this.onProgress, { passive: true });
+    this.onProgress();
+
+    const FUN = ["✨", "🎉", "💜", "🚀", "🤖", "⭐", "🔥"];
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.onBurst = (e) => {
+      const b = e.target.closest && e.target.closest("[data-burst]");
+      if (!b || calm) return;
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement("span");
+        s.className = "emo-burst";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = k % 3 === 0 ? b.dataset.burst : FUN[Math.floor(Math.random() * FUN.length)];
+        const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.5;
+        const dist = 60 + Math.random() * 70;
+        s.style.left = cx + "px";
+        s.style.top = cy + "px";
+        s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(ang) * dist - 30 + "px");
+        s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    };
+    document.addEventListener("click", this.onBurst);
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+    this.stepPaused = false;
+    setTimeout(() => {
+      const el = this.stepperRef.current;
+      if (el) {
+        el.addEventListener("mouseenter", () => { this.stepPaused = true; clearInterval(this.stepTimer); });
+        el.addEventListener("mouseleave", () => { this.stepPaused = false; this.startSteps(); });
+      }
+    }, 400);
+    this.primeVideos();
+    this.videoTimer = setInterval(() => this.primeVideos(), 600);
+    setTimeout(() => clearInterval(this.videoTimer), 6000);
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.checkTimer);
+    clearInterval(this.stepTimer);
+    clearInterval(this.videoTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.onProgress);
+    window.removeEventListener("resize", this.onProgress);
+    document.removeEventListener("click", this.onBurst);
+  }
+
+  primeVideos() {
+    document.querySelectorAll("video").forEach((v) => {
+      v.muted = true;
+      v.loop = true;
+      v.defaultMuted = true;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  }
+
+  renderVals() {
+    const i = this.state.step;
+    const s = STEPS[i];
+    const v = {
+      navRef: this.navRef,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      yes: true,
+      stepperRef: this.stepperRef,
+      railRef: this.railRef,
+      rocketRef: this.rocketRef,
+      stepNo: i + 1,
+      stepTitle: s.title,
+      stepDesc: s.desc,
+    };
+    for (let n = 0; n < 4; n++) {
+      v["op" + (n + 1)] = n === i ? 1 : 0;
+      v["sc" + (n + 1)] = n === i ? 1 : 1.03;
+      v["p" + (n + 1)] = n <= i ? 1 : 0;
+      v["bg" + (n + 1)] = n === i ? "#e5533d" : "transparent";
+      v["fg" + (n + 1)] = n === i ? "#ffffff" : "#6a7282";
+      v["go" + (n + 1)] = ((k) => () => this.goTo(k))(n);
+    }
+    return v;
+  }
+}
+
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

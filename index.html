@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-flat: inset 0 0 0 1px rgb(181,186,196); --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06);
+    --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif;
+    --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--doiq-primary-600); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  .btn-primary:hover { background: var(--doiq-primary-700) !important; color: #fff !important; }
+  .btn-secondary:hover { background: var(--doiq-primary-50) !important; color: var(--doiq-primary-700) !important; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes marquee-ltr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ---------- selected work: curved-screen carousel ---------- */
+  .wc-wrap { margin: 0 calc(-1 * clamp(16px,4vw,48px)); }
+  .wc-host { position: relative; }
+  .wc-nav { display: flex; align-items: center; gap: 2px; }
+  .wc-count { font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); min-width: 52px; text-align: center; margin-left: 12px; }
+  .wc-stage { position: relative; height: 560px; overflow: visible; clip-path: inset(-240px 0 -40px 0); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+  .wc-stage.dragging { cursor: grabbing; }
+  .wc-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--doiq-primary-500); }
+  .wc-slide { position: absolute; left: 0; top: 0; width: 0; height: 0; color: inherit; -webkit-user-drag: none; }
+  .wc-slide:hover { color: inherit; }
+  .wc-strips { position: absolute; left: 0; top: 0; }
+  .wc-strip { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: left center; will-change: transform, clip-path; background: var(--neutral-50); backface-visibility: hidden; }
+  .wc-strip > img, .wc-strip > .wc-ph { position: absolute; top: 0; height: 100%; display: block; object-fit: cover; pointer-events: none; }
+  .wc-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--neutral-50); }
+  .wc-cap { position: absolute; display: grid; grid-template-columns: minmax(160px, 30%) 1fr; gap: 24px; will-change: opacity; }
+  .wc-cap-l { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .wc-name { font-size: 20px; line-height: 29px; font-weight: 700; color: var(--text-heading); }
+  .wc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wc-tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; background: var(--neutral-100); color: var(--text-secondary); font-size: 14px; line-height: 24px; font-weight: 500; }
+  .wc-line { margin: 0; font-size: 18px; line-height: 29px; color: var(--text-primary); }
+  .wc-line mark { background: var(--doiq-primary-50); color: var(--doiq-primary-700); padding: 0 2px; border-radius: 4px; }
+  a.wc-slide:focus-visible .wc-name { outline: 2px solid var(--doiq-primary-500); outline-offset: 4px; border-radius: 4px; }
+  .wc-arrow { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--doiq-primary-600); background: var(--bg-surface); color: var(--doiq-primary-600); cursor: pointer; }
+  .wc-arrow:hover { background: var(--doiq-primary-50); }
+  .wc-dot { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; cursor: pointer; }
+  .wc-dot > span { display: block; height: 8px; border-radius: 8px; transition: width .3s ease, background-color .3s ease; }
+  @media (max-width: 768px) {
+    .wc-cap { grid-template-columns: 1fr; gap: 8px; }
+    .wc-line { font-size: 16px; }
+  }
+
+  /* ---------- emoji micro-interactions ---------- */
+  @keyframes emo-pop { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.25) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes emo-wiggle { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-18deg) scale(1.15); } 40% { transform: rotate(14deg) scale(1.15); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+  @keyframes emo-wave { 0%,60%,100% { transform: rotate(0deg); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes emo-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes emo-bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-6px) scale(1.2); } 65% { transform: translateY(1px) scale(.95); } }
+  @keyframes emo-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes emo-fly { 0% { transform: translate(-50%,-50%) scale(.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; } }
+  .emo-sticker { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; border: 0; border-radius: 16px; background: var(--doiq-primary-50); cursor: pointer; transform: scale(0); opacity: 0; transition: background-color .2s ease; }
+  .emo-sticker.on-dark { background: rgba(244,164,151,0.16); }
+  [data-fade-done="1"] .emo-sticker, .emo-sticker.now { animation: emo-pop .7s cubic-bezier(.34,1.56,.64,1) .25s forwards; }
+  .emo-sticker:hover { background: var(--doiq-primary-100); }
+  .emo-sticker.on-dark:hover { background: rgba(244,164,151,0.28); }
+  .emo-sticker:hover > span, h2:hover .emo-sticker > span { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-wave { display: inline-block; transform-origin: 70% 80%; animation: emo-wave 2.2s ease .6s 2; }
+  h1:hover .emo-wave, .emo-hov:hover .emo-wave { animation: emo-wave 1.2s ease infinite; }
+  .emo-float { display: inline-block; animation: emo-float 3.2s ease-in-out infinite; }
+  .emo-li { display: inline-block; width: 20px; flex-shrink: 0; font-size: 14px; line-height: 24px; text-align: center; }
+  .emo-row { transition: transform .25s ease; }
+  .emo-row:hover { transform: translateX(4px); }
+  .emo-row:hover .emo-li, .emo-hov:hover .emo-li { animation: emo-bounce .5s ease; }
+  .emo-hov:hover .emo-wig { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-chip { display: inline-block; margin-right: 4px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  button:hover .emo-chip { transform: scale(1.35) rotate(-12deg); }
+  .emo-nudge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-primary:hover .emo-nudge { transform: translateX(6px) rotate(-10deg) scale(1.2); }
+  .btn-secondary:hover .emo-nudge { transform: translateX(-6px) rotate(10deg) scale(1.2); }
+  .emo-peek-wrap { position: relative; }
+  .emo-peek { position: absolute; right: 16px; bottom: -8px; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(24px) rotate(-12deg); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; z-index: 3; }
+  .emo-peek-wrap:hover .emo-peek { opacity: 1; transform: translateY(-20px) rotate(8deg); }
+  .emo-card { position: absolute; top: -14px; right: 20px; z-index: 3; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(10px) scale(.4) rotate(-20deg); transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+  .emo-card-host:hover .emo-card, .emo-card-host:focus-visible .emo-card { opacity: 1; transform: translateY(0) scale(1) rotate(10deg); }
+  .emo-heart { display: inline-block; animation: emo-beat 1.6s ease infinite; }
+  .emo-burst { position: fixed; z-index: 80; pointer-events: none; font-size: 24px; line-height: 1; animation: emo-fly .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .scroll-rail { position: fixed; top: 58px; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+  .scroll-fill { height: 100%; width: 0; background: var(--doiq-primary-600); border-radius: 0 4px 4px 0; }
+  .scroll-rocket { position: absolute; top: -9px; left: 0; font-size: 16px; line-height: 1; transform: translateX(-50%) rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .emo-sticker, [data-fade-done="1"] .emo-sticker { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .emo-wave, .emo-float, .emo-heart, .emo-burst { animation: none !important; }
+    .emo-row:hover { transform: none; }
+  }
+
+
+  /* ---------- birth certificate ---------- */
+  .bc { grid-column: span 12; position: relative; background: #ffffff; border-radius: 8px; padding: 10px; box-shadow: var(--shadow-card); }
+  .bc-frame { border-radius: 4px; padding: 10px; background-color: var(--doiq-primary-50); background-image: radial-gradient(circle at 50% 50%, transparent 5px, var(--doiq-primary-200) 5.6px, var(--doiq-primary-200) 6.4px, transparent 7px); background-size: 14px 14px; border: 2px solid var(--doiq-primary-600); }
+  .bc-paper { position: relative; overflow: hidden; background: #ffffff; border: 4px double var(--doiq-primary-600); border-radius: 2px; padding: 20px 28px 24px; }
+  .bc-water { position: absolute; left: 50%; top: 55%; transform: translate(-50%,-50%) rotate(-12deg); font-family: var(--font-bn); font-weight: 700; font-size: clamp(160px,22vw,300px); line-height: 1; color: rgba(229,83,61,0.04); pointer-events: none; user-select: none; }
+  .bc-top { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--divider); }
+  .bc-title { display: flex; flex-direction: column; gap: 2px; }
+  .bc-dept { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--doiq-primary-700); }
+  .bc-tline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  .bc-tbn { font-family: var(--font-bn); font-size: 24px; line-height: 32px; font-weight: 700; color: var(--doiq-primary-600); }
+  .bc-ten { font-size: 24px; line-height: 32px; font-weight: 800; color: var(--text-heading); }
+  .bc-sub { font-size: 12px; line-height: 20px; color: var(--text-secondary); font-style: italic; }
+  .bc-regs { display: flex; flex-direction: column; align-items: flex-end; }
+  .bc-reg { font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: .04em; color: var(--text-tertiary); white-space: nowrap; }
+  .bc-body { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: stretch; }
+  .bc-idrow { display: grid; grid-template-columns: 132px minmax(0,1fr); gap: 20px; align-items: start; }
+  .bc-col { display: flex; flex-direction: column; gap: 16px; }
+  .bc-fields { display: flex; flex-direction: column; }
+  .bc-row { display: grid; grid-template-columns: 16px 124px minmax(0,1fr); gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--border-card); }
+  .bc-no { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--doiq-primary-500); }
+  .bc-k { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1; }
+  .bc-kbn { font-family: var(--font-bn); font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-primary); }
+  .bc-ken { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  .bc-v { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--doiq-primary-800); }
+  .bc-v i { font-weight: 500; }
+  .bc-bn { font-family: var(--font-bn); font-weight: 500; color: var(--text-tertiary); margin-left: 6px; }
+  .bc-side { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .bc-photo { position: relative; width: 120px; height: 142px; padding: 6px; background: #ffffff; border: 1px solid var(--divider); box-shadow: var(--shadow-card); transform: rotate(-3deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .bc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: var(--doiq-primary-100); }
+  .bc:hover .bc-photo { transform: rotate(2deg); }
+  .bc-tape { position: absolute; width: 48px; height: 16px; background: rgba(249,197,189,0.75); }
+  .bc-caption { margin-top: 8px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  .bc-seal { position: absolute; right: -30px; top: -18px; width: 72px; height: 72px; transform: rotate(-14deg); opacity: .9; }
+  .bc-ring { width: 100%; height: 100%; animation: bt-spin 26s linear infinite; }
+  .bc-seal-in { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
+  .bc-remarks { position: relative; padding: 16px 20px; height: 100%; border: 1px solid var(--divider); border-radius: 8px; background-color: var(--neutral-50); }
+  .bc-remarks p { position: relative; margin: 12px 0 0; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .bc-remarks p.bc-lead { font-size: 16px; line-height: 26px; font-weight: 600; color: var(--text-primary); }
+  .bc-decl { padding: 12px 14px; border-radius: 8px; background: #fff3db; }
+  .bc-q { margin: 6px 0 2px; font-size: 16px; line-height: 24px; font-weight: 600; color: #93310d; }
+  .bc-said { font-size: 12px; line-height: 22px; color: #b63f07; }
+  .bc-sign { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; width: 260px; flex-shrink: 0; }
+  .bc-end { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 32px; padding-top: 0; }
+  .bc-endnote { font-size: 12px; line-height: 22px; font-style: italic; color: var(--text-tertiary); }
+  .bc-verified { position: absolute; top: -34px; right: -4px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 2px solid #308932; border-radius: 4px; color: #308932; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-8deg); background: rgba(226,246,226,0.7); }
+  .bc-sig { font-size: 22px; line-height: 30px; font-weight: 500; font-style: italic; color: var(--doiq-primary-700); letter-spacing: -.01em; transform: rotate(-3deg); white-space: nowrap; }
+  .bc-sigline { width: 100%; padding-top: 6px; border-top: 1px solid var(--text-primary); font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); }
+  @media (max-width: 1000px) {
+    .bc-body { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 680px) {
+    .bc-idrow { grid-template-columns: minmax(0,1fr); }
+    .bc-end { flex-direction: column; align-items: center; margin-top: 48px; }
+    .bc-endnote { order: 2; text-align: center; }
+    .bc-top { flex-direction: column; align-items: flex-start; }
+    .bc-regs { align-items: flex-start; }
+    .bc-seal { right: calc(50% - 90px); }
+    .bc { padding: 6px; } .bc-frame { padding: 6px; } .bc-paper { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bc-ring { animation: none !important; } }
+  /* ---------- about bento ---------- */
+  @keyframes bt-spin { to { transform: rotate(360deg); } }
+  @keyframes bt-drift { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(12px,-16px) rotate(20deg); } 66% { transform: translate(-10px,10px) rotate(-14deg); } }
+  @keyframes bt-marquee { to { transform: translateX(-50%); } }
+  .bt-drift { position: absolute; font-size: 28px; line-height: 1; opacity: .5; pointer-events: none; animation: bt-drift 9s ease-in-out infinite; z-index: 1; }
+  .bt-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .bt-tile { position: relative; border-radius: 16px; padding: 24px; }
+  .bt-photo { grid-column: span 4; grid-row: span 2; background: var(--doiq-primary-600); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; }
+  .bt-story { grid-column: span 8; background: #171717; padding: 32px; }
+  .bt-quote { grid-column: span 5; background: #fff3db; border: 1px solid #feda89; }
+  .bt-stats { grid-column: span 3; background: #e2f6e2; border: 1px solid #c6ecc6; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .bt-label { grid-column: span 12; margin-top: 24px; }
+  .bt-what { grid-column: span 4; }
+  .bt-worked { grid-column: span 12; background: #ffffff; border: 1px solid var(--divider); display: flex; align-items: center; gap: 24px; padding: 20px 24px; overflow: hidden; }
+  .bt-worked-head { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding-right: 24px; border-right: 1px solid var(--divider); }
+  .bt-ring-wrap { position: relative; width: 220px; height: 220px; }
+  .bt-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: bt-spin 22s linear infinite; }
+  .bt-avatar { position: absolute; inset: 34px; border-radius: 50%; overflow: hidden; border: 4px solid #ffffff; background: #fbd9d4; }
+  .bt-wave { position: absolute; right: 18px; bottom: 22px; font-size: 36px; line-height: 1; }
+  .bt-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 36px; background: #ffffff; color: var(--doiq-primary-800); font-size: 12px; line-height: 22px; font-weight: 600; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bt-photo:hover .bt-chip { transform: rotate(calc(var(--r, 0deg) * -1)); }
+  .bt-sticker { position: absolute; top: -16px; right: 20px; z-index: 3; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; background: #ffffff; border: 1px solid var(--divider); font-size: 26px; line-height: 1; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .emo-hov:hover .bt-sticker { transform: rotate(calc(var(--r, 0deg) * -2)) scale(1.12); }
+  .bt-stat { display: flex; flex-direction: column; }
+  .bt-num { font-size: 32px; line-height: 38px; font-weight: 800; color: #255627; }
+  .bt-lab { font-size: 12px; line-height: 22px; font-weight: 500; color: #296c2b; }
+  .bt-marquee { flex: 1; min-width: 0; overflow: hidden; }
+  .bt-track { display: flex; align-items: center; gap: 48px; width: max-content; animation: bt-marquee 26s linear infinite; }
+  .bt-marquee:hover .bt-track { animation-play-state: paused; }
+  .bt-logo { display: flex; flex-direction: column; align-items: center; gap: 6px; filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bt-logo:hover { filter: grayscale(0); opacity: 1; transform: rotate(-4deg) scale(1.06); }
+  .bt-sep { font-size: 18px; color: var(--doiq-primary-300); }
+  @media (max-width: 1024px) {
+    .bt-photo { grid-column: span 12; grid-row: auto; }
+    .bt-story { grid-column: span 12; }
+    .bt-quote { grid-column: span 7; }
+    .bt-stats { grid-column: span 5; }
+  }
+  @media (max-width: 768px) {
+    .bt-quote, .bt-stats, .bt-what { grid-column: span 12; }
+    .bt-worked { flex-direction: column; align-items: flex-start; }
+    .bt-worked-head { border-right: 0; padding-right: 0; }
+    .bt-marquee { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bt-ring, .bt-drift, .bt-track { animation: none !important; }
+    .bt-marquee { overflow-x: auto; }
+  }
+  .nav-kebab { display: none; }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .nav-kebab { display: flex !important; }
+    .hero-year-mark { top: 80px !important; }
+    .hero-creation-mark { top: 150px !important; transform: none !important; }
+    .hero-section { min-height: auto !important; padding-top: 224px !important; padding-bottom: 48px !important; }
+    .skills-grid-cell { min-width: 0 !important; padding: 8px 2px !important; }
+    .skills-grid-cell span:first-child { font-size: 12px !important; }
+    .skills-grid-cell span:last-child { font-size: 10px !important; letter-spacing: .02em !important; }
+    .testi-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
+    .testi-track { animation: none !important; }
+    .testi-track > * { scroll-snap-align: start; }
+  }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#171717;opacity:.4;pointer-events:none;z-index:60;transition:width .18s ease,height .18s ease,background-color .18s ease,opacity .18s ease"></div>
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="#top" style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <ul class="nav-links" style="display:flex;gap:32px;align-items:center;list-style:none;margin:0;padding:0">
+      <li><a href="#about" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">About</a></li>
+      <li><a href="#work" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Work</a></li>
+      <li><a href="#testimonials" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Praise</a></li>
+      <li><a href="resume.html" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Resume</a></li>
+      <li><a href="#contact" class="btn-primary" style="display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:14px;line-height:24px;font-weight:600" data-hover="">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-kebab" onClick="{{ toggleMenu }}" aria-label="Menu" style="align-items:center;justify-content:center;width:36px;height:36px;background:var(--bg-surface);border:1px solid var(--border-card);border-radius:8px;cursor:pointer;color:var(--text-primary)">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="60" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="128" cy="196" r="16"/></svg>
+    </button>
+  </nav>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:58px;left:0;right:0;z-index:39;background:var(--bg-surface);box-shadow:var(--shadow-topbar);display:flex;flex-direction:column;padding:8px 16px 16px">
+      <a href="#about" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">About</a>
+      <a href="#work" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Work</a>
+      <a href="#testimonials" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Praise</a>
+      <a href="resume.html" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Resume</a>
+      <a href="#contact" onClick="{{ closeMenu }}" class="btn-primary" style="margin-top:16px;display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">Contact</a>
+    </div>
+  </sc-if>
+  <div class="scroll-rail" aria-hidden="true"><div ref="{{ railRef }}" class="scroll-fill"></div><span ref="{{ rocketRef }}" class="scroll-rocket">🚀</span></div>
+
+
+  <section id="top" class="hero-section" style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:128px clamp(16px,4vw,48px) clamp(56px,8vh,96px);overflow:hidden;background:var(--bg-surface);border-bottom:1px solid var(--divider)">
+    <div class="hero-creation-mark" style="position:absolute;top:50%;right:clamp(8px,3vw,48px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;font-weight:700;user-select:none;pointer-events:none;color:rgba(229,83,61,0.07)" aria-hidden="true">
+      <span data-text="সৃষ্টি" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:12vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.4s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.4s steps(1) infinite">সৃষ্টি</span>
+      <span style="font-size:2vw;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-top:4px">Creation</span>
+    </div>
+
+    <div class="hero-year-mark" style="position:absolute;top:80px;left:clamp(12px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;user-select:none;pointer-events:none;color:rgba(229,83,61,0.06)" aria-hidden="true">
+      <span style="font-family:var(--font-bn);font-weight:700;font-size:8vw;line-height:1;display:flex;align-items:baseline;gap:.15em">
+        <span>২০২৬</span>
+        <span style="font-family:var(--font);font-weight:400;font-size:1.8vw;letter-spacing:.2em;text-transform:uppercase">2026</span>
+      </span>
+      <span style="font-family:var(--font);font-weight:600;font-size:1vw;letter-spacing:.3em;text-transform:uppercase">Portfolio</span>
+    </div>
+
+    <div style="margin-bottom:24px;color:var(--doiq-primary-600);font-weight:500;position:relative;z-index:2">
+      <span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1;font-size:24px">
+        <span data-text="নমস্কার" style="position:relative;display:inline-block;font-family:var(--font-bn);font-weight:600" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4s steps(1) infinite">নমস্কার</span>
+        <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary)">Hello <span class="emo-wave" aria-hidden="true" style="font-size:16px">👋</span></span>
+      </span>
+    </div>
+
+    <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1.2;letter-spacing:-0.01em;color:var(--text-heading);max-width:960px;margin:0;position:relative;z-index:2">Let's sauce it up with <span style="color:var(--doiq-primary-600)">data &amp; design.</span> <span class="emo-float" aria-hidden="true">🌶️</span></h1>
+
+    <div style="margin-top:32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2">
+      <span style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:36px;background:var(--doiq-primary-50);color:var(--doiq-primary-700);font-size:14px;line-height:24px;font-weight:600">{{ role }}</span>
+      <span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1">
+        <span style="font-family:var(--font-bn);font-size:16px;color:var(--text-secondary)">{{ roleBn }}</span>
+        <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">{{ roleBnEn }}</span>
+      </span>
+    </div>
+
+    <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2">
+      <a href="#work" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">View work
+        <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+      </a>
+      <a href="resume.html" class="btn-secondary" style="display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600" data-hover=""><span class="emo-nudge" aria-hidden="true">📄</span> View resume</a>
+    </div>
+  </section>
+
+  <div style="border-bottom:1px solid var(--divider);overflow:hidden;background:var(--bg-surface)">
+    <div style="display:grid;grid-template-columns:repeat(7,1fr)">
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">চিন্তা</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Think <span class="emo-wig" aria-hidden="true">🤔</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">সমাধান</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Solve <span class="emo-wig" aria-hidden="true">🧩</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">নকশা</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Design <span class="emo-wig" aria-hidden="true">🎨</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">নির্মাণ</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Build <span class="emo-wig" aria-hidden="true">🛠️</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">যাচাই</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Validate <span class="emo-wig" aria-hidden="true">✅</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="border-right:1px solid var(--divider);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">বিস্তার</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Scale <span class="emo-wig" aria-hidden="true">📈</span></span></div>
+      <div class="skills-grid-cell emo-hov" style="padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-family:var(--font-bn);font-weight:600;font-size:18px;line-height:24px;color:var(--text-primary)">বৃদ্ধি</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Grow <span class="emo-wig" aria-hidden="true">🌱</span></span></div>
+    </div>
+    <div style="height:4px;background:var(--doiq-primary-600)"></div>
+  </div>
+
+  <section id="about" class="bt-section" style="position:relative;padding:clamp(56px,8vw,96px) clamp(16px,4vw,48px);overflow:hidden">
+    <span class="bt-drift" aria-hidden="true" style="top:8%;left:62%;animation-delay:0s">✨</span>
+    <span class="bt-drift" aria-hidden="true" style="top:46%;left:2%;animation-delay:-3s">🌀</span>
+    <span class="bt-drift" aria-hidden="true" style="top:78%;left:90%;animation-delay:-6s">⭐</span>
+    <div data-fade="" style="margin-bottom:40px;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-family:var(--font-bn);font-weight:600;font-size:12px;line-height:22px;color:#fff;background:var(--doiq-primary-600);padding:0 8px;border-radius:4px">০২</span>
+        <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--text-tertiary)"><span style="font-family:var(--font-bn);font-size:12px">পরিচয়</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Introduction</span></span>
+      </div>
+      <h2 style="font-size:32px;line-height:38px;font-weight:700;color:var(--text-heading);margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <span style="display:inline-flex;flex-direction:column;gap:4px;line-height:1"><span data-text="আমার গল্প" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:32px;font-weight:600;line-height:1;color:var(--text-heading);" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">আমার গল্প</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">My Story</span></span>
+        <span style="color:var(--text-tertiary)">—</span><span style="color:var(--doiq-primary-600)">who's behind the pixels?</span><button type="button" class="emo-sticker" data-burst="📖" aria-label="Celebrate: My story"><span aria-hidden="true">📖</span></button>
+      </h2>
+    </div>
+
+    <div class="bt-grid">
+      <div data-fade="" class="bc emo-hov" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+        <div class="bc-frame"><div class="bc-paper">
+          <span class="bc-water" aria-hidden="true">পরিচয়</span>
+          <div class="bc-top">
+            <div class="bc-title">
+              <span class="bc-dept">Republic of Pixels · Department of Problem Solving</span>
+              <span class="bc-tline"><span class="bc-tbn">পরিচয় সনদ</span><span class="bc-ten">Certificate About Me</span></span>
+              <span class="bc-sub">of a product designer, issued under the Good Design Act</span>
+            </div>
+            <div class="bc-regs"><span class="bc-reg">Reg. No. DR / UX / 6+</span><span class="bc-reg">Form ∞ · Original copy</span></div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-col">
+              <div class="bc-idrow">
+                <div class="bc-side">
+                  <div class="bc-photo"><i class="bc-tape" style="left:-14px;top:10px;transform:rotate(-38deg)"></i><i class="bc-tape" style="right:-14px;top:10px;transform:rotate(38deg)"></i><img src="assets/profile.png" alt="Debarashmi Roy" /></div>
+                  <div class="bc-seal"><svg class="bc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bcCircle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#e5533d" stroke-width="3"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e5533d" stroke-width="1.5"/><text font-size="13" font-weight="800" letter-spacing="2.6" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#bcCircle">PROBLEM SOLVER ✦ DATA × DESIGN ✦ CERTIFIED ✦ </textPath></text></svg><span class="bc-seal-in emo-wave" aria-hidden="true">👋</span></div>
+                  <span class="bc-caption">Photo of the holder</span>
+                </div>
+                <div class="bc-fields"><div class="bc-row"><span class="bc-no">১</span><span class="bc-k"><span class="bc-kbn">নাম</span><span class="bc-ken">Name</span></span><span class="bc-v">Debarashmi Roy <span class="bc-bn">দেবরশ্মি রায়</span></span></div><div class="bc-row"><span class="bc-no">২</span><span class="bc-k"><span class="bc-kbn">শুরু</span><span class="bc-ken">Origin story</span></span><span class="bc-v">A designer — the day <i>“why does this exist?”</i> came before <i>“how should it look?”</i></span></div><div class="bc-row"><span class="bc-no">৩</span><span class="bc-k"><span class="bc-kbn">কর্মস্থল</span><span class="bc-ken">Place of work</span></span><span class="bc-v">DoSelect, Info Edge 💜</span></div></div>
+              </div>
+              <div class="bc-fields"><div class="bc-row"><span class="bc-no">৪</span><span class="bc-k"><span class="bc-kbn">বয়স</span><span class="bc-ken">Age in SaaS</span></span><span class="bc-v">6+ years 🗓️</span></div><div class="bc-row"><span class="bc-no">৫</span><span class="bc-k"><span class="bc-kbn">সৃষ্টি</span><span class="bc-ken">Products delivered</span></span><span class="bc-v">10+ shipped 🚢</span></div><div class="bc-row"><span class="bc-no">৬</span><span class="bc-k"><span class="bc-kbn">সমাধান</span><span class="bc-ken">Problems solved</span></span><span class="bc-v">∞ and counting 🧩</span></div><div class="bc-row"><span class="bc-no">৭</span><span class="bc-k"><span class="bc-kbn">পরিচিতি</span><span class="bc-ken">Known for</span></span><span class="bc-v">UX × systems thinking × a little AI magic ✨</span></div></div>
+              <div class="bc-decl">
+              <span class="bc-k"><span class="bc-kbn">ঘোষণা</span><span class="bc-ken">Declaration of the holder</span></span>
+              <p class="bc-q">“Life is a bundle of problems, and you need to solve it anyhow.”</p>
+              <span class="bc-said">~ that's me, I said it… <span class="emo-wig" aria-hidden="true">🫡</span></span>
+            </div>
+            </div>
+            <div class="bc-remarks">
+            <span class="bt-sticker" aria-hidden="true" style="--r:8deg;top:-18px;right:20px">✍️</span>
+            <span class="bc-k"><span class="bc-kbn">মন্তব্য</span><span class="bc-ken">Remarks of the registrar</span></span>
+            <p class="bc-lead">I love untangling messy problems and turning them into experiences that just make sense. With 6+ years in SaaS product design, I'm currently designing products at DoSelect (Info Edge), where I've shipped everything from AI-powered assessment creation and AI interviews to proctoring experiences and recruiter workflows.</p>
+            <p>I'm happiest at the intersection of UX, systems thinking, and a little bit of AI magic — asking "Why does this exist?" before "How should it look?" Whether it's simplifying a complex enterprise workflow or shaping a product from scratch, I enjoy finding elegant solutions to complicated problems.</p>
+            <p>I believe good design isn't about adding more — it's about knowing what to take away. I rely on user research, data, and healthy curiosity to build products that feel intuitive, scalable, and genuinely useful. If there's a smarter way to solve a problem, you'll probably find me sketching it on a whiteboard (or convincing Figma to do something it probably shouldn't).</p>
+          </div>
+          </div>
+          <div class="bc-end">
+            <span class="bc-endnote">This certificate is issued for the purpose of saying hello 👋</span>
+            <div class="bc-sign">
+              <span class="bc-verified"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Verified 😎</span>
+              <span class="bc-sig">Debarashmi&nbsp;Roy</span>
+              <span class="bc-sigline">Signature of the holder · Valid for life</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="bt-label">
+        <h3 style="margin:0;font-size:24px;line-height:34px;font-weight:600;color:var(--text-heading);display:flex;align-items:center;gap:4px">What I do<button type="button" class="emo-sticker now" data-burst="🛠️" aria-label="Celebrate: What I do"><span aria-hidden="true">🛠️</span></button></h3>
+      </div>
+
+      <div data-fade="" class="bt-tile bt-what emo-hov" style="background:#ffffff;border:1px solid var(--divider);opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+        <span class="bt-sticker" aria-hidden="true" style="--r:-6deg">🎨</span>
+        <div style="display:inline-flex;flex-direction:column;gap:4px;margin-bottom:24px"><span data-text="নকশা" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:40px;font-weight:600;line-height:1;color:var(--doiq-primary-300);" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">নকশা</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--doiq-primary-300)">Design</span></div>
+        <h4 style="font-size:20px;line-height:29px;font-weight:600;color:var(--text-heading);margin:0 0 8px">Product Design</h4>
+        <p style="font-size:14px;line-height:24px;color:var(--text-secondary);margin:0">End-to-end UX from discovery to pixel-perfect handoff — making complex products feel intuitive and human.</p>
+      </div>
+      <div data-fade="" class="bt-tile bt-what emo-hov" style="background:#fbd9d4;border:1px solid #f9c5bd;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1) 0.08s,transform .7s cubic-bezier(.22,1,.36,1) 0.08s">
+        <span class="bt-sticker" aria-hidden="true" style="--r:5deg">📊</span>
+        <div style="display:inline-flex;flex-direction:column;gap:4px;margin-bottom:24px"><span data-text="সৃষ্টি" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:40px;font-weight:600;line-height:1;color:var(--doiq-primary-500);" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সৃষ্টি</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--doiq-primary-500)">Creation</span></div>
+        <h4 style="font-size:20px;line-height:29px;font-weight:600;color:var(--text-heading);margin:0 0 8px">Data &amp; Design</h4>
+        <p style="font-size:14px;line-height:24px;color:var(--text-secondary);margin:0">Bringing structure to chaos — dashboards, assessment systems, and data-rich interfaces that actually make sense.</p>
+      </div>
+      <div data-fade="" class="bt-tile bt-what emo-hov" style="background:#171717;border:1px solid #171717;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1) 0.16s,transform .7s cubic-bezier(.22,1,.36,1) 0.16s">
+        <span class="bt-sticker" aria-hidden="true" style="--r:-4deg">🔍</span>
+        <div style="display:inline-flex;flex-direction:column;gap:4px;margin-bottom:24px"><span data-text="প্রবাহ" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:40px;font-weight:600;line-height:1;color:var(--doiq-primary-300);" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রবাহ</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--doiq-primary-300)">Flow</span></div>
+        <h4 style="font-size:20px;line-height:29px;font-weight:600;color:#ffffff;margin:0 0 8px">UX Research</h4>
+        <p style="font-size:14px;line-height:24px;color:#d4d4d4;margin:0">An avid problem solver who digs into user needs to find the 'why' before ever touching a wireframe.</p>
+      </div>
+
+      <div data-fade="" class="bt-tile bt-worked" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1) 0.1s,transform .7s cubic-bezier(.22,1,.36,1) 0.1s">
+        <div class="bt-worked-head">
+          <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--doiq-primary-700)">Worked with</span>
+          <span class="emo-float" aria-hidden="true" style="font-size:24px">🤝</span>
+        </div>
+        <div class="bt-marquee" aria-label="Companies I've worked with">
+          <div class="bt-track"><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><img src="assets/logo-infoedge.png" alt="Info Edge" draggable="false" style="height:100%;max-width:120px;object-fit:contain" /></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Info Edge</span></div><span class="bt-sep" aria-hidden="true">✦</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><svg role="img" aria-label="Simplilearn" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 166 51" style="height:100%;width:auto;max-width:130px">
+              <path fill="#0041C2" d="M7.19 33.54c-2.376 0-4.94-.78-7.19-2.531l2.032-3.126c1.844 1.344 3.688 2 5.283 2 1.375 0 2-.5 2-1.25v-.062c0-1.032-1.625-1.344-3.47-1.938C3.501 25.976.844 24.85.844 21.6v-.063c0-3.407 2.75-5.314 6.127-5.314 2.125 0 4.407.72 6.252 1.938l-1.813 3.283c-1.657-.97-3.314-1.563-4.533-1.563-1.157 0-1.75.5-1.75 1.156v.063c0 .875 1.594 1.438 3.407 2 2.344.75 5.064 1.907 5.064 4.97v.063c0 3.72-2.782 5.408-6.408 5.408M16.472 14.63v-4.22h5.002v4.22zm.125 18.598V16.473h4.752v16.755zM25.186 33.228V16.473h4.751v2.376c1.094-1.407 2.532-2.688 4.94-2.688 2.218 0 3.844.938 4.72 2.657 1.468-1.75 3.219-2.657 5.5-2.657 3.533 0 5.659 2.125 5.659 6.158v10.91h-4.752v-9.347c0-2.25-1-3.407-2.782-3.407s-2.876 1.156-2.876 3.407v9.346h-4.75v-9.346c0-2.25-1.001-3.407-2.783-3.407s-2.876 1.156-2.876 3.407v9.346zM54.263 40.591V16.473h4.751v2.407c1.157-1.594 2.72-2.72 5.22-2.72 3.908 0 7.628 3.064 7.628 8.66v.062c0 5.595-3.658 8.659-7.627 8.659-2.532 0-4.095-1.157-5.22-2.5v9.55zm8.752-11.082c2.22 0 4.095-1.814 4.095-4.627v-.062c0-2.782-1.875-4.627-4.095-4.627s-4.063 1.845-4.063 4.627v.062c0 2.782 1.844 4.627 4.063 4.627M74.95 33.228V10.41h4.752v22.82zM83.633 22.6v-4.22h5.001v4.22zm.125 17.991V24.445h4.751v16.146zM92.565 33.228V10.41h4.752v22.82z" />
+              <path fill="#F78100" d="M92.565 33.228V10.41h4.752v22.82zM109.094 33.603c-5.033 0-8.753-3.532-8.753-8.658v-.063c0-4.783 3.407-8.721 8.284-8.721 5.595 0 8.159 4.345 8.159 9.096 0 .375-.032.782-.063 1.25h-11.66c.469 2.157 1.97 3.283 4.095 3.283 1.595 0 2.72-.5 4.064-1.72l2.72 2.407c-1.595 1.97-3.814 3.126-6.846 3.126m-4.095-10.065h7.158c-.281-2.126-1.532-3.564-3.532-3.564s-3.251 1.407-3.626 3.564M124.451 33.54c-3.157 0-5.752-1.78-5.752-5.126v-.062c0-3.626 2.782-5.345 6.752-5.345 1.719 0 2.876.28 4.095.687v-.281c0-2-1.219-3.063-3.595-3.063-1.844 0-3.094.312-4.626.906l-1.188-3.626c1.844-.781 3.657-1.344 6.502-1.344 2.626 0 4.439.656 5.658 1.875 1.25 1.25 1.813 3.095 1.813 5.346v9.721h-4.595v-1.813c-1.157 1.282-2.72 2.126-5.064 2.126m1.438-3.281c2.25 0 3.72-1.188 3.72-2.939v-.844a7.5 7.5 0 0 0-3.033-.625c-2.031 0-3.282.813-3.282 2.313v.063c0 1.282 1.063 2.032 2.595 2.032M137.573 33.228V16.473h4.752v3.376c.969-2.282 2.5-3.813 5.345-3.688v4.97h-.25c-3.157 0-5.095 1.876-5.095 5.908v6.19zM150.013 33.228V16.473h4.752v2.376c1.094-1.407 2.532-2.688 4.907-2.688 3.627 0 5.69 2.344 5.69 6.22v10.847h-4.752v-9.346c0-2.25-1.031-3.407-2.876-3.407s-2.969 1.156-2.969 3.407v9.346z" />
+            </svg></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Simplilearn</span></div><span class="bt-sep" aria-hidden="true">✺</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><svg role="img" aria-label="Engati" width="856" height="247" viewBox="0 0 856 247" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:100%;width:auto;max-width:130px">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M110.262 153.305C109.688 145.274 108.567 138.676 108.567 132.403C108.811 128.89 109.795 125.468 111.455 122.363C114.897 115.459 118.913 108.867 121.75 102.026C124.074 96.3147 127.2 93.7389 132.045 94.869C133.216 95.1681 134.305 95.7276 135.23 96.506C136.155 97.2843 136.892 98.2614 137.387 99.3643C137.881 100.467 138.121 101.668 138.087 102.876C138.053 104.084 137.747 105.269 137.191 106.343C134.303 113.801 130.287 120.972 127.152 128.375C125.862 131.166 125.075 134.163 124.828 137.228C125.402 146.957 126.523 156.446 127.41 166.165C127.983 174.451 121.96 178.467 114.542 174.451C106.51 170.183 99.1009 165.272 91.0635 161.257C87.7668 159.668 84.0776 159.079 80.4502 159.561C71.2321 161.107 61.7951 160.748 52.7213 158.506C43.6475 156.263 35.1294 152.185 27.6927 146.523C20.256 140.861 14.0583 133.735 9.48217 125.586C4.90602 117.436 2.04845 108.434 1.08575 99.1373C-3.18251 60.155 27.4497 22.931 65.5543 21.8009C73.807 21.5656 82.0119 23.1318 89.5977 26.3904C105.919 33.5472 111.63 52.7544 104.801 71.9644C100.502 83.7613 93.3157 94.2929 83.8981 102.597C79.3086 106.613 73.8585 106.865 71.0302 103.17C67.588 98.5808 69.0222 94.3183 73.0381 90.8675C81.6435 82.8359 88.7945 73.6568 90.8025 61.6093C93.3841 48.1132 86.5342 39.2612 73.0381 38.131C47.2392 35.5494 22.0656 56.4604 17.4847 83.9546C13.4689 110.006 30.9808 137.248 56.1515 142.397C64.0854 143.912 72.2243 144.018 80.1949 142.709C86.2187 141.831 91.0549 141.831 95.9513 145.291C100.217 147.855 104.548 150.173 110.262 153.305Z" fill="#AE1536" />
+              <path d="M157.026 102.591C156.963 102.47 157.216 91.9776 157.216 91.9776C156.933 87.5715 157.125 83.1477 157.789 78.7827C159.224 67.3089 162.058 59.0104 166.395 53.8616C170.144 49.5848 174.609 45.9935 179.59 43.2483C187.696 40.0412 196.36 38.481 205.076 38.6588C212.35 38.662 219.487 40.6356 225.729 44.3698C231.779 47.8127 236.523 53.1569 239.225 59.5727C241.806 65.8489 243.241 75.8942 243.241 89.3903V140.363H230.619V93.1107C230.871 85.4447 230.39 77.7723 229.185 70.1974C228.205 64.5277 225.023 59.4754 220.333 56.142C215.744 53.2535 209.473 52.1262 200.561 52.1262C193.152 52.0871 185.922 54.3968 179.908 58.7236C173.884 63.3132 172.048 70.4499 171.128 76.5597C170.099 85.6631 169.697 94.8265 169.926 103.985V140.394H157.026V102.591Z" fill="#403F42" />
+              <path d="M316.785 137.305C306.771 137.336 296.973 134.393 288.634 128.849C280.294 123.305 273.789 115.409 269.942 106.163C266.095 96.9174 265.081 86.7375 267.027 76.9141C268.973 67.0908 273.792 58.0664 280.873 50.9853C287.954 43.9041 296.978 39.0851 306.802 37.139C316.625 35.193 326.805 36.2076 336.051 40.0543C345.297 43.901 353.193 50.4065 358.737 58.746C364.281 67.0856 367.224 76.8836 367.193 86.8978C367.172 100.26 361.855 113.07 352.406 122.519C342.957 131.967 330.148 137.285 316.785 137.305ZM316.785 48.733C309.311 48.733 302.005 50.9492 295.791 55.1015C289.576 59.2539 284.733 65.1557 281.873 72.0608C279.013 78.9658 278.264 86.5639 279.722 93.8943C281.181 101.225 284.78 107.958 290.064 113.243C295.349 118.528 302.083 122.127 309.413 123.585C316.743 125.043 324.342 124.295 331.247 121.435C338.152 118.574 344.054 113.731 348.206 107.516C352.358 101.302 354.574 93.996 354.574 86.522C354.58 81.5579 353.607 76.6414 351.709 72.0541C349.812 67.4667 347.029 63.2986 343.519 59.7885C340.009 56.2783 335.841 53.495 331.253 51.5979C326.666 49.7009 321.749 48.7273 316.785 48.733Z" fill="#403F42" />
+              <path d="M442.013 36.4272C449.149 36.2431 456.237 37.6391 462.77 40.5153C469.303 43.3915 475.119 47.6768 479.802 53.0643C488.827 62.7727 493.752 75.5919 493.551 88.8454V141.008H480.055V118.347C473.15 131.542 460.282 138.685 441.95 140.38C435.038 140.628 428.154 139.377 421.771 136.711C415.388 134.046 409.658 130.03 404.976 124.939C395.919 115.209 390.817 102.451 390.666 89.1593C390.516 75.8675 395.327 62.9972 404.161 53.0643C408.86 47.6803 414.689 43.3982 421.231 40.5227C427.773 37.6472 434.869 36.2488 442.013 36.4272ZM442.013 48.73C436.909 48.7164 431.857 49.7512 427.17 51.7703C422.482 53.7893 418.259 56.7497 414.763 60.4678C411.061 64.1974 408.139 68.6278 406.169 73.4998C404.199 78.3718 403.22 83.5877 403.289 88.8425C403.251 95.8493 405.023 102.747 408.435 108.867C411.664 114.878 416.54 119.843 422.49 123.181C428.32 126.587 434.958 128.365 441.709 128.327C464.37 126.003 476.925 112.886 479.498 88.7794C479.62 83.5427 478.694 78.3345 476.772 73.4615C474.851 68.5884 471.974 64.149 468.311 60.4047C465.013 56.697 460.96 53.7372 456.425 51.7237C451.889 49.7102 446.975 48.6895 442.013 48.73Z" fill="#403F42" />
+              <path d="M557.77 136.737C552.152 139.106 546.102 140.278 540.006 140.179C530.276 139.605 522.554 134.468 517.092 124.976C513.417 119.067 511.703 112.146 512.196 105.204V2.34126H525.064V50.1756H548.542V61.0987H525.064V103.216C526.498 116.411 530.21 124.119 535.359 127.26C538.238 128.679 541.431 129.344 544.637 129.19C547.843 129.036 550.958 128.07 553.688 126.382C555.447 130.713 556.577 134.416 557.77 136.737Z" fill="#403F42" />
+              <path d="M582.381 0.333374C585.188 0.360289 587.872 1.48711 589.856 3.47169C591.841 5.45626 592.968 8.14018 592.995 10.9467C592.995 13.7615 591.876 16.461 589.886 18.4514C587.896 20.4418 585.196 21.5599 582.381 21.5599C579.566 21.5599 576.867 20.4418 574.877 18.4514C572.886 16.461 571.768 13.7615 571.768 10.9467C571.709 9.54904 571.959 8.15558 572.502 6.86618C573.044 5.57679 573.865 4.42339 574.906 3.48868C575.881 2.49311 577.043 1.70141 578.327 1.15969C579.61 0.617973 580.988 0.337079 582.381 0.333374ZM576.105 41.3236H588.726V140.443H576.105V41.3236Z" fill="#403F42" />
+            </svg></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Engati</span></div><span class="bt-sep" aria-hidden="true">❋</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><img src="assets/logo-infosolz.png" alt="Infosolz" draggable="false" style="height:100%;max-width:120px;object-fit:contain" /></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Infosolz</span></div><span class="bt-sep" aria-hidden="true">✸</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><img src="assets/logo-infoedge.png" alt="" draggable="false" style="height:100%;max-width:120px;object-fit:contain" /></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Info Edge</span></div><span class="bt-sep" aria-hidden="true">✦</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 166 51" style="height:100%;width:auto;max-width:130px">
+              <path fill="#0041C2" d="M7.19 33.54c-2.376 0-4.94-.78-7.19-2.531l2.032-3.126c1.844 1.344 3.688 2 5.283 2 1.375 0 2-.5 2-1.25v-.062c0-1.032-1.625-1.344-3.47-1.938C3.501 25.976.844 24.85.844 21.6v-.063c0-3.407 2.75-5.314 6.127-5.314 2.125 0 4.407.72 6.252 1.938l-1.813 3.283c-1.657-.97-3.314-1.563-4.533-1.563-1.157 0-1.75.5-1.75 1.156v.063c0 .875 1.594 1.438 3.407 2 2.344.75 5.064 1.907 5.064 4.97v.063c0 3.72-2.782 5.408-6.408 5.408M16.472 14.63v-4.22h5.002v4.22zm.125 18.598V16.473h4.752v16.755zM25.186 33.228V16.473h4.751v2.376c1.094-1.407 2.532-2.688 4.94-2.688 2.218 0 3.844.938 4.72 2.657 1.468-1.75 3.219-2.657 5.5-2.657 3.533 0 5.659 2.125 5.659 6.158v10.91h-4.752v-9.347c0-2.25-1-3.407-2.782-3.407s-2.876 1.156-2.876 3.407v9.346h-4.75v-9.346c0-2.25-1.001-3.407-2.783-3.407s-2.876 1.156-2.876 3.407v9.346zM54.263 40.591V16.473h4.751v2.407c1.157-1.594 2.72-2.72 5.22-2.72 3.908 0 7.628 3.064 7.628 8.66v.062c0 5.595-3.658 8.659-7.627 8.659-2.532 0-4.095-1.157-5.22-2.5v9.55zm8.752-11.082c2.22 0 4.095-1.814 4.095-4.627v-.062c0-2.782-1.875-4.627-4.095-4.627s-4.063 1.845-4.063 4.627v.062c0 2.782 1.844 4.627 4.063 4.627M74.95 33.228V10.41h4.752v22.82zM83.633 22.6v-4.22h5.001v4.22zm.125 17.991V24.445h4.751v16.146zM92.565 33.228V10.41h4.752v22.82z" />
+              <path fill="#F78100" d="M92.565 33.228V10.41h4.752v22.82zM109.094 33.603c-5.033 0-8.753-3.532-8.753-8.658v-.063c0-4.783 3.407-8.721 8.284-8.721 5.595 0 8.159 4.345 8.159 9.096 0 .375-.032.782-.063 1.25h-11.66c.469 2.157 1.97 3.283 4.095 3.283 1.595 0 2.72-.5 4.064-1.72l2.72 2.407c-1.595 1.97-3.814 3.126-6.846 3.126m-4.095-10.065h7.158c-.281-2.126-1.532-3.564-3.532-3.564s-3.251 1.407-3.626 3.564M124.451 33.54c-3.157 0-5.752-1.78-5.752-5.126v-.062c0-3.626 2.782-5.345 6.752-5.345 1.719 0 2.876.28 4.095.687v-.281c0-2-1.219-3.063-3.595-3.063-1.844 0-3.094.312-4.626.906l-1.188-3.626c1.844-.781 3.657-1.344 6.502-1.344 2.626 0 4.439.656 5.658 1.875 1.25 1.25 1.813 3.095 1.813 5.346v9.721h-4.595v-1.813c-1.157 1.282-2.72 2.126-5.064 2.126m1.438-3.281c2.25 0 3.72-1.188 3.72-2.939v-.844a7.5 7.5 0 0 0-3.033-.625c-2.031 0-3.282.813-3.282 2.313v.063c0 1.282 1.063 2.032 2.595 2.032M137.573 33.228V16.473h4.752v3.376c.969-2.282 2.5-3.813 5.345-3.688v4.97h-.25c-3.157 0-5.095 1.876-5.095 5.908v6.19zM150.013 33.228V16.473h4.752v2.376c1.094-1.407 2.532-2.688 4.907-2.688 3.627 0 5.69 2.344 5.69 6.22v10.847h-4.752v-9.346c0-2.25-1.031-3.407-2.876-3.407s-2.969 1.156-2.969 3.407v9.346z" />
+            </svg></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Simplilearn</span></div><span class="bt-sep" aria-hidden="true">✺</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><svg aria-hidden="true" width="856" height="247" viewBox="0 0 856 247" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:100%;width:auto;max-width:130px">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M110.262 153.305C109.688 145.274 108.567 138.676 108.567 132.403C108.811 128.89 109.795 125.468 111.455 122.363C114.897 115.459 118.913 108.867 121.75 102.026C124.074 96.3147 127.2 93.7389 132.045 94.869C133.216 95.1681 134.305 95.7276 135.23 96.506C136.155 97.2843 136.892 98.2614 137.387 99.3643C137.881 100.467 138.121 101.668 138.087 102.876C138.053 104.084 137.747 105.269 137.191 106.343C134.303 113.801 130.287 120.972 127.152 128.375C125.862 131.166 125.075 134.163 124.828 137.228C125.402 146.957 126.523 156.446 127.41 166.165C127.983 174.451 121.96 178.467 114.542 174.451C106.51 170.183 99.1009 165.272 91.0635 161.257C87.7668 159.668 84.0776 159.079 80.4502 159.561C71.2321 161.107 61.7951 160.748 52.7213 158.506C43.6475 156.263 35.1294 152.185 27.6927 146.523C20.256 140.861 14.0583 133.735 9.48217 125.586C4.90602 117.436 2.04845 108.434 1.08575 99.1373C-3.18251 60.155 27.4497 22.931 65.5543 21.8009C73.807 21.5656 82.0119 23.1318 89.5977 26.3904C105.919 33.5472 111.63 52.7544 104.801 71.9644C100.502 83.7613 93.3157 94.2929 83.8981 102.597C79.3086 106.613 73.8585 106.865 71.0302 103.17C67.588 98.5808 69.0222 94.3183 73.0381 90.8675C81.6435 82.8359 88.7945 73.6568 90.8025 61.6093C93.3841 48.1132 86.5342 39.2612 73.0381 38.131C47.2392 35.5494 22.0656 56.4604 17.4847 83.9546C13.4689 110.006 30.9808 137.248 56.1515 142.397C64.0854 143.912 72.2243 144.018 80.1949 142.709C86.2187 141.831 91.0549 141.831 95.9513 145.291C100.217 147.855 104.548 150.173 110.262 153.305Z" fill="#AE1536" />
+              <path d="M157.026 102.591C156.963 102.47 157.216 91.9776 157.216 91.9776C156.933 87.5715 157.125 83.1477 157.789 78.7827C159.224 67.3089 162.058 59.0104 166.395 53.8616C170.144 49.5848 174.609 45.9935 179.59 43.2483C187.696 40.0412 196.36 38.481 205.076 38.6588C212.35 38.662 219.487 40.6356 225.729 44.3698C231.779 47.8127 236.523 53.1569 239.225 59.5727C241.806 65.8489 243.241 75.8942 243.241 89.3903V140.363H230.619V93.1107C230.871 85.4447 230.39 77.7723 229.185 70.1974C228.205 64.5277 225.023 59.4754 220.333 56.142C215.744 53.2535 209.473 52.1262 200.561 52.1262C193.152 52.0871 185.922 54.3968 179.908 58.7236C173.884 63.3132 172.048 70.4499 171.128 76.5597C170.099 85.6631 169.697 94.8265 169.926 103.985V140.394H157.026V102.591Z" fill="#403F42" />
+              <path d="M316.785 137.305C306.771 137.336 296.973 134.393 288.634 128.849C280.294 123.305 273.789 115.409 269.942 106.163C266.095 96.9174 265.081 86.7375 267.027 76.9141C268.973 67.0908 273.792 58.0664 280.873 50.9853C287.954 43.9041 296.978 39.0851 306.802 37.139C316.625 35.193 326.805 36.2076 336.051 40.0543C345.297 43.901 353.193 50.4065 358.737 58.746C364.281 67.0856 367.224 76.8836 367.193 86.8978C367.172 100.26 361.855 113.07 352.406 122.519C342.957 131.967 330.148 137.285 316.785 137.305ZM316.785 48.733C309.311 48.733 302.005 50.9492 295.791 55.1015C289.576 59.2539 284.733 65.1557 281.873 72.0608C279.013 78.9658 278.264 86.5639 279.722 93.8943C281.181 101.225 284.78 107.958 290.064 113.243C295.349 118.528 302.083 122.127 309.413 123.585C316.743 125.043 324.342 124.295 331.247 121.435C338.152 118.574 344.054 113.731 348.206 107.516C352.358 101.302 354.574 93.996 354.574 86.522C354.58 81.5579 353.607 76.6414 351.709 72.0541C349.812 67.4667 347.029 63.2986 343.519 59.7885C340.009 56.2783 335.841 53.495 331.253 51.5979C326.666 49.7009 321.749 48.7273 316.785 48.733Z" fill="#403F42" />
+              <path d="M442.013 36.4272C449.149 36.2431 456.237 37.6391 462.77 40.5153C469.303 43.3915 475.119 47.6768 479.802 53.0643C488.827 62.7727 493.752 75.5919 493.551 88.8454V141.008H480.055V118.347C473.15 131.542 460.282 138.685 441.95 140.38C435.038 140.628 428.154 139.377 421.771 136.711C415.388 134.046 409.658 130.03 404.976 124.939C395.919 115.209 390.817 102.451 390.666 89.1593C390.516 75.8675 395.327 62.9972 404.161 53.0643C408.86 47.6803 414.689 43.3982 421.231 40.5227C427.773 37.6472 434.869 36.2488 442.013 36.4272ZM442.013 48.73C436.909 48.7164 431.857 49.7512 427.17 51.7703C422.482 53.7893 418.259 56.7497 414.763 60.4678C411.061 64.1974 408.139 68.6278 406.169 73.4998C404.199 78.3718 403.22 83.5877 403.289 88.8425C403.251 95.8493 405.023 102.747 408.435 108.867C411.664 114.878 416.54 119.843 422.49 123.181C428.32 126.587 434.958 128.365 441.709 128.327C464.37 126.003 476.925 112.886 479.498 88.7794C479.62 83.5427 478.694 78.3345 476.772 73.4615C474.851 68.5884 471.974 64.149 468.311 60.4047C465.013 56.697 460.96 53.7372 456.425 51.7237C451.889 49.7102 446.975 48.6895 442.013 48.73Z" fill="#403F42" />
+              <path d="M557.77 136.737C552.152 139.106 546.102 140.278 540.006 140.179C530.276 139.605 522.554 134.468 517.092 124.976C513.417 119.067 511.703 112.146 512.196 105.204V2.34126H525.064V50.1756H548.542V61.0987H525.064V103.216C526.498 116.411 530.21 124.119 535.359 127.26C538.238 128.679 541.431 129.344 544.637 129.19C547.843 129.036 550.958 128.07 553.688 126.382C555.447 130.713 556.577 134.416 557.77 136.737Z" fill="#403F42" />
+              <path d="M582.381 0.333374C585.188 0.360289 587.872 1.48711 589.856 3.47169C591.841 5.45626 592.968 8.14018 592.995 10.9467C592.995 13.7615 591.876 16.461 589.886 18.4514C587.896 20.4418 585.196 21.5599 582.381 21.5599C579.566 21.5599 576.867 20.4418 574.877 18.4514C572.886 16.461 571.768 13.7615 571.768 10.9467C571.709 9.54904 571.959 8.15558 572.502 6.86618C573.044 5.57679 573.865 4.42339 574.906 3.48868C575.881 2.49311 577.043 1.70141 578.327 1.15969C579.61 0.617973 580.988 0.337079 582.381 0.333374ZM576.105 41.3236H588.726V140.443H576.105V41.3236Z" fill="#403F42" />
+            </svg></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Engati</span></div><span class="bt-sep" aria-hidden="true">❋</span><div class="bt-logo"><div style="height:32px;display:flex;align-items:center"><img src="assets/logo-infosolz.png" alt="" draggable="false" style="height:100%;max-width:120px;object-fit:contain" /></div><span style="font-size:10px;line-height:17px;font-weight:500;color:var(--text-tertiary)">Infosolz</span></div><span class="bt-sep" aria-hidden="true">✸</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="work" style="position:relative;padding:clamp(56px,8vw,96px) clamp(16px,4vw,48px);overflow:hidden">
+    <div style="position:absolute;left:-16px;top:33%;transform:rotate(-90deg);transform-origin:center;display:flex;flex-direction:column;align-items:center;font-weight:700;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05)" aria-hidden="true">
+      <span data-text="কাজ" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:18vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.8s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.8s steps(1) infinite">কাজ</span>
+      <span style="font-size:3vw;letter-spacing:.3em;text-transform:uppercase;margin-top:4px">Work</span>
+    </div>
+
+    <div data-fade="" style="margin-bottom:48px;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-family:var(--font-bn);font-weight:600;font-size:12px;line-height:22px;color:#fff;background:var(--doiq-primary-600);padding:0 8px;border-radius:4px">০৩</span>
+        <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--text-tertiary)"><span style="font-family:var(--font-bn);font-size:12px">কাজ</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Work</span></span>
+      </div>
+      <h2 style="font-size:32px;line-height:38px;font-weight:700;color:var(--text-heading);margin:16px 0 0">Selected work<button type="button" class="emo-sticker" data-burst="💼" aria-label="Celebrate: Selected work"><span aria-hidden="true">💼</span></button></h2>
+    </div>
+
+    <div class="wc-wrap" style="position:relative;z-index:2">
+    <div ref="{{ wcRef }}" class="wc-host"></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px">
+      <button type="button" class="wc-arrow" data-wc-step="-1" aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
+      <div ref="{{ wcNavRef }}" class="wc-nav"></div>
+      <button type="button" class="wc-arrow" data-wc-step="1" aria-label="Next project"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+    </div>
+  </div>
+  </section>
+
+
+  <section id="testimonials" style="padding:clamp(56px,8vw,96px) 0;overflow:hidden">
+    <div data-fade="" style="padding:0 clamp(16px,4vw,48px);margin-bottom:48px;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-family:var(--font-bn);font-weight:600;font-size:12px;line-height:22px;color:#fff;background:var(--doiq-primary-600);padding:0 8px;border-radius:4px">০৪</span>
+        <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--text-tertiary)"><span style="font-family:var(--font-bn);font-size:12px">বিশ্বাস</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Trust</span></span>
+      </div>
+      <h2 style="font-size:32px;line-height:38px;font-weight:700;color:var(--text-heading);margin:16px 0 0">What They Say Behind My Back 👀<button type="button" class="emo-sticker" data-burst="💬" aria-label="Celebrate: What They Say Behind My Back"><span aria-hidden="true">💬</span></button></h2>
+    </div>
+    <div class="testi-wrap" style="display:flex;overflow:hidden;padding:8px 0">
+      <div class="testi-track" style="display:flex;gap:24px;padding-left:24px;animation:marquee-ltr 48s linear infinite;will-change:transform" style-hover="animation-play-state:paused">
+        <sc-for list="{{ marquee }}" as="t" hint-placeholder-count="6">
+          <div style="flex-shrink:0;width:340px;display:flex;flex-direction:column;border:1px solid var(--divider);border-radius:8px;background:var(--bg-surface);box-shadow:var(--shadow-card);padding:24px;gap:16px">
+            <p style="font-weight:600;font-size:18px;line-height:24px;color:var(--text-heading);margin:0"><span class="emo-li" aria-hidden="true" style="width:auto;margin-right:6px">🗣️</span>"{{ t.headline }}"</p>
+            <div style="height:1px;background:var(--divider)"></div>
+            <p style="font-size:14px;line-height:24px;color:var(--text-secondary);flex:1;margin:0">{{ t.quote }}</p>
+            <div>
+              <p style="font-weight:600;font-size:14px;line-height:24px;color:var(--text-primary);margin:0">{{ t.name }}</p>
+              <p style="font-size:12px;line-height:22px;color:var(--text-tertiary);margin:0">{{ t.title }}</p>
+              <span style="display:inline-block;font-size:12px;line-height:22px;font-weight:500;color:var(--doiq-primary-700);background:var(--doiq-primary-50);border-radius:4px;padding:0 8px;margin-top:8px">{{ t.note }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:clamp(56px,8vw,96px) clamp(16px,4vw,48px);border-top:1px solid var(--divider);background:var(--bg-surface)">
+    <div style="max-width:600px">
+      <div data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-family:var(--font-bn);font-weight:600;font-size:12px;line-height:22px;color:#fff;background:var(--doiq-primary-600);padding:0 8px;border-radius:4px">০৫</span>
+          <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--text-tertiary)"><span style="font-family:var(--font-bn);font-size:12px">যোগাযোগ</span><span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Contact</span></span>
+        </div>
+        <h2 style="font-size:32px;line-height:38px;font-weight:700;color:var(--text-heading);margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px">
+          <span>Let's make something</span>
+          <span style="color:var(--doiq-primary-600);display:inline-flex;align-items:flex-end;gap:2px">
+            <span style="display:inline-flex;flex-direction:column;gap:4px;line-height:1">
+              <span data-text="সুন্দর" style="position:relative;display:inline-block;font-family:var(--font-bn);font-weight:600" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.5s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.5s steps(1) infinite">সুন্দর</span>
+              <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)">Beautiful</span>
+            </span>
+            <span>.</span>
+          </span><button type="button" class="emo-sticker" data-burst="🤝" aria-label="Celebrate: Let's make something beautiful"><span aria-hidden="true">🤝</span></button>
+        </h2>
+        <p style="font-size:16px;line-height:29px;color:var(--text-secondary);margin:24px 0 0;max-width:440px">Have a project in mind? I'm open to collaborations, commissions, and curious conversations.</p>
+        <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="mailto:debarashmiroy@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Debarashmi%2C%0D%0A%0D%0A" target="_blank" rel="noopener" class="btn-primary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
+            Email me <span class="emo-nudge" aria-hidden="true">💌</span>
+          </a>
+          <a href="https://www.linkedin.com/in/debarashmi-roy-752232189/" target="_blank" rel="noopener" class="btn-secondary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;line-height:24px;color:var(--text-tertiary)">debarashmiroy@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--divider);padding:24px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-page)">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:16px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+      <span style="font-size:12px;line-height:22px;color:var(--text-tertiary)">· <span style="font-family:var(--font-bn)">দেবরশ্মি রায়</span> · 2024</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;line-height:22px;color:var(--text-tertiary)">Like what you see? <span class="emo-heart" aria-hidden="true">💜</span></span>
+      <span style="display:inline-flex;flex-direction:column;gap:2px;line-height:1;color:var(--doiq-primary-600)">
+        <span data-text="শিল্প" style="position:relative;display:inline-block;font-family:var(--font-bn);font-size:14px;font-weight:600" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.9s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.9s steps(1) infinite">শিল্প</span>
+        <span style="font-size:10px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Art</span>
+      </span>
+      <a href="mailto:debarashmiroy@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Debarashmi%2C%0D%0A%0D%0A" target="_blank" rel="noopener" style="font-size:12px;line-height:22px;color:var(--doiq-primary-600);font-weight:600">debarashmiroy@gmail.com</a>
+    </div>
+  </footer>
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const WORK = [
+ {
+  "href": "ai-interviews.html",
+  "name": "AI Interviews",
+  "emo": "🤖",
+  "img": "assets/covers/ai-interviews-coral.jpg",
+  "tags": [
+   "UX Design",
+   "Case Study"
+  ],
+  "line": "Replacing complex forms with a <mark>conversational AI</mark> experience for scalable interview creation."
+ },
+ {
+  "href": "candidate-onboarding.html",
+  "name": "Candidate Onboarding",
+  "emo": "🛂",
+  "img": "assets/covers/onboarding-coral.jpg",
+  "tags": [
+   "UX Audit",
+   "Assessments + AI Interviews"
+  ],
+  "line": "Cutting setup drop-offs with a <mark>guided, self-fixing onboarding</mark> for every candidate who takes a test or interview."
+ },
+ {
+  "href": "test-reporting.html",
+  "name": "Test Reporting",
+  "emo": "📊",
+  "img": "assets/covers/test-reporting-coral.jpg",
+  "tags": [
+   "UX Audit",
+   "Usage data"
+  ],
+  "line": "Helping recruiters <mark>decide on candidates faster</mark> with outcome-first lists, explained verdicts and proctoring at a glance."
+ },
+ {
+  "href": "ai-assessment-creation.html",
+  "name": "Assessment Creation",
+  "emo": "🧪",
+  "img": "assets/covers/assessment-creation-coral.jpg",
+  "tags": [
+   "AI",
+   "Assessment Design"
+  ],
+  "line": "Scalable creation of <mark>AI-powered assessments</mark> for hiring and L&amp;D scenarios."
+ },
+ {
+  "href": "access-management-system.html",
+  "name": "Access Management",
+  "emo": "🔐",
+  "img": "assets/covers/access-management-coral.jpg",
+  "tags": [
+   "SaaS",
+   "RBAC"
+  ],
+  "line": "Structuring <mark>role-based access</mark> so super admins can invite and permission users with confidence."
+ },
+ {
+  "href": "trainer-management-system.html",
+  "name": "Trainer Management",
+  "emo": "🧑‍🏫",
+  "img": "assets/covers/trainer-management-coral.jpg",
+  "tags": [
+   "EdTech",
+   "Operations"
+  ],
+  "line": "Restoring <mark>data hygiene and compliance</mark> across an EdTech platform's trainer database."
+ },
+ {
+  "href": "live-chat-experience.html",
+  "name": "Live Chat Experience",
+  "emo": "💬",
+  "img": "assets/covers/live-chat-coral.jpg",
+  "tags": [
+   "Mobile",
+   "Conversational UX"
+  ],
+  "line": "Designing a <mark>conversational mobile experience</mark> for customer support training and tracking."
+ },
+ {
+  "href": null,
+  "name": "Content Marketplace",
+  "emo": "🚧",
+  "img": "assets/covers/content-marketplace-coral.jpg",
+  "tags": [
+   "Marketplace",
+   "Content Ops"
+  ],
+  "status": "In progress",
+  "line": "Bridging <mark>content demand and capacity</mark> by leveraging freelance creators and reviewers."
+ }
+];
+
+const ROLES = [
+  { en: "Product Designer", bn: "নকশাকার", bnEn: "Designer" },
+  { en: "UX Researcher", bn: "গবেষক", bnEn: "Researcher" },
+  { en: "Problem Solver", bn: "সমাধানকারী", bnEn: "Problem Solver" },
+  { en: "Data × Design", bn: "তথ্য ও নকশা", bnEn: "Data & Design" },
+];
+
+const TESTIMONIALS = [
+  { name: "Ananteshwar Vikram Singh", title: "Building Blue Machines AI · ex Founder · Product & Revenue Leader", headline: "Impeccable grit, drive and the coolest demeanour.", quote: "Deb went about the business single handedly throughout the year. Calm, composed and obsessive about fighting for what is right for the user. The result has been superb and clean UI/UX in all our product launches.", note: "Naukri.com / Doselect" },
+  { name: "Suyog Khadikar", title: "Leading Design @ Simplilearn", headline: "Single handedly delivered across the entire portfolio.", quote: "Debarashmi has single handedly delivered projects across Skillup and FRS. He guided the team responsible for building design systems and his flair for visual design ensures consistently good quality.", note: "Simplilearn" },
+  { name: "Shivam Arora", title: "Director of Product Management @ Salesforce", headline: "Deep, focused, detailed — a thinker with good ideas.", quote: "Deb has been an outstanding contributor. He has delivered significant business outcomes, solving from efficiency to acquisition problems. Always a big value add to the team.", note: "Simplilearn" },
+  { name: "Rahul Vedula", title: "Director of Design @ Cactus Communications", headline: "Design sensibilities that are consistently noteworthy.", quote: "Having closely partnered with Deb for a year, his design sensibilities are noteworthy — consistently producing creative solutions. His professional demeanour makes every collaboration seamless.", note: "Simplilearn" },
+  { name: "Mithilesh Sarode", title: "Senior Designer @ Amadeus", headline: "Infuses the team with a delightful energy.", quote: "Debarashmi consistently demonstrates the ability to collaborate effectively, yielding creative and innovative solutions. His presence makes every work interaction an absolute breeze.", note: "Simplilearn" },
+  { name: "Soumya Biswas", title: "Design Leader @ Cisco", headline: "Exceptional designer with a keen eye for detail.", quote: "His ability to think critically and analytically helps him in thorough user research and building strong user empathy. He is an asset as a UX Designer.", note: "Simplilearn" },
+  { name: "Pauline Laravoire", title: "Founder of Sustainability @ Techno India", headline: "Rare capacity to develop passion and ownership.", quote: "He is very proactive and always shares insightful suggestions, while being an outstanding listener. That ownership for every project ensures the quality of his designs.", note: "Infosolz / Techno India" },
+  { name: "Sayan Chakraborty", title: "Scaling Impact @ Techno India", headline: "Meets every deadline at the highest standards.", quote: "Debarashmi is an expert at interactive designing. He makes sure all the deadlines meet, with the highest standards. Motivated, hardworking and dedicated.", note: "Infosolz / Techno India" },
+];
+
+class Component extends DCLogic {
+  state = { tick: 0, sent: false, hoverCard: -1, mobileMenuOpen: false };
+
+  constructor(props) {
+    super(props);
+    this.dotRef = React.createRef();
+    this.navRef = React.createRef();
+    this.railRef = React.createRef();
+    this.rocketRef = React.createRef();
+    this.wcRef = React.createRef();
+    this.wcNavRef = React.createRef();
+  }
+
+  componentDidMount() {
+    if (window.location.hash) {
+      setTimeout(() => {
+        const el = document.getElementById(window.location.hash.slice(1));
+        if (el) el.scrollIntoView({ block: "start" });
+      }, 60);
+    }
+    this.roleTimer = setInterval(() => this.setState((s) => ({ tick: s.tick + 1 })), 2800);
+
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(255,255,255,0.96)" : "transparent";
+      n.style.boxShadow = on ? "0px 3px 6px 0px rgba(0,0,0,0.16)" : "none";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const f = this.railRef.current, r = this.rocketRef.current;
+      if (f) f.style.width = (p * 100) + "%";
+      if (r) { r.style.left = (p * 100) + "%"; r.textContent = p > 0.985 ? "🏁" : "🚀"; r.style.transform = p > 0.985 ? "translateX(-100%)" : "translateX(-50%) rotate(45deg)"; }
+    };
+    window.addEventListener("scroll", this.onProgress, { passive: true });
+    window.addEventListener("resize", this.onProgress, { passive: true });
+    this.onProgress();
+
+    const FUN = ["✨", "🎉", "💜", "🚀", "🤖", "⭐", "🔥"];
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.onBurst = (e) => {
+      const b = e.target.closest && e.target.closest("[data-burst]");
+      if (!b || calm) return;
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement("span");
+        s.className = "emo-burst";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = k % 3 === 0 ? b.dataset.burst : FUN[Math.floor(Math.random() * FUN.length)];
+        const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.5;
+        const dist = 60 + Math.random() * 70;
+        s.style.left = cx + "px";
+        s.style.top = cy + "px";
+        s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(ang) * dist - 30 + "px");
+        s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    };
+    document.addEventListener("click", this.onBurst);
+
+    // ---- Selected work: curved-screen carousel (flat in the middle, bends toward the edges).
+    // The carousel builds and owns every element it draws, and never re-renders the page while it moves.
+    const calmWc = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const STRIPS = 48;
+    const wc = { pos: 0, anim: null, L: null, slides: [], stage: null, dots: [], count: null, built: false };
+    this.wc = wc;
+    const esc = (s) => String(s).replace(/&(?!amp;|#)/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const build = () => {
+      const host = this.wcRef.current, nav = this.wcNavRef.current;
+      if (!host || !nav) return false;
+      host.innerHTML = ""; nav.innerHTML = "";
+      const stage = document.createElement("div");
+      stage.className = "wc-stage";
+      stage.tabIndex = 0;
+      stage.setAttribute("role", "region");
+      stage.setAttribute("aria-roledescription", "carousel");
+      stage.setAttribute("aria-label", "Selected work. Swipe, drag or use the arrow keys to browse.");
+      host.appendChild(stage);
+      wc.stage = stage;
+      wc.slides = WORK.map((p, i) => {
+        const node = document.createElement(p.href ? "a" : "div");
+        node.className = "wc-slide emo-hov";
+        node.dataset.i = String(i);
+        if (p.href) { node.href = p.href; node.setAttribute("aria-label", p.name + " case study"); node.draggable = false; }
+        else { node.setAttribute("role", "group"); node.setAttribute("aria-label", p.name + ", case study in progress"); }
+        const media = p.img
+          ? '<img src="' + esc(p.img) + '" alt="" draggable="false" />'
+          : '<div class="wc-ph"><span style="font-size:40px;line-height:1">🚧</span><span style="font-size:12px;line-height:22px;font-weight:500;color:var(--text-tertiary)">Case study coming soon</span></div>';
+        const tags = p.tags.map((x) => '<span class="wc-tag">' + esc(x) + "</span>").join("") +
+          (p.status ? '<span class="wc-tag" style="background:#fff3db;color:#b63f07">' + esc(p.status) + "</span>" : "");
+        const host2 = document.createElement("div");
+        host2.className = "wc-strips";
+        host2.setAttribute("aria-hidden", "true");
+        const strips = [];
+        for (let j = 0; j < STRIPS; j++) {
+          const el = document.createElement("div");
+          el.className = "wc-strip";
+          el.innerHTML = media;
+          host2.appendChild(el);
+          strips.push(el);
+        }
+        const cap = document.createElement("div");
+        cap.className = "wc-cap";
+        cap.innerHTML = '<div class="wc-cap-l"><span class="wc-name"><span class="emo-wig" aria-hidden="true">' + p.emo + "</span> " + esc(p.name) +
+          '</span><div class="wc-tags">' + tags + '</div></div><p class="wc-line">' + p.line + "</p>";
+        node.appendChild(host2);
+        node.appendChild(cap);
+        stage.appendChild(node);
+        node.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", () => wcRender(), { once: true }); });
+        return { node, strips, cap };
+      });
+      wc.dots = WORK.map((p, i) => {
+        const d = document.createElement("button");
+        d.type = "button"; d.className = "wc-dot"; d.dataset.wcGo = String(i);
+        d.setAttribute("aria-label", "Show " + p.name);
+        d.innerHTML = "<span></span>";
+        nav.appendChild(d);
+        return d.firstChild;
+      });
+      wc.count = document.createElement("span");
+      wc.count.className = "wc-count";
+      wc.count.setAttribute("aria-live", "polite");
+      nav.appendChild(wc.count);
+      bindStage(stage);
+      wc.built = true;
+      wc.L = null;
+      return true;
+    };
+    const wcLayout = () => {
+      const st = wc.stage;
+      if (!st) return null;
+      const W = st.clientWidth;
+      if (W < 120) return null;
+      const mobile = W < 700;
+      const sw = Math.round(mobile ? W * 0.84 : Math.min(1040, W * 0.64));
+      const gap = Math.round(mobile ? W * 0.05 : Math.min(140, W * 0.085));
+      const mh = Math.round(sw * 558 / 1104);
+      const top = Math.round(mh * 0.12);
+      const F = sw / 2 + gap * 0.9;                  // flat zone: the centred project never bends
+      const Lw = Math.max(48, W / 2 - F + 24);       // how much room the bend has before the edge
+      const w = sw / STRIPS;
+      wc.slides.forEach((s) => {
+        s.strips.forEach((el, j) => {
+          el.style.height = mh + "px";
+          el.style.top = top + "px";
+          el.style.width = (w + 0.6) + "px";
+          const inner = el.firstElementChild;
+          if (inner) { inner.style.width = sw + "px"; inner.style.left = (-j * w) + "px"; }
+        });
+        s.cap.style.width = sw + "px";
+        s.cap.style.top = (top + mh + 24) + "px";
+      });
+      let ch = 0;
+      wc.slides.forEach((s) => { ch = Math.max(ch, s.cap.offsetHeight); });
+      st.style.height = (top + mh + 24 + ch + 8) + "px";
+      wc.L = { W, sw, gap, mh, top, F, Lw, w, step: sw + gap, half: W / 2 };
+      return wc.L;
+    };
+    const warpX = (d) => {
+      const L = wc.L, a = Math.abs(d);
+      if (a <= L.F) return d;
+      const e = a - L.F;
+      return Math.sign(d) * (L.F + L.Lw * (1 - Math.exp(-e / L.Lw)));
+    };
+    const flare = (dw) => {
+      const L = wc.L, a = Math.abs(dw);
+      if (a <= L.F) return 1;
+      const r = Math.min(1.2, (a - L.F) / L.Lw);
+      return 1 + 0.4 * r * r;
+    };
+    const wcRender = () => {
+      if (!wc.built || !wc.stage || !wc.stage.isConnected) { if (!build()) return; }
+      const L = wc.L || wcLayout();
+      if (!L) return;
+      const w = L.w;
+      wc.slides.forEach((s, i) => {
+        const off = (i - wc.pos) * L.step;
+        const left = off - L.sw / 2;
+        const far = Math.abs(off) > L.W * 1.6;
+        s.strips.forEach((el, j) => {
+          if (far) { el.style.visibility = "hidden"; return; }
+          const x0 = left + j * w, x1 = x0 + w;
+          const w0 = warpX(x0), w1 = warpX(x1);
+          const vis = Math.abs(w0) < L.half + 4 || Math.abs(w1) < L.half + 4;
+          el.style.visibility = vis ? "visible" : "hidden";
+          if (!vis) return;
+          const s0 = flare(w0), s1 = flare(w1), sm = Math.max(s0, s1);
+          const sx = Math.max(0.0001, (w1 - w0) / w);
+          el.style.transform = "translate3d(" + (L.half + w0).toFixed(2) + "px,0,0) scale(" + sx.toFixed(4) + "," + sm.toFixed(4) + ")";
+          // cut each slice as a trapezoid so the top and bottom edges curve smoothly instead of stepping
+          const a0 = (50 - 50 * s0 / sm).toFixed(3), a1 = (50 - 50 * s1 / sm).toFixed(3);
+          const b0 = (50 + 50 * s0 / sm).toFixed(3), b1 = (50 + 50 * s1 / sm).toFixed(3);
+          el.style.clipPath = sm > 1.0005 ? "polygon(0 " + a0 + "%, 100% " + a1 + "%, 100% " + b1 + "%, 0 " + b0 + "%)" : "";
+          el.style.borderRadius = j === 0 ? "8px 0 0 8px" : j === STRIPS - 1 ? "0 8px 8px 0" : "0";
+        });
+        const dist = Math.abs(i - wc.pos);
+        s.cap.style.transform = "translate3d(" + (L.half + left).toFixed(2) + "px,0,0)";
+        s.cap.style.opacity = Math.max(0.28, 1 - dist * 0.72).toFixed(3);
+        s.cap.style.visibility = far ? "hidden" : "visible";
+      });
+      const idx = Math.max(0, Math.min(wc.slides.length - 1, Math.round(wc.pos)));
+      if (idx !== wc.idx) {
+        wc.idx = idx;
+        wc.dots.forEach((d, k) => { d.style.width = k === idx ? "24px" : "8px"; d.style.background = k === idx ? "#e5533d" : "#b5bac4"; });
+        if (wc.count) wc.count.textContent = String(idx + 1).padStart(2, "0") + " / " + String(wc.slides.length).padStart(2, "0");
+        wc.slides.forEach((s, k) => { s.node.tabIndex = k === idx ? 0 : -1; });
+      }
+    };
+    const ease = (p) => 1 - Math.pow(1 - p, 3.2);
+    const wcTo = (target, dur) => {
+      target = Math.max(0, Math.min(wc.slides.length - 1, target));
+      if (wc.anim) cancelAnimationFrame(wc.anim.raf);
+      if (calmWc || dur === 0) { wc.anim = null; wc.pos = target; wcRender(); return; }
+      const from = wc.pos, t0 = performance.now(), D = dur || 820;
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / D);
+        wc.pos = from + (target - from) * ease(p);
+        wcRender();
+        if (p < 1) wc.anim.raf = requestAnimationFrame(tick); else wc.anim = null;
+      };
+      wc.anim = { raf: requestAnimationFrame(tick) };
+    };
+    this.wcGo = (i) => wcTo(Math.round(i));
+    this.onWcClick = (e) => {
+      const g = e.target.closest && e.target.closest("[data-wc-go]");
+      if (g) { this.wcGo(Number(g.dataset.wcGo)); return; }
+      const st = e.target.closest && e.target.closest("[data-wc-step]");
+      if (st) this.wcGo(Math.round(wc.pos) + Number(st.dataset.wcStep));
+    };
+    document.addEventListener("click", this.onWcClick);
+    this.onWcResize = () => { wc.L = null; wcRender(); };
+    window.addEventListener("resize", this.onWcResize, { passive: true });
+    function bindStage(stage) {
+      if (window.ResizeObserver) {
+        if (wc.ro) wc.ro.disconnect();
+        let lastW = 0;
+        wc.ro = new ResizeObserver(() => { const W = stage.clientWidth; if (Math.abs(W - lastW) > 0.5) { lastW = W; wc.L = null; wcRender(); } });
+        wc.ro.observe(stage);
+      }
+      let wheelT = null;
+      stage.addEventListener("wheel", (e) => {
+        if (!wc.L || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        if (wc.anim) { cancelAnimationFrame(wc.anim.raf); wc.anim = null; }
+        wc.pos = Math.max(-0.35, Math.min(wc.slides.length - 0.65, wc.pos + e.deltaX / wc.L.step));
+        wcRender();
+        clearTimeout(wheelT);
+        wheelT = setTimeout(() => wcTo(Math.round(wc.pos), 620), 110);
+      }, { passive: false });
+      let down = false, sx = 0, sp = 0, moved = false, lastX = 0, lastT = 0, vel = 0, pid = null;
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || !wc.L) return;
+        down = true; moved = false; pid = e.pointerId;
+        sx = lastX = e.clientX; sp = wc.pos; lastT = performance.now(); vel = 0;
+        if (wc.anim) { cancelAnimationFrame(wc.anim.raf); wc.anim = null; }
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (!down || e.pointerId !== pid) return;
+        const dx = e.clientX - sx;
+        if (!moved && Math.abs(dx) > 6) { moved = true; stage.classList.add("dragging"); try { stage.setPointerCapture(pid); } catch (err) {} }
+        if (!moved) return;
+        const now = performance.now();
+        vel = (e.clientX - lastX) / Math.max(1, now - lastT);
+        lastX = e.clientX; lastT = now;
+        wc.pos = Math.max(-0.35, Math.min(wc.slides.length - 0.65, sp - dx / wc.L.step));
+        wcRender();
+      });
+      const up = (e) => {
+        if (!down || (e && e.pointerId !== pid)) return;
+        down = false;
+        stage.classList.remove("dragging");
+        if (!moved) return;
+        const flick = Math.abs(vel) > 0.45 ? -Math.sign(vel) : 0;
+        wcTo(flick ? Math.round(sp) + flick : Math.round(wc.pos));
+      };
+      stage.addEventListener("pointerup", up);
+      stage.addEventListener("pointercancel", up);
+      stage.addEventListener("click", (e) => {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+        const s = e.target.closest && e.target.closest(".wc-slide");
+        if (s && Number(s.dataset.i) !== Math.round(wc.pos)) { e.preventDefault(); wcTo(Number(s.dataset.i)); }
+      }, true);
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); wcTo(Math.round(wc.pos) + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); wcTo(Math.round(wc.pos) - 1); }
+      });
+      stage.addEventListener("focusin", (e) => {
+        const s = e.target.closest && e.target.closest(".wc-slide");
+        if (s && Number(s.dataset.i) !== Math.round(wc.pos)) wcTo(Number(s.dataset.i));
+      });
+    }
+    // build once the section's elements exist; keep checking that the carousel is still in place
+    this.wcBind = setInterval(() => {
+      if (!wc.built || !wc.stage || !wc.stage.isConnected) { wc.built = false; wcRender(); }
+      else if (!wc.L) wcRender();
+    }, 250);
+
+    this.onMove = (e) => {
+      const d = this.dotRef.current;
+      if (!d) return;
+      const t = e.target;
+      const hov = !!(t && t.closest && t.closest("a, button, [data-hover]"));
+      const size = hov ? 40 : 12;
+      d.style.width = size + "px";
+      d.style.height = size + "px";
+      d.style.transform = "translate(" + (e.clientX - size / 2) + "px, " + (e.clientY - size / 2) + "px)";
+      d.style.backgroundColor = hov ? "#e5533d" : "#171717";
+      d.style.opacity = hov ? "0.2" : "0.4";
+    };
+    window.addEventListener("mousemove", this.onMove, { passive: true });
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.roleTimer);
+    clearInterval(this.checkTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.onProgress);
+    window.removeEventListener("resize", this.onProgress);
+    document.removeEventListener("click", this.onBurst);
+    clearInterval(this.wcBind);
+    if (this.wc && this.wc.ro) this.wc.ro.disconnect();
+    document.removeEventListener("click", this.onWcClick);
+    window.removeEventListener("resize", this.onWcResize);
+    if (this.wc && this.wc.anim) cancelAnimationFrame(this.wc.anim.raf);
+    window.removeEventListener("mousemove", this.onMove);
+  }
+
+  renderVals() {
+    const r = ROLES[this.state.tick % ROLES.length];
+    const hc = this.state.hoverCard;
+    const zooms = {};
+    for (let i = 1; i <= 4; i++) {
+      zooms["z" + i] = hc === i ? 1.06 : 1;
+      zooms["enter" + i] = ((k) => () => this.setState({ hoverCard: k }))(i);
+    }
+    zooms.leaveCard = () => this.setState({ hoverCard: -1 });
+    return Object.assign(zooms, {
+      dotRef: this.dotRef,
+      navRef: this.navRef,
+      railRef: this.railRef,
+      rocketRef: this.rocketRef,
+      wcRef: this.wcRef,
+      wcNavRef: this.wcNavRef,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen })),
+      closeMenu: () => this.setState({ mobileMenuOpen: false }),
+      role: r.en,
+      roleBn: r.bn,
+      roleBnEn: r.bnEn,
+      marquee: TESTIMONIALS.concat(TESTIMONIALS),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+    });
+  }
+}
+
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

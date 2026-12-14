@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06); --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif; --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--doiq-primary-600); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  .btn-primary:hover { background: var(--doiq-primary-700) !important; color: #fff !important; }
+  .btn-secondary:hover { background: var(--doiq-primary-50) !important; color: var(--doiq-primary-700) !important; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- emoji micro-interactions ---------- */
+  @keyframes emo-pop { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.25) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes emo-wiggle { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-18deg) scale(1.15); } 40% { transform: rotate(14deg) scale(1.15); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+  @keyframes emo-wave { 0%,60%,100% { transform: rotate(0deg); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes emo-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes emo-bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-6px) scale(1.2); } 65% { transform: translateY(1px) scale(.95); } }
+  @keyframes emo-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes emo-fly { 0% { transform: translate(-50%,-50%) scale(.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; } }
+  .emo-sticker { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; border: 0; border-radius: 16px; background: var(--doiq-primary-50); cursor: pointer; transform: scale(0); opacity: 0; transition: background-color .2s ease; }
+  .emo-sticker.on-dark { background: rgba(244,164,151,0.16); }
+  [data-fade-done="1"] .emo-sticker, .emo-sticker.now { animation: emo-pop .7s cubic-bezier(.34,1.56,.64,1) .25s forwards; }
+  .emo-sticker:hover { background: var(--doiq-primary-100); }
+  .emo-sticker.on-dark:hover { background: rgba(244,164,151,0.28); }
+  .emo-sticker:hover > span, h2:hover .emo-sticker > span { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-wave { display: inline-block; transform-origin: 70% 80%; animation: emo-wave 2.2s ease .6s 2; }
+  h1:hover .emo-wave, .emo-hov:hover .emo-wave { animation: emo-wave 1.2s ease infinite; }
+  .emo-float { display: inline-block; animation: emo-float 3.2s ease-in-out infinite; }
+  .emo-li { display: inline-block; width: 20px; flex-shrink: 0; font-size: 14px; line-height: 24px; text-align: center; }
+  .emo-row { transition: transform .25s ease; }
+  .emo-row:hover { transform: translateX(4px); }
+  .emo-row:hover .emo-li, .emo-hov:hover .emo-li { animation: emo-bounce .5s ease; }
+  .emo-hov:hover .emo-wig { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-chip { display: inline-block; margin-right: 4px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  button:hover .emo-chip { transform: scale(1.35) rotate(-12deg); }
+  .emo-nudge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-primary:hover .emo-nudge { transform: translateX(6px) rotate(-10deg) scale(1.2); }
+  .btn-secondary:hover .emo-nudge { transform: translateX(-6px) rotate(10deg) scale(1.2); }
+  .emo-peek-wrap { position: relative; }
+  .emo-peek { position: absolute; right: 16px; bottom: -8px; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(24px) rotate(-12deg); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; z-index: 3; }
+  .emo-peek-wrap:hover .emo-peek { opacity: 1; transform: translateY(-20px) rotate(8deg); }
+  .emo-card { position: absolute; top: -14px; right: 20px; z-index: 3; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(10px) scale(.4) rotate(-20deg); transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+  .emo-card-host:hover .emo-card, .emo-card-host:focus-visible .emo-card { opacity: 1; transform: translateY(0) scale(1) rotate(10deg); }
+  .emo-heart { display: inline-block; animation: emo-beat 1.6s ease infinite; }
+  .emo-burst { position: fixed; z-index: 80; pointer-events: none; font-size: 24px; line-height: 1; animation: emo-fly .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .scroll-rail { position: fixed; top: 58px; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+  .scroll-fill { height: 100%; width: 0; background: var(--doiq-primary-600); border-radius: 0 4px 4px 0; }
+  .scroll-rocket { position: absolute; top: -9px; left: 0; font-size: 16px; line-height: 1; transform: translateX(-50%) rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .emo-sticker, [data-fade-done="1"] .emo-sticker { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .emo-wave, .emo-float, .emo-heart, .emo-burst { animation: none !important; }
+    .emo-row:hover { transform: none; }
+  }
+
+  /* ---------- funky case-study layout ---------- */
+  @keyframes cs-spin { to { transform: rotate(360deg); } }
+  @keyframes cs-drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(-14px,12px) rotate(10deg); } }
+  @keyframes cs-band { to { transform: translateX(-50%); } }
+  .cs-tile { position: relative; overflow: hidden; width: calc(100% - 2 * clamp(12px,3vw,32px)); max-width: 1040px; margin: 16px auto; border-radius: 16px; padding: clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) !important; }
+  .cs-white { background: #ffffff; border: 1px solid #d8dbdf; }
+  .cs-lilac { background: #fdecea; border: 1px solid #f9c5bd; }
+  .cs-amber { background: #fff9eb; border: 1px solid #feda89; }
+  .cs-mint { background: #f2fbf2; border: 1px solid #c6ecc6; }
+  .cs-dark { background: #171717; border: 1px solid #171717; }
+  .cs-chapter { position: absolute; top: 20px; left: clamp(20px,5vw,64px); z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 36px; background: #171717; color: #ffffff; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .06em; transform: rotate(var(--r, -3deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-dark .cs-chapter { background: #ffffff; color: #171717; }
+  .cs-tile:hover .cs-chapter { transform: rotate(calc(var(--r, -3deg) * -1.6)) scale(1.06); }
+  .cs-ghost { position: absolute; right: 24px; top: 16px; z-index: 1; font-size: 88px; line-height: 1; opacity: .16; pointer-events: none; animation: cs-drift 8s ease-in-out infinite; }
+  .cs-tile > *:not(.cs-ghost):not(.cs-chapter) { position: relative; z-index: 2; }
+  .cs-tile > div[style*="position:absolute"] { position: absolute !important; z-index: 1 !important; }
+  .cs-box { background: #ffffff; border-radius: 8px; }
+  .cs-dark .cs-box { background: rgba(255,255,255,0.04); }
+  .cs-ring { position: absolute; right: clamp(24px,7vw,112px); top: 50%; width: 180px; height: 180px; transform: translateY(-40%); z-index: 2; pointer-events: none; }
+  .cs-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cs-spin 20s linear infinite; }
+  .cs-ring-core { position: absolute; inset: 38px; border-radius: 50%; background: var(--doiq-primary-600); display: flex; align-items: center; justify-content: center; font-size: 48px; line-height: 1; }
+  .cs-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cs-meta-tile { min-width: 140px; padding: 12px 16px; border-radius: 16px; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-meta-tile:hover { transform: rotate(calc(var(--r, 0deg) * -1.5)) scale(1.04); }
+  .cs-meta-tile p { margin: 0; }
+  .cs-meta-tile .k { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .cs-meta-tile .v { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .cs-band { position: relative; z-index: 3; margin: -12px -24px 8px; padding: 12px 0; background: var(--doiq-primary-600); color: #ffffff; transform: rotate(-1.5deg); overflow: hidden; }
+  .cs-band-track { display: flex; gap: 28px; width: max-content; white-space: nowrap; animation: cs-band 30s linear infinite; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: lowercase; }
+  .cs-band:hover .cs-band-track { animation-play-state: paused; }
+  @media (max-width: 1024px) { .cs-ring { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-ring svg, .cs-ghost, .cs-band-track { animation: none !important; }
+    .cs-band { overflow-x: auto; }
+  }
+
+  .sx-eye { margin: 0 0 6px; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e5533d; }
+  .sx-h { margin: 0 0 12px; font-size: 32px; line-height: 38px; font-weight: 700; color: var(--text-heading); }
+  .sx-lead { margin: 0 0 32px; max-width: 720px; font-size: 16px; line-height: 28px; color: var(--text-secondary); }
+  .sx-note { margin: 16px 0 0; font-size: 12px; line-height: 22px; color: var(--text-tertiary); }
+  .sx-emo { display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  *:hover > .sx-emo { transform: rotate(-14deg) scale(1.2); }
+
+  .sx-shift { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; padding-top: 8px; }
+  .sx-shift::before { content: ""; position: absolute; left: 4%; right: 4%; top: 52px; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, #e5533d 0 10px, transparent 10px 16px); }
+  .sx-sh { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .sx-sh .tm { font-size: 12px; font-weight: 800; color: #e5533d; letter-spacing: .04em; }
+  .sx-sh .dot { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 2px solid #e5533d; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .sx-sh:hover .dot { transform: scale(1.15) rotate(-10deg); }
+  .sx-sh .t { margin: 6px 0 0; font-size: 15px; line-height: 22px; font-weight: 700; color: #000; }
+  .sx-sh .d { margin: 0; font-size: 13px; line-height: 20px; color: #404040; }
+  @media (max-width: 860px) { .sx-shift { grid-template-columns: 1fr; gap: 16px; } .sx-shift::before { left: 23px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; background: repeating-linear-gradient(180deg, #e5533d 0 10px, transparent 10px 16px); } .sx-sh { display: grid; grid-template-columns: 48px 1fr; align-items: start; text-align: left; column-gap: 16px; } .sx-sh .dot { grid-row: 1 / span 3; } .sx-sh .tm, .sx-sh .t, .sx-sh .d { grid-column: 2; } }
+
+  /* ---------- book contents hero ---------- */
+  .bk-book { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: #ffffff; border: 1px solid #d8dbdf; border-radius: 4px 8px 8px 4px; box-shadow: 4px 4px 0 -1px #ffffff, 4px 4px 0 0 #d8dbdf, 8px 8px 0 -1px #ffffff, 8px 8px 0 0 #d8dbdf, 0 24px 48px rgba(0,0,0,.06); }
+  .bk-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #d8dbdf; }
+  .bk-book::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; background: rgba(23,23,23,.025); pointer-events: none; }
+  .bk-page { position: relative; padding: 48px 48px 64px; min-width: 0; }
+  .bk-left { display: flex; flex-direction: column; }
+  .bk-folio { position: absolute; bottom: 20px; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .08em; }
+  .bk-left .bk-folio { left: 48px; } .bk-right .bk-folio { right: 48px; }
+  .bk-left h1 { font-size: 44px !important; line-height: 52px !important; }
+  .bk-colo { margin-top: auto; padding-top: 32px; }
+  .bk-colo-h { margin: 0 0 8px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e5533d; }
+  .bk-colo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border-top: 1px solid #171717; }
+  .bk-colo dt, .bk-colo dd { margin: 0; padding: 8px 0; border-bottom: 1px dashed #b5bac4; font-size: 14px; line-height: 22px; }
+  .bk-colo dt { font-weight: 600; color: var(--text-tertiary); }
+  .bk-colo dd { font-weight: 600; color: #171717; text-align: right; padding-left: 16px; }
+  .bk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid #171717; }
+  .bk-ch h2 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 800; color: #000; }
+  .bk-ch span { font-family: var(--font-bn); font-size: 18px; color: #e5533d; }
+  .bk-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .bk-toc a { display: grid; grid-template-columns: 36px auto minmax(16px,1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; color: #171717; border-radius: 4px; transition: color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover { color: #c43d29; transform: translateX(6px); }
+  .bk-n { font-size: 13px; font-weight: 800; color: #e5533d; font-variant-numeric: tabular-nums; }
+  .bk-t { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .bk-t i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover .bk-t i { transform: rotate(-14deg) scale(1.25); }
+  .bk-dots { border-bottom: 2px dotted #b5bac4; transform: translateY(-4px); }
+  .bk-p { font-size: 14px; font-weight: 600; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .bk-toc li.pro .bk-n { color: #6a7282; }
+  .bk-toc li.pro .bk-t { font-style: italic; font-weight: 500; }
+  section.bk-hero .cs-ring { display: none !important; }
+  section.cs-tile[id^="ch-"] { scroll-margin-top: 72px; }
+  @media (max-width: 900px) {
+    .bk-book { grid-template-columns: 1fr; }
+    .bk-book::before, .bk-book::after { display: none; }
+    .bk-right { border-top: 1px dashed #b5bac4; }
+    .bk-page { padding: 32px 24px 56px; }
+    .bk-left .bk-folio { left: 24px; } .bk-right .bk-folio { right: 24px; }
+    .bk-left h1 { font-size: 36px !important; line-height: 44px !important; }
+  }
+  .nav-kebab { display: none; }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .nav-kebab { display: flex !important; }
+    .footer-nav-section { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="index.html" data-hover="" style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <ul class="nav-links" style="display:flex;gap:32px;align-items:center;list-style:none;margin:0;padding:0">
+      <li><a href="index.html#about" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">About</a></li>
+      <li><a href="index.html#work" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Work</a></li>
+      <li><a href="index.html#testimonials" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Praise</a></li>
+      <li><a href="resume.html" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Resume</a></li>
+      <li><a href="index.html#contact" class="btn-primary" style="display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:14px;line-height:24px;font-weight:600" data-hover="">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-kebab" onClick="{{ toggleMenu }}" aria-label="Menu" style="align-items:center;justify-content:center;width:36px;height:36px;background:var(--bg-surface);border:1px solid var(--border-card);border-radius:8px;cursor:pointer;color:var(--text-primary)">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="60" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="128" cy="196" r="16"/></svg>
+    </button>
+  </nav>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:58px;left:0;right:0;z-index:39;background:var(--bg-surface);box-shadow:var(--shadow-topbar);display:flex;flex-direction:column;padding:8px 16px 16px">
+      <a href="index.html#about" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">About</a>
+      <a href="index.html#work" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Work</a>
+      <a href="index.html#testimonials" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Praise</a>
+      <a href="resume.html" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Resume</a>
+      <a href="index.html#contact" onClick="{{ closeMenu }}" class="btn-primary" style="margin-top:16px;display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">Contact</a>
+    </div>
+  </sc-if>
+  <div class="scroll-rail" aria-hidden="true"><div ref="{{ railRef }}" class="scroll-fill"></div><span ref="{{ rocketRef }}" class="scroll-rocket">🚀</span></div>
+
+
+  <section class="bk-hero" style="position:relative;padding:clamp(112px,16vh,160px) clamp(16px,4vw,48px) 88px;border-bottom:1px solid #d8dbdf;overflow:hidden">
+    <div class="cs-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="csCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-size="12" font-weight="700" letter-spacing="3" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#csCircle">LIVE CHAT EXPERIENCE ✦ CASE STUDY ✦ </textPath></text></svg><div class="cs-ring-core">💬</div></div>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="চ্যাট" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">চ্যাট</span>
+    </div>
+    <div style="position:relative;z-index:2"><div class="bk-book">
+      <div class="bk-page bk-left">
+      <span style="font-size:12px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:20px">engati // ux case study · 2022 <span class="emo-float" aria-hidden="true">💬</span></span>
+      <h1 style="font-weight:800;font-size:48px;line-height:57.6px;line-height:.98;color:var(--text-heading);margin:0 0 8px">designing the live chat experience<span style="color:#e5533d">.</span> <span class="emo-wave" aria-hidden="true">👋</span></h1>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:18px;color:#6a7282;margin-bottom:24px">
+        <span data-text="লাইভ চ্যাট অভিজ্ঞতা" style="position:relative;display:inline-block;font-family:var(--font-bn)" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.2s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.2s steps(1) infinite">লাইভ চ্যাট অভিজ্ঞতা</span>
+        <span style="font-size:.5em;letter-spacing:.06em;text-transform:uppercase;opacity:.6">Live Chat Experience</span>
+      </span>
+      <p style="font-size:20px;line-height:29px;color:#e5533d;font-weight:500;margin:16px 0 0">a mobile app for managing customer conversations</p>
+    
+      <div class="bk-colo"><p class="bk-colo-h">Colophon</p><dl><dt>Role</dt><dd>UX Designer</dd><dt>Company</dt><dd>Engati</dd><dt>Platform</dt><dd>Mobile — iOS, Android</dd><dt>Timeline</dt><dd>6 months</dd></dl></div><span class="bk-folio">i</span></div>
+      <nav class="bk-page bk-right" aria-label="Contents"><div class="bk-ch"><h2>Contents</h2><span>সূচিপত্র</span></div><ol class="bk-toc"><li class="pro"><a href="#ch-pro" data-hover=""><span class="bk-n">✦</span><span class="bk-t">One support agent’s shift</span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">3</span></a></li><li class=""><a href="#ch-01" data-hover=""><span class="bk-n">01</span><span class="bk-t">the opportunity: desktop-grade chat, in a pocket <i aria-hidden="true">🔭</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">4</span></a></li><li class=""><a href="#ch-02" data-hover=""><span class="bk-n">02</span><span class="bk-t">where I came in <i aria-hidden="true">🧭</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">5</span></a></li><li class=""><a href="#ch-03" data-hover=""><span class="bk-n">03</span><span class="bk-t">the game plan <i aria-hidden="true">🛠️</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">6</span></a></li><li class=""><a href="#ch-04" data-hover=""><span class="bk-n">04</span><span class="bk-t">mapping the agent’s happy path <i aria-hidden="true">🏁</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">7</span></a></li><li class=""><a href="#ch-05" data-hover=""><span class="bk-n">05</span><span class="bk-t">the shift, feature by feature <i aria-hidden="true">🧱</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">8</span></a></li><li class=""><a href="#ch-06" data-hover=""><span class="bk-n">06</span><span class="bk-t">end of shift: the numbers <i aria-hidden="true">📊</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">9</span></a></li></ol><span class="bk-folio">ii</span></nav>
+    </div>
+  </div>
+  </section>
+
+  <div class="cs-band" aria-label="Topics: mobile, conversational ux, design system, ios + android, support training"><div class="cs-band-track"><span style="display:contents"><span>mobile</span><span aria-hidden="true">✦</span><span>conversational ux</span><span aria-hidden="true">✦</span><span>design system</span><span aria-hidden="true">✦</span><span>ios + android</span><span aria-hidden="true">✦</span><span>support training</span><span aria-hidden="true">✦</span></span><span aria-hidden="true" style="display:contents"><span>mobile</span><span aria-hidden="true">✦</span><span>conversational ux</span><span aria-hidden="true">✦</span><span>design system</span><span aria-hidden="true">✦</span><span>ios + android</span><span aria-hidden="true">✦</span><span>support training</span><span aria-hidden="true">✦</span></span></div></div>
+
+  <div class="emo-peek-wrap" style="position:relative;border:1px solid #d8dbdf;border-radius:0;overflow:hidden;margin:0 auto;max-width:1280px">
+    <span class="emo-peek" aria-hidden="true">👀</span>
+    <img src="assets/lce-hero.png" alt="Engati Live Chat mobile app screens" style="display:block;width:100%" />
+  </div>
+
+    <section id="ch-pro" class="cs-tile cs-mint sx-pro" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">PROLOGUE</span>
+    <div data-fade="" style="max-width:1000px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+<p class="sx-eye">A day on the app <span class='sx-emo'>📱</span></p><h2 class="sx-h">One support agent’s shift</h2><p class="sx-lead">The live chat app is easiest to understand through the day of the agent holding it. Each stop below is a feature you’ll meet later in the story.</p><div class="sx-shift"><div class="sx-sh"><span class="tm">09:00</span><span class="dot">📥</span><p class="t">Inbox opens</p><p class="d">Facebook, Instagram and WhatsApp chats land in one list.</p></div><div class="sx-sh"><span class="tm">10:30</span><span class="dot">🤝</span><p class="t">The bot hands over</p><p class="d">Agent + bot conversations keep the full context.</p></div><div class="sx-sh"><span class="tm">12:15</span><span class="dot">😤</span><p class="t">An upset customer</p><p class="d">Sentiment flags it so it’s picked up first.</p></div><div class="sx-sh"><span class="tm">14:00</span><span class="dot">📦</span><p class="t">“Where’s my refund?”</p><p class="d">Shopify integration: refund without switching apps.</p></div><div class="sx-sh"><span class="tm">16:30</span><span class="dot">💬</span><p class="t">Quick replies</p><p class="d">WhatsApp templates send approved answers in a tap.</p></div><div class="sx-sh"><span class="tm">18:00</span><span class="dot">🏷️</span><p class="t">Wrap up</p><p class="d">Tags and intents teach the bot for tomorrow.</p></div></div><p class="sx-note">A composite day, stitched together from the features we shipped.</p>
+    </div>
+  </section>
+
+<section id="ch-01" class="cs-tile cs-white" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 01</span><span class="cs-ghost" aria-hidden="true">🔭</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">the opportunity: desktop-grade chat, in a pocket<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🔭" aria-label="Celebrate: the opportunity: desktop-grade chat, in a pocket"><span aria-hidden="true">🔭</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">পরিধি</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">scope</span></span>
+      <div style="margin-top:32px;font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0">Based on the user understanding of Engati's own users, it is evident that enterprises require solutions to manage their customer conversations seamlessly across multiple channels. While identifying competitors, Engati noticed that although these competitors excel in providing a satisfactory desktop experience, their mobile apps fail to meet user needs, resulting in various issues and challenges for users.</p>
+        <p style="margin:0">This insight presents a valuable opportunity for Engati to capitalize on the shortcomings of its competitors and focus on delivering a robust and user-friendly mobile application for managing customer conversations, positioning itself as the go-to solution for enterprises seeking a comprehensive omnichannel conversation management experience.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-02" class="cs-tile cs-lilac" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 02</span><span class="cs-ghost" aria-hidden="true">🧭</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
+      <div>
+        <h2 style="font-weight:700;font-size:24px;line-height:34px;color:var(--text-heading);margin:0 0 8px">where I came in<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧭" aria-label="Celebrate: project status and role"><span aria-hidden="true">🧭</span></button></h2>
+        <p style="font-size:12px;color:#e5533d;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px">Shipped · UX Designer leading the project</p>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin:0">This was the first big project I got when I entered Engati. I was onboarded on the project at its definition stage with key pain points already identified and goals set. My role was from an execution standpoint — to identify and deliver design solutions for a new experience with a tight deadline.</p>
+      </div>
+      <div>
+        <h2 style="font-weight:700;font-size:24px;line-height:34px;color:var(--text-heading);margin:0 0 16px">what I owned<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🙋" aria-label="Celebrate: my roles and responsibilities"><span aria-hidden="true">🙋</span></button></h2>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text-secondary);line-height:1.7">
+          <li><strong style="color:#171717;font-weight:600">Understand our users</strong> — use available data to break down the user's journey and mindset.</li>
+          <li><strong style="color:#171717;font-weight:600">Research and analyze</strong> — identify pain points through research while setting benchmarks with competitor analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-03" class="cs-tile cs-dark" style="color:#ffffff">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 03</span><span class="cs-ghost" aria-hidden="true">🛠️</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;margin:0">the game plan<span style="color:#f4a497">.</span><button type="button" class="emo-sticker on-dark" data-burst="🛠️" aria-label="Celebrate: the game plan"><span aria-hidden="true">🛠️</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:rgba(255,255,255,.4);margin:8px 0 32px"><span style="font-family:var(--font-bn)">পদ্ধতি</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase">approach</span></span>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;gap:20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.15)">
+          <span style="font-size:20px;font-weight:700;color:#f4a497;flex-shrink:0">01</span>
+          <div>
+            <p style="font-weight:600;font-size:16px;margin:0 0 8px">Define goals &amp; brainstorm</p>
+            <p style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;margin:0">Analyzing opportunities and defining goals on what we know and want to achieve with the given scope.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)">
+          <span style="font-size:20px;font-weight:700;color:#f4a497;flex-shrink:0">02</span>
+          <div>
+            <p style="font-weight:600;font-size:16px;margin:0 0 8px">Design solutions &amp; deliver</p>
+            <p style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;margin:0">With multiple ideations, feedback and prototypes we built solutions and delivered each milestone while collaborating closely with the dev team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ch-04" class="cs-tile cs-amber" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 04</span><span class="cs-ghost" aria-hidden="true">🏁</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">mapping the agent’s happy path<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🏁" aria-label="Celebrate: mapping the agent’s happy path"><span aria-hidden="true">🏁</span></button></h2>
+      <div style="margin-top:32px;font-size:16px;color:var(--text-secondary);line-height:1.8;display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0">We identified key areas of improvement and started brainstorming on how we could enhance the experience. First things first — we started by understanding the current architecture of the live chat experience of the SaaS product, and breaking it down to make navigating to different features more intuitive and quick.</p>
+        <p style="margin:0">We needed to keep some key features in mind. The happy flow would consist of chatting, filtering, and interacting — we designed the information architecture around that.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-05" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 05</span><span class="cs-ghost" aria-hidden="true">🧱</span>
+    <div style="position:absolute;left:0;bottom:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সমাধান" style="position:relative;display:block;font-family:var(--font-bn);font-size:15vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.8s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.8s steps(1) infinite">সমাধান</span>
+    </div>
+    <div data-fade="" style="max-width:720px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">the shift, feature by feature<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧱" aria-label="Celebrate: the shift, feature by feature"><span aria-hidden="true">🧱</span></button></h2>
+      <p style="margin:20px 0 0;font-size:16px;color:var(--text-secondary);line-height:1.8">To make the process easier, we tackled each section part by part — brainstorming, ideating and iterating. Slowly, the app started shaping up as we designed the main key features. Here are some of the highlights.</p>
+
+      <h3 style="font-weight:700;font-size:20px;line-height:29px;color:#171717;margin:40px 0 12px">design system</h3>
+      <p style="margin:0 0 20px;font-size:14px;color:var(--text-secondary);line-height:1.7">We built the design system on the foundations already established for the desktop software, iterating on it and adapting it for mobile. Most components were nearly ready — just small adjustments were needed.</p>
+      <div class="emo-peek-wrap" style="position:relative;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden">
+        <span class="emo-peek" aria-hidden="true">🎨</span>
+        <img src="assets/lce-design-system.png" alt="Engati design system: grid structure, color palette, typography, and components" style="display:block;width:100%" />
+      </div>
+
+      <h3 style="font-weight:700;font-size:20px;line-height:29px;color:#171717;margin:48px 0 0">key features</h3>
+      <div ref="{{ stepperRef }}" style="margin-top:20px;border:1px solid #d8dbdf;border-radius:8px;overflow:hidden;background:transparent">
+        <div style="position:relative;width:100%;aspect-ratio:1345 / 900;background:#f7f8f8;overflow:hidden">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+            <img src="{{ s.src }}" alt="{{ s.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:opacity .55s ease,transform .8s cubic-bezier(.22,1,.36,1);opacity:{{ s.opacity }};transform:scale({{ s.scale }})" />
+          </sc-for>
+          <span style="position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(23,23,23,.8);padding:4px 10px;border-radius:999px">step {{ stepNo }} / {{ stepCount }}</span>
+        </div>
+        <div style="display:flex;height:3px;background:#f7f8f8">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+            <div style="flex:1;background:#e5533d;transform-origin:left;transition:transform .4s ease;transform:scaleX({{ s.fill }})"></div>
+          </sc-for>
+        </div>
+        <div style="padding:20px;border-top:1px solid rgba(255,255,255,0.4);display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,0.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)">
+          <div style="min-height:110px">
+            <span style="font-size:16px;font-weight:700;color:#e5533d">{{ stepNo }}.</span>
+            <p style="font-weight:600;font-size:16px;color:#171717;margin:4px 0 8px">{{ stepTitle }}</p>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0">{{ stepDesc }}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+              <button type="button" onClick="{{ s.go }}" data-hover="" style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border:1px solid #d8dbdf;background:{{ s.bg }};color:{{ s.fg }};cursor:pointer;border-radius:999px;transition:background-color .25s,color .25s">{{ s.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ch-06" class="cs-tile cs-white" style="">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 06</span><span class="cs-ghost" aria-hidden="true">📊</span>
+    <div data-fade="" style="max-width:720px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">end of shift: the numbers<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="📊" aria-label="Celebrate: end of shift: the numbers"><span aria-hidden="true">📊</span></button></h2>
+      <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border:1px solid #d8dbdf;padding:24px;border-radius:8px">
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">+13%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">CSAT, from faster and more accurate responses</p></div>
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">+7.3%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Retention rate, from better support experiences</p></div>
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">-37.8%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Response time, with smart responses &amp; routing</p></div>
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">-22.9%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Resolution time, with effective collaboration</p></div>
+      </div>
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border:1px solid #d8dbdf;padding:24px;border-radius:8px">
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">↑</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Sentiment analysis surfaced urgent cases faster</p></div>
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">-18%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Ticket volume, via centralized tracking</p></div>
+        <div><p style="font-weight:800;font-size:32px;line-height:38px;color:#e5533d;margin:0">+23%</p><p style="font-size:14px;color:var(--text-secondary);margin:6px 0 0">Conversations handled per agent</p></div>
+      </div>
+      <p style="margin:24px 0 0;font-size:14px;color:var(--text-secondary);line-height:1.8">This project fetched me the "Always at 110%" award for the month of April 2022.</p>
+    </div>
+  </section>
+
+  <section class="footer-nav-section" style="padding:64px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div>
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 12px">Back to portfolio</p>
+      <a href="index.html" class="btn-secondary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All work <span class="emo-nudge" aria-hidden="true">👈</span></a>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 4px">Previous case study</p>
+      <a href="candidate-onboarding.html" class="btn-primary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600"><span class="emo-nudge" aria-hidden="true">👉</span> Candidate Onboarding<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </section>
+
+  <footer style="padding:24px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <span style="font-weight:700;font-size:14px;color:#171717">Debarashmi Roy</span>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span style="font-size:10px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.1em">Like what you see? <span class="emo-heart" aria-hidden="true">💜</span></span>
+      <a href="mailto:debarashmiroy@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Debarashmi%2C%0D%0A%0D%0A" target="_blank" rel="noopener" style="font-size:14px;color:#171717">debarashmiroy@gmail.com</a>
+    </div>
+  </footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script>
+const STEPS = [
+  { title: "Agent + Bot Conversations", desc: "Conversations with multiple agents along with bot responses. We introduced this feature to enable conversations with multiple agents, in case an agent needs help from a supervisor or a colleague who has handled similar issues.", img: "assets/lce-feature-1.png", label: "01 agents + bot" },
+  { title: "Conversation Sentiment", desc: "With the help of AI, we determine the flow of a conversation given whether it is showing negative or positive feedback — helping agents track and prioritize by emergency.", img: "assets/lce-feature-2.png", label: "02 sentiment" },
+  { title: "Tagging & Chat Intents", desc: "To train the bot and ease tracking, conversations are marked with tags and intents — an excellent way to gain insight into why customers reach out, and a reference for agents in similar scenarios.", img: "assets/lce-feature-3.png", label: "03 tags & intents" },
+  { title: "Shopify Integration", desc: "Agents can update orders directly within the platform — shipping addresses, total or partial refunds — without switching to Shopify Business Control, streamlining order management end to end.", img: "assets/lce-feature-4.png", label: "04 shopify" },
+  { title: "WhatsApp Integration", desc: "Saved and ready templates simplify interactions and save agents time, letting them respond promptly with pre-approved, consistent messaging for customer support.", img: "assets/lce-feature-5.png", label: "05 whatsapp" },
+  { title: "Facebook & Instagram Integration", desc: "Agents track feedback from Facebook and Instagram posts directly, with private replies and user tagging for a more engaging, streamlined social commerce experience.", img: "assets/lce-feature-6.png", label: "06 social" },
+];
+
+class Component extends DCLogic {
+  state = { step: 0, mobileMenuOpen: false };
+  toggleMenu = () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMenu = () => this.setState({ mobileMenuOpen: false });
+
+  constructor(props) {
+    super(props);
+    this.navRef = React.createRef();
+    this.railRef = React.createRef();
+    this.rocketRef = React.createRef();
+    this.stepperRef = React.createRef();
+  }
+
+  goTo(i) {
+    clearInterval(this.stepTimer);
+    this.setState({ step: i });
+    if (!this.stepPaused) this.startSteps();
+  }
+
+  startSteps() {
+    clearInterval(this.stepTimer);
+    this.stepTimer = setInterval(() => {
+      this.setState((s) => ({ step: (s.step + 1) % STEPS.length }));
+    }, 3600);
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(255,255,255,0.96)" : "transparent";
+      n.style.boxShadow = on ? "0px 3px 6px 0px rgba(0,0,0,0.16)" : "none";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const f = this.railRef.current, r = this.rocketRef.current;
+      if (f) f.style.width = (p * 100) + "%";
+      if (r) { r.style.left = (p * 100) + "%"; r.textContent = p > 0.985 ? "🏁" : "🚀"; r.style.transform = p > 0.985 ? "translateX(-100%)" : "translateX(-50%) rotate(45deg)"; }
+    };
+    window.addEventListener("scroll", this.onProgress, { passive: true });
+    window.addEventListener("resize", this.onProgress, { passive: true });
+    this.onProgress();
+
+    const FUN = ["✨", "🎉", "💜", "🚀", "🤖", "⭐", "🔥"];
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.onBurst = (e) => {
+      const b = e.target.closest && e.target.closest("[data-burst]");
+      if (!b || calm) return;
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement("span");
+        s.className = "emo-burst";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = k % 3 === 0 ? b.dataset.burst : FUN[Math.floor(Math.random() * FUN.length)];
+        const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.5;
+        const dist = 60 + Math.random() * 70;
+        s.style.left = cx + "px";
+        s.style.top = cy + "px";
+        s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(ang) * dist - 30 + "px");
+        s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    };
+    document.addEventListener("click", this.onBurst);
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+
+    this.startSteps();
+    this.stepPaused = false;
+    setTimeout(() => {
+      const el = this.stepperRef.current;
+      if (el) {
+        el.addEventListener("mouseenter", () => { this.stepPaused = true; clearInterval(this.stepTimer); });
+        el.addEventListener("mouseleave", () => { this.stepPaused = false; this.startSteps(); });
+      }
+    }, 400);
+
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.checkTimer);
+    clearInterval(this.stepTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.onProgress);
+    window.removeEventListener("resize", this.onProgress);
+    document.removeEventListener("click", this.onBurst);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+  }
+
+  renderVals() {
+    const i = this.state.step;
+    return {
+      navRef: this.navRef,
+      railRef: this.railRef,
+      rocketRef: this.rocketRef,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      stepperRef: this.stepperRef,
+      stepNo: i + 1,
+      stepCount: STEPS.length,
+      stepTitle: STEPS[i].title,
+      stepDesc: STEPS[i].desc,
+      steps: STEPS.map((s, n) => ({
+        src: s.img,
+        title: s.title,
+        label: s.label,
+        opacity: n === i ? 1 : 0,
+        scale: n === i ? 1 : 1.03,
+        fill: n <= i ? 1 : 0,
+        bg: n === i ? "#e5533d" : "transparent",
+        fg: n === i ? "#ffffff" : "#6a7282",
+        go: () => this.goTo(n),
+      })),
+    };
+  }
+}
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

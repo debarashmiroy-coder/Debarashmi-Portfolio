@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debarashmi Roy · Product Designer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --doiq-primary-50: #fdecea; --doiq-primary-100: #fbd9d4; --doiq-primary-200: #f9c5bd; --doiq-primary-300: #f4a497;
+    --doiq-primary-500: #ec6f5b; --doiq-primary-600: #e5533d; --doiq-primary-700: #c43d29; --doiq-primary-800: #9e3020;
+    --text-heading: #000000; --text-primary: #171717; --text-secondary: #404040; --text-tertiary: #6a7282;
+    --bg-page: #fafafa; --bg-surface: #ffffff; --border-card: #b5bac4; --divider: #d8dbdf; --neutral-50: #f7f8f8; --neutral-100: #edeef1;
+    --shadow-card: 0px 2px 4px 2px rgba(0,0,0,0.06); --shadow-topbar: 0px 3px 6px 0px rgba(0,0,0,0.16); --shadow-modal: 0px 6px 22px 0px rgba(229,83,61,0.1);
+    --font: 'Figtree', 'Hind Siliguri', sans-serif; --font-bn: 'Hind Siliguri', 'Figtree', sans-serif;
+  }
+  html { min-height: 100%; }
+  body { margin: 0; padding: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--font); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--doiq-primary-600); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--doiq-primary-500); outline-offset: 2px; border-radius: 8px; }
+  .btn-primary:hover { background: var(--doiq-primary-700) !important; color: #fff !important; }
+  .btn-secondary:hover { background: var(--doiq-primary-50) !important; color: var(--doiq-primary-700) !important; }
+  @keyframes glitch-a {
+    0%, 86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(0 0 95% 0); transform: translateX(-3px); }
+    90% { opacity: .85; clip-path: inset(30% 0 50% 0); transform: translateX(3px); }
+    93% { opacity: .85; clip-path: inset(70% 0 10% 0); transform: translateX(-2px); }
+    96% { opacity: .85; clip-path: inset(10% 0 80% 0); transform: translateX(2px); }
+    99% { opacity: .85; clip-path: inset(50% 0 30% 0); transform: translateX(-3px); }
+    100% { opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%, 86% { opacity: 0; clip-path: inset(80% 0 5% 0); transform: translateX(0); }
+    87% { opacity: .85; clip-path: inset(80% 0 5% 0); transform: translateX(3px); }
+    90% { opacity: .85; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
+    93% { opacity: .85; clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+    96% { opacity: .85; clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+    99% { opacity: .85; clip-path: inset(65% 0 15% 0); transform: translateX(3px); }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- onboarding case study components ---------- */
+  .onb-p { font-size: 16px; line-height: 1.8; color: var(--text-secondary); margin: 16px 0; }
+  .onb-h3 { font-size: 20px; line-height: 29px; font-weight: 600; color: var(--text-heading); margin: 40px 0 16px; }
+  .onb-note { font-size: 12px; line-height: 22px; color: var(--text-tertiary); margin: 12px 0 0; }
+  .onb-src { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-right: 6px; border-radius: 4px; background: #171717; color: #fff; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+  .cs-dark .onb-src { background: #ffffff; color: #171717; }
+  .onb-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-stat { border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .onb-stat .n { font-size: 32px; line-height: 38px; font-weight: 800; }
+  .onb-stat .l { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .onb-stat .s { font-size: 12px; line-height: 22px; color: var(--text-tertiary); }
+  .onb-insights { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-insight { display: flex; gap: 16px; align-items: flex-start; background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 16px; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .onb-insight .big { flex-shrink: 0; min-width: 72px; font-size: 24px; line-height: 34px; font-weight: 800; color: var(--doiq-primary-600); }
+  .onb-steps { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.8; color: var(--text-secondary); }
+  .onb-bars { display: flex; flex-direction: column; gap: 10px; background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 20px; }
+  .onb-bar { display: grid; grid-template-columns: 200px 1fr 40px; gap: 12px; align-items: center; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+  .onb-bar .track { height: 14px; border-radius: 4px; background: var(--neutral-100); overflow: hidden; }
+  .onb-bar .fill { display: block; height: 100%; border-radius: 4px; background: var(--doiq-primary-500); }
+  .onb-bar .v { font-weight: 700; color: var(--text-primary); text-align: right; }
+  .onb-journey { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
+  .onb-stage { background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+  .onb-stage.hot { border: 2px solid var(--doiq-primary-600); background: var(--doiq-primary-50); }
+  .onb-stage .e { font-size: 24px; line-height: 32px; }
+  .onb-stage .t { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-heading); }
+  .onb-stage .f { font-weight: 600; color: var(--doiq-primary-700); }
+  .onb-stage .p { color: var(--text-tertiary); }
+  .onb-fig { margin: 0; }
+  .onb-fig img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-fig figcaption { font-size: 12px; line-height: 20px; color: var(--text-tertiary); margin-top: 8px; }
+  .cs-dark .onb-fig figcaption { color: rgba(255,255,255,.5); }
+  .onb-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 24px 0; }
+  .onb-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+  .onb-findings { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .onb-find { padding: 20px; }
+  .onb-ft { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--doiq-primary-600); margin: 0 0 12px; }
+  .onb-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+  .onb-goals { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-goal { padding: 20px; }
+  .onb-goal .e { font-size: 28px; line-height: 1; }
+  .onb-goal .t { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text-heading); margin: 12px 0 6px; }
+  .onb-goal .d { font-size: 14px; line-height: 24px; color: var(--text-secondary); margin: 0; }
+  .onb-flow { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+  .onb-flow .onb-fig:first-child { grid-column: 1 / -1; }
+  .onb-decs { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
+  .onb-dec { padding: 24px; }
+  .onb-dec-h { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .onb-dec-h h3 { margin: 0; font-size: 20px; line-height: 29px; font-weight: 700; color: var(--text-heading); }
+  .onb-num { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--doiq-primary-600); color: #fff; font-weight: 800; font-size: 16px; transform: rotate(-4deg); }
+  .onb-dec-b { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 24px; }
+  .onb-dec-seen { background: #fff9eb; border: 1px solid #feda89; border-radius: 8px; padding: 16px; align-self: start; }
+  .onb-dec-seen ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 22px; color: #404040; }
+  .onb-dec .lab { font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 6px; }
+  .onb-dec-seen .lab { color: #b63f07; margin-bottom: 10px; }
+  .onb-dec .txt { font-size: 14px; line-height: 24px; color: var(--text-secondary); margin: 0 0 16px; }
+  .onb-pts { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .onb-pts li { position: relative; padding-left: 20px; font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+  .onb-pts li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--doiq-primary-600); transform: rotate(45deg); }
+  .onb-pts.why li::before { background: #308932; border-radius: 50%; transform: none; }
+  .onb-dec-seen li { position: relative; padding-left: 0; }
+  .onb-ss { margin-top: 24px; outline: none; }
+  .onb-ss:focus-visible .onb-ss-stage { box-shadow: 0 0 0 3px var(--doiq-primary-500); }
+  .onb-ss-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-ss-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.015); transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .onb-ss-slide.is-on { opacity: 1; transform: none; }
+  .onb-ss-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .onb-ss-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #d8dbdf; background: rgba(255,255,255,.95); color: var(--doiq-primary-600); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 2px 4px 2px rgba(0,0,0,0.06); z-index: 2; }
+  .onb-ss-arrow:hover { background: var(--doiq-primary-50); }
+  .onb-ss-arrow.prev { left: 12px; } .onb-ss-arrow.next { right: 12px; }
+  .onb-ss-count { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-size: 12px; line-height: 22px; font-weight: 700; color: #fff; background: rgba(23,23,23,.8); border-radius: 36px; padding: 2px 10px; }
+  .onb-ss-caps { position: relative; min-height: 32px; margin: 12px 0; }
+  .onb-ss-cap { display: none; margin: 0; font-size: 15px; line-height: 24px; color: var(--text-secondary); }
+  .onb-ss-cap.is-on { display: block; }
+  .onb-ss-cap b { color: var(--text-heading); font-weight: 700; margin-right: 6px; }
+  .onb-ss-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+  .onb-ss-th { appearance: none; border: 2px solid transparent; border-radius: 8px; background: #ffffff; padding: 4px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; font-family: inherit; box-shadow: inset 0 0 0 1px #d8dbdf; }
+  .onb-ss-th img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; }
+  .onb-ss-th span { font-size: 11px; line-height: 16px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+  .onb-ss-th:hover { box-shadow: inset 0 0 0 1px var(--doiq-primary-300); }
+  .onb-ss-th.is-on { border-color: var(--doiq-primary-600); box-shadow: none; }
+  .onb-ss-th.is-on span { color: var(--doiq-primary-700); }
+  @media (max-width: 640px) { .onb-ss-thumbs { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 96px; overflow-x: auto; } .onb-ss-arrow { width: 36px; height: 36px; } }
+  .onb-ss-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.29fr); gap: 16px; align-items: start; }
+  .onb-ss-dev { display: inline-block; font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 6px; }
+  .onb-ss-phone { container-type: inline-size; position: relative; aspect-ratio: 390 / 844; border-radius: 22px; overflow: hidden; border: 6px solid #171717; background: #fff; display: flex; flex-direction: column; }
+  .ph-status { flex-shrink: 0; height: 9cqw; padding: 0 5cqw; display: flex; align-items: center; justify-content: space-between; background: #f1f3f4; color: #171717; font-size: 4cqw; font-weight: 600; }
+  .ph-icons { display: inline-flex; align-items: center; gap: 1.6cqw; }
+  .ph-icons svg { height: 3.2cqw; width: auto; fill: currentColor; }
+  .ph-url { flex-shrink: 0; height: 13cqw; padding: 0 3cqw; display: flex; align-items: center; gap: 2.6cqw; background: #f1f3f4; border-bottom: 1px solid #dadce0; }
+  .ph-home svg, .ph-lock svg { width: 4.6cqw; height: 4.6cqw; fill: #5f6368; display: block; }
+  .ph-lock svg { width: 3.4cqw; height: 3.4cqw; }
+  .ph-pill { flex: 1; min-width: 0; height: 9cqw; border-radius: 5cqw; background: #e3e5e8; display: flex; align-items: center; gap: 1.8cqw; padding: 0 3cqw; font-size: 3.6cqw; color: #202124; white-space: nowrap; overflow: hidden; }
+  .ph-tabs { width: 5.2cqw; height: 5.2cqw; border: 0.5cqw solid #5f6368; border-radius: 1.2cqw; font-size: 3cqw; font-weight: 700; color: #5f6368; display: inline-flex; align-items: center; justify-content: center; }
+  .ph-menu { display: inline-flex; flex-direction: column; gap: 0.8cqw; }
+  .ph-menu i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #5f6368; display: block; }
+  .ph-screen { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+  .ph-nav { flex-shrink: 0; height: 11cqw; background: #f1f3f4; border-top: 1px solid #dadce0; display: flex; align-items: center; justify-content: space-around; padding: 0 10cqw; }
+  .ph-back { width: 0; height: 0; border-top: 2cqw solid transparent; border-bottom: 2cqw solid transparent; border-right: 3.2cqw solid #5f6368; }
+  .ph-homebtn { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; border: 0.6cqw solid #5f6368; }
+  .ph-recent { width: 3.8cqw; height: 3.8cqw; border-radius: 0.8cqw; border: 0.6cqw solid #5f6368; }
+  .onb-ss-pslide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .onb-ss-pslide.is-on { opacity: 1; }
+  .onb-ss-pslide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .onb-ss-pslide figcaption { position: absolute; left: 2cqw; right: 2cqw; bottom: 2cqw; font-size: 3.4cqw; line-height: 1.35; font-weight: 600; color: #fff; background: rgba(23,23,23,.82); border-radius: 2.4cqw; padding: 1.6cqw 2.4cqw; }
+  @media (max-width: 640px) { .onb-ss-row { grid-template-columns: 1fr; } .onb-ss-pcol { max-width: 220px; } }
+  .onb-edge-wrap { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 20px; align-items: start; margin-top: 24px; }
+  .onb-edge-wrap .onb-ss { margin-top: 0; }
+  .onb-edge-wrap .onb-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; justify-items: stretch; }
+  .onb-edge-wrap .onb-phone { max-width: none; }
+  .onb-edge-wrap .onb-phone img { border-radius: 16px; }
+  @media (max-width: 900px) { .onb-edge-wrap { grid-template-columns: 1fr; } .onb-edge-wrap .onb-mobile { max-width: 420px; } }
+  .onb-ba { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+  .onb-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-bottom: 8px; border-radius: 36px; font-size: 12px; line-height: 22px; font-weight: 700; }
+  .onb-before { background: #fee2e2; color: #9a1a1a; }
+  .onb-after { background: #e2f6e2; color: #255627; }
+  .onb-tl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 24px 0; }
+  .onb-tl-i { position: relative; background: #ffffff; border: 1px solid #d8dbdf; border-top: 4px solid var(--doiq-primary-600); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .onb-tl-i .d { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--doiq-primary-700); }
+  .onb-tl-i .t { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-heading); }
+  .onb-tl-i .x { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+  .onb-iters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .onb-iter { padding: 20px; }
+  .onb-iter-row { display: flex; flex-direction: column; gap: 8px; }
+  .onb-iter-row img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; object-position: left center; border-radius: 8px; border: 1px solid #d8dbdf; background: #ffffff; }
+  .onb-iter .txt { font-size: 14px; line-height: 22px; color: var(--text-secondary); margin: 12px 0 0; }
+  .onb-edges { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+  .onb-mobile { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 24px; justify-items: center; }
+  .onb-phone { max-width: 260px; }
+  .onb-phone img { border-radius: 24px; }
+  .onb-table-wrap { overflow-x: auto; }
+  .onb-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; color: rgba(255,255,255,.8); }
+  .onb-table th { text-align: left; font-size: 10px; line-height: 14px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .onb-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  .onb-table td.b { font-weight: 700; color: #f4a497; white-space: nowrap; }
+  /* layout: use the width */
+  .cs-tile { max-width: 1240px !important; }
+  .onb-col { max-width: 1100px !important; }
+  .onb-p { max-width: 760px; }
+  .onb-stats { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .onb-insights { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .onb-insight { flex-direction: column; gap: 4px; }
+  .onb-methods { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+  .onb-method { background: #ffffff; border: 1px solid #d8dbdf; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .onb-method .e { font-size: 24px; line-height: 32px; }
+  .onb-method .t { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-heading); }
+  .onb-method .d { font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+  .onb-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 24px; align-items: start; }
+  .onb-split .onb-journey { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .onb-goals { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .onb-flow { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .onb-flow .onb-fig:first-child { grid-column: auto; }
+  .onb-flow .onb-fig.wide { grid-column: span 2; }
+  .onb-decs { display: grid !important; grid-template-columns: 1fr; gap: 16px; }
+  .onb-dec { padding: 24px; }
+  .onb-dec-text { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+  .onb-dec-seen { margin: 0; }
+  .onb-dec .onb-pts { margin-bottom: 0; }
+  .onb-dec-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .onb-dec-figs .onb-ba { display: contents; }
+  .onb-dec-figs .onb-ba > div, .onb-dec-figs > * { min-width: 0; }
+  .onb-dec-figs .onb-span { grid-column: 1 / -1; }
+  .onb-dec-figs .onb-fig figcaption { font-size: 13px; }
+  .onb-edges { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  @media (max-width: 900px) {
+    .onb-insights, .onb-methods, .onb-goals { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    .onb-split { grid-template-columns: 1fr; }
+    .onb-dec-text { grid-template-columns: 1fr 1fr; }
+    .onb-dec-seen { grid-column: 1 / -1; }
+    .onb-flow { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  }
+  @media (max-width: 640px) {
+    .onb-insights, .onb-methods, .onb-goals, .onb-flow, .onb-dec-figs { grid-template-columns: 1fr !important; }
+    .onb-flow .onb-fig.wide { grid-column: auto; }
+  }
+  /* ---------- breathing room ---------- */
+  section.cs-tile.cs-tile { margin: 36px auto !important; padding: clamp(80px,8vw,112px) clamp(24px,6vw,88px) clamp(64px,7vw,96px) !important; }
+  .onb-col > h2 + span { margin-bottom: 8px !important; }
+  .onb-p { margin: 20px 0 32px; line-height: 1.85; }
+  .onb-h3 { margin: 0 0 20px; }
+  .onb-note { margin-top: 14px; }
+  .onb-stats { gap: 16px; margin-top: 8px; }
+  .onb-stat { padding: 24px; }
+  .onb-insights { gap: 16px; margin-top: 16px; }
+  .onb-insight { padding: 20px; }
+  .onb-methods { gap: 16px; margin-top: 8px; margin-bottom: 48px; }
+  .onb-method { padding: 20px; }
+  .onb-split { gap: 48px; }
+  .onb-strip { gap: 20px; margin: 8px 0 40px; }
+  .onb-findings { gap: 20px; }
+  .onb-find { padding: 24px; }
+  .onb-pair { gap: 24px; margin-top: 40px; }
+  .onb-goals { gap: 20px; margin-top: 8px; }
+  .onb-goal { padding: 24px; }
+  .onb-decs { gap: 32px !important; margin-top: 8px; }
+  .onb-dec { padding: 32px; }
+  .onb-dec-h { margin-bottom: 24px; }
+  .onb-dec-text { gap: 36px; margin-bottom: 32px; }
+  .onb-dec-seen { padding: 20px; }
+  .onb-pts { gap: 10px; }
+  .onb-pts li, .onb-dec-seen li { line-height: 24px; }
+  .onb-dec-figs { gap: 24px; }
+  .onb-fig figcaption { margin-top: 10px; }
+  .onb-tl { gap: 16px; margin: 8px 0 0; }
+  .onb-tl-i { padding: 16px; }
+  .onb-ss { margin-top: 8px; }
+  .onb-ss-caps { margin: 16px 0 20px; }
+  .onb-ss-thumbs { gap: 12px; }
+  .onb-ss-row { gap: 24px; }
+  .onb-table td { padding: 16px 12px; }
+  .onb-gif { position: relative; }
+  .onb-live { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 36px; background: rgba(23,23,23,.82); color: #fff; font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .02em; }
+  .onb-live i { width: 7px; height: 7px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.3); }
+  .onb-ba > div { position: relative; }
+  .onb-ba .onb-gif .onb-live { top: 44px; }
+  @media (max-width: 640px) { section.cs-tile.cs-tile { margin: 20px auto !important; } .onb-dec { padding: 20px; } .onb-dec-text { gap: 20px; } }
+  @media (max-width: 900px) {
+    .onb-journey { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .onb-tl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-findings, .onb-edges { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px) {
+    .onb-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .onb-insights, .onb-pair, .onb-ba, .onb-goals, .onb-flow, .onb-findings, .onb-edges, .onb-iters, .onb-dec-b, .onb-mobile { grid-template-columns: 1fr; }
+    .onb-journey, .onb-tl { grid-template-columns: 1fr 1fr; }
+    .onb-bar { grid-template-columns: 120px 1fr 32px; }
+  }
+
+  /* ---------- emoji micro-interactions ---------- */
+  @keyframes emo-pop { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.25) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes emo-wiggle { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-18deg) scale(1.15); } 40% { transform: rotate(14deg) scale(1.15); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+  @keyframes emo-wave { 0%,60%,100% { transform: rotate(0deg); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes emo-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes emo-bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-6px) scale(1.2); } 65% { transform: translateY(1px) scale(.95); } }
+  @keyframes emo-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes emo-fly { 0% { transform: translate(-50%,-50%) scale(.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; } }
+  .emo-sticker { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; border: 0; border-radius: 16px; background: var(--doiq-primary-50); cursor: pointer; transform: scale(0); opacity: 0; transition: background-color .2s ease; }
+  .emo-sticker.on-dark { background: rgba(244,164,151,0.16); }
+  [data-fade-done="1"] .emo-sticker, .emo-sticker.now { animation: emo-pop .7s cubic-bezier(.34,1.56,.64,1) .25s forwards; }
+  .emo-sticker:hover { background: var(--doiq-primary-100); }
+  .emo-sticker.on-dark:hover { background: rgba(244,164,151,0.28); }
+  .emo-sticker:hover > span, h2:hover .emo-sticker > span { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-wave { display: inline-block; transform-origin: 70% 80%; animation: emo-wave 2.2s ease .6s 2; }
+  h1:hover .emo-wave, .emo-hov:hover .emo-wave { animation: emo-wave 1.2s ease infinite; }
+  .emo-float { display: inline-block; animation: emo-float 3.2s ease-in-out infinite; }
+  .emo-li { display: inline-block; width: 20px; flex-shrink: 0; font-size: 14px; line-height: 24px; text-align: center; }
+  .emo-row { transition: transform .25s ease; }
+  .emo-row:hover { transform: translateX(4px); }
+  .emo-row:hover .emo-li, .emo-hov:hover .emo-li { animation: emo-bounce .5s ease; }
+  .emo-hov:hover .emo-wig { display: inline-block; animation: emo-wiggle .6s ease; }
+  .emo-chip { display: inline-block; margin-right: 4px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  button:hover .emo-chip { transform: scale(1.35) rotate(-12deg); }
+  .emo-nudge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-primary:hover .emo-nudge { transform: translateX(6px) rotate(-10deg) scale(1.2); }
+  .btn-secondary:hover .emo-nudge { transform: translateX(-6px) rotate(10deg) scale(1.2); }
+  .emo-peek-wrap { position: relative; }
+  .emo-peek { position: absolute; right: 16px; bottom: -8px; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(24px) rotate(-12deg); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; z-index: 3; }
+  .emo-peek-wrap:hover .emo-peek { opacity: 1; transform: translateY(-20px) rotate(8deg); }
+  .emo-card { position: absolute; top: -14px; right: 20px; z-index: 3; font-size: 32px; line-height: 1; opacity: 0; transform: translateY(10px) scale(.4) rotate(-20deg); transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+  .emo-card-host:hover .emo-card, .emo-card-host:focus-visible .emo-card { opacity: 1; transform: translateY(0) scale(1) rotate(10deg); }
+  .emo-heart { display: inline-block; animation: emo-beat 1.6s ease infinite; }
+  .emo-burst { position: fixed; z-index: 80; pointer-events: none; font-size: 24px; line-height: 1; animation: emo-fly .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .scroll-rail { position: fixed; top: 58px; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+  .scroll-fill { height: 100%; width: 0; background: var(--doiq-primary-600); border-radius: 0 4px 4px 0; }
+  .scroll-rocket { position: absolute; top: -9px; left: 0; font-size: 16px; line-height: 1; transform: translateX(-50%) rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .emo-sticker, [data-fade-done="1"] .emo-sticker { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .emo-wave, .emo-float, .emo-heart, .emo-burst { animation: none !important; }
+    .emo-row:hover { transform: none; }
+  }
+
+  /* ---------- funky case-study layout ---------- */
+  @keyframes cs-spin { to { transform: rotate(360deg); } }
+  @keyframes cs-drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(-14px,12px) rotate(10deg); } }
+  @keyframes cs-band { to { transform: translateX(-50%); } }
+  .cs-tile { position: relative; overflow: hidden; width: calc(100% - 2 * clamp(12px,3vw,32px)); max-width: 1040px; margin: 16px auto; border-radius: 16px; padding: clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) !important; }
+  .cs-white { background: #ffffff; border: 1px solid #d8dbdf; }
+  .cs-lilac { background: #fdecea; border: 1px solid #f9c5bd; }
+  .cs-amber { background: #fff9eb; border: 1px solid #feda89; }
+  .cs-mint { background: #f2fbf2; border: 1px solid #c6ecc6; }
+  .cs-dark { background: #171717; border: 1px solid #171717; }
+  .cs-chapter { position: absolute; top: 20px; left: clamp(20px,5vw,64px); z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 36px; background: #171717; color: #ffffff; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .06em; transform: rotate(var(--r, -3deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-dark .cs-chapter { background: #ffffff; color: #171717; }
+  .cs-tile:hover .cs-chapter { transform: rotate(calc(var(--r, -3deg) * -1.6)) scale(1.06); }
+  .cs-ghost { position: absolute; right: 24px; top: 16px; z-index: 1; font-size: 88px; line-height: 1; opacity: .16; pointer-events: none; animation: cs-drift 8s ease-in-out infinite; }
+  .cs-tile > *:not(.cs-ghost):not(.cs-chapter) { position: relative; z-index: 2; }
+  .cs-tile > div[style*="position:absolute"] { position: absolute !important; z-index: 1 !important; }
+  .cs-box { background: #ffffff; border-radius: 8px; }
+  .cs-dark .cs-box { background: rgba(255,255,255,0.04); }
+  .cs-ring { position: absolute; right: clamp(24px,7vw,112px); top: 50%; width: 180px; height: 180px; transform: translateY(-40%); z-index: 2; pointer-events: none; }
+  .cs-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cs-spin 20s linear infinite; }
+  .cs-ring-core { position: absolute; inset: 38px; border-radius: 50%; background: var(--doiq-primary-600); display: flex; align-items: center; justify-content: center; font-size: 48px; line-height: 1; }
+  .cs-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cs-meta-tile { min-width: 140px; padding: 12px 16px; border-radius: 16px; transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cs-meta-tile:hover { transform: rotate(calc(var(--r, 0deg) * -1.5)) scale(1.04); }
+  .cs-meta-tile p { margin: 0; }
+  .cs-meta-tile .k { font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .cs-meta-tile .v { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .cs-band { position: relative; z-index: 3; margin: -12px -24px 8px; padding: 12px 0; background: var(--doiq-primary-600); color: #ffffff; transform: rotate(-1.5deg); overflow: hidden; }
+  .cs-band-track { display: flex; gap: 28px; width: max-content; white-space: nowrap; animation: cs-band 30s linear infinite; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: lowercase; }
+  .cs-band:hover .cs-band-track { animation-play-state: paused; }
+  @media (max-width: 1024px) { .cs-ring { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-ring svg, .cs-ghost, .cs-band-track { animation: none !important; }
+    .cs-band { overflow-x: auto; }
+  }
+
+  .sx-eye { margin: 0 0 6px; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e5533d; }
+  .sx-h { margin: 0 0 12px; font-size: 32px; line-height: 38px; font-weight: 700; color: var(--text-heading); }
+  .sx-lead { margin: 0 0 32px; max-width: 720px; font-size: 16px; line-height: 28px; color: var(--text-secondary); }
+  .sx-note { margin: 16px 0 0; font-size: 12px; line-height: 22px; color: var(--text-tertiary); }
+  .sx-emo { display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  *:hover > .sx-emo { transform: rotate(-14deg) scale(1.2); }
+
+  .sx-bp { display: grid; grid-template-columns: minmax(0,1fr) 220px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .sx-bp:hover { transform: rotate(-.6deg) translateY(-3px); }
+  .sx-bp-main { padding: 24px 28px; background: #e5533d; color: #fff; }
+  .sx-bp-top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fbd9d4; margin-bottom: 20px; }
+  .sx-bp-route { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .sx-bp .k { margin: 0; font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .sx-bp .big { margin: 2px 0; font-size: 48px; line-height: 52px; font-weight: 800; letter-spacing: .02em; }
+  .sx-bp .s { margin: 0; font-size: 13px; color: #fbd9d4; }
+  .sx-plane { flex: 1; text-align: center; font-size: 28px; position: relative; }
+  .sx-plane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(255,255,255,.5); z-index: 0; }
+  .sx-bp:hover .sx-plane { animation: sx-fly 1.2s ease-in-out; }
+  @keyframes sx-fly { 50% { transform: translateX(18px) translateY(-4px) rotate(-6deg); } }
+  .sx-bp-stops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .sx-bp-stops span { height: 28px; padding: 0 12px; border-radius: 36px; background: rgba(255,255,255,.16); font-size: 13px; font-weight: 600; line-height: 28px; }
+  .sx-bp-stub { padding: 24px; background: #fff; border-left: 3px dashed #f9c5bd; display: flex; flex-direction: column; gap: 2px; }
+  .sx-bp-stub .k { color: #6a7282; opacity: 1; margin-top: 8px; }
+  .sx-bp-stub .v { margin: 0; font-size: 16px; font-weight: 700; color: #171717; }
+  .sx-bp-stub .v.ok { color: #308932; }
+  @media (max-width: 760px) { .sx-bp { grid-template-columns: 1fr; } .sx-bp-stub { border-left: 0; border-top: 3px dashed #f9c5bd; } .sx-bp .big { font-size: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .sx-bp:hover .sx-plane { animation: none; } }
+
+  /* ---------- book contents hero ---------- */
+  .bk-book { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: #ffffff; border: 1px solid #d8dbdf; border-radius: 4px 8px 8px 4px; box-shadow: 4px 4px 0 -1px #ffffff, 4px 4px 0 0 #d8dbdf, 8px 8px 0 -1px #ffffff, 8px 8px 0 0 #d8dbdf, 0 24px 48px rgba(0,0,0,.06); }
+  .bk-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #d8dbdf; }
+  .bk-book::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; background: rgba(23,23,23,.025); pointer-events: none; }
+  .bk-page { position: relative; padding: 48px 48px 64px; min-width: 0; }
+  .bk-left { display: flex; flex-direction: column; }
+  .bk-folio { position: absolute; bottom: 20px; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .08em; }
+  .bk-left .bk-folio { left: 48px; } .bk-right .bk-folio { right: 48px; }
+  .bk-left h1 { font-size: 44px !important; line-height: 52px !important; }
+  .bk-colo { margin-top: auto; padding-top: 32px; }
+  .bk-colo-h { margin: 0 0 8px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e5533d; }
+  .bk-colo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border-top: 1px solid #171717; }
+  .bk-colo dt, .bk-colo dd { margin: 0; padding: 8px 0; border-bottom: 1px dashed #b5bac4; font-size: 14px; line-height: 22px; }
+  .bk-colo dt { font-weight: 600; color: var(--text-tertiary); }
+  .bk-colo dd { font-weight: 600; color: #171717; text-align: right; padding-left: 16px; }
+  .bk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid #171717; }
+  .bk-ch h2 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 800; color: #000; }
+  .bk-ch span { font-family: var(--font-bn); font-size: 18px; color: #e5533d; }
+  .bk-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .bk-toc a { display: grid; grid-template-columns: 36px auto minmax(16px,1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; color: #171717; border-radius: 4px; transition: color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover { color: #c43d29; transform: translateX(6px); }
+  .bk-n { font-size: 13px; font-weight: 800; color: #e5533d; font-variant-numeric: tabular-nums; }
+  .bk-t { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .bk-t i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .bk-toc a:hover .bk-t i { transform: rotate(-14deg) scale(1.25); }
+  .bk-dots { border-bottom: 2px dotted #b5bac4; transform: translateY(-4px); }
+  .bk-p { font-size: 14px; font-weight: 600; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .bk-toc li.pro .bk-n { color: #6a7282; }
+  .bk-toc li.pro .bk-t { font-style: italic; font-weight: 500; }
+  section.bk-hero .cs-ring { display: none !important; }
+  section.cs-tile[id^="ch-"] { scroll-margin-top: 72px; }
+  @media (max-width: 900px) {
+    .bk-book { grid-template-columns: 1fr; }
+    .bk-book::before, .bk-book::after { display: none; }
+    .bk-right { border-top: 1px dashed #b5bac4; }
+    .bk-page { padding: 32px 24px 56px; }
+    .bk-left .bk-folio { left: 24px; } .bk-right .bk-folio { right: 24px; }
+    .bk-left h1 { font-size: 36px !important; line-height: 44px !important; }
+  }
+  .nav-kebab { display: none; }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .nav-kebab { display: flex !important; }
+    .footer-nav-section { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<div style="background:var(--bg-page);min-height:100vh;font-family:var(--font);overflow-x:hidden">
+
+  <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:40;height:58px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease">
+    <a href="index.html" data-hover="" style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:18px;line-height:24px;color:var(--text-primary)">Debarashmi Roy</span>
+    </a>
+    <ul class="nav-links" style="display:flex;gap:32px;align-items:center;list-style:none;margin:0;padding:0">
+      <li><a href="index.html#about" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">About</a></li>
+      <li><a href="index.html#work" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Work</a></li>
+      <li><a href="index.html#testimonials" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Praise</a></li>
+      <li><a href="resume.html" style="font-size:14px;line-height:24px;font-weight:500;color:var(--text-secondary)" data-hover="">Resume</a></li>
+      <li><a href="index.html#contact" class="btn-primary" style="display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:14px;line-height:24px;font-weight:600" data-hover="">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-kebab" onClick="{{ toggleMenu }}" aria-label="Menu" style="align-items:center;justify-content:center;width:36px;height:36px;background:var(--bg-surface);border:1px solid var(--border-card);border-radius:8px;cursor:pointer;color:var(--text-primary)">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="60" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="128" cy="196" r="16"/></svg>
+    </button>
+  </nav>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:58px;left:0;right:0;z-index:39;background:var(--bg-surface);box-shadow:var(--shadow-topbar);display:flex;flex-direction:column;padding:8px 16px 16px">
+      <a href="index.html#about" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">About</a>
+      <a href="index.html#work" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Work</a>
+      <a href="index.html#testimonials" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Praise</a>
+      <a href="resume.html" onClick="{{ closeMenu }}" style="padding:12px 0;font-size:16px;line-height:24px;color:var(--text-primary);border-bottom:1px solid var(--divider)" data-hover="">Resume</a>
+      <a href="index.html#contact" onClick="{{ closeMenu }}" class="btn-primary" style="margin-top:16px;display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600" data-hover="">Contact</a>
+    </div>
+  </sc-if>
+  <div class="scroll-rail" aria-hidden="true"><div ref="{{ railRef }}" class="scroll-fill"></div><span ref="{{ rocketRef }}" class="scroll-rocket">🚀</span></div>
+
+
+  
+  <section class="bk-hero" style="position:relative;padding:clamp(112px,16vh,160px) clamp(16px,4vw,48px) 88px;border-bottom:1px solid #d8dbdf;overflow:hidden">
+    <div class="cs-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="csCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-size="12" font-weight="700" letter-spacing="3" fill="#e5533d" font-family="Figtree, sans-serif"><textPath href="#csCircle">CANDIDATE ONBOARDING ✦ CASE STUDY ✦ </textPath></text></svg><div class="cs-ring-core">🛂</div></div>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রবেশ" style="position:relative;display:block;font-family:var(--font-bn);font-size:14vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রবেশ</span>
+    </div>
+    <div style="position:relative;z-index:2"><div class="bk-book">
+      <div class="bk-page bk-left">
+      <span style="font-size:12px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:20px">doselect (Naukri ecosystem) // audit → redesign <span class="emo-float" aria-hidden="true">🛂</span></span>
+      <h1 style="font-weight:800;font-size:48px;line-height:57.6px;color:var(--text-heading);margin:0 0 8px">candidate onboarding<span style="color:#e5533d">.</span> <span class="emo-wave" aria-hidden="true">👋</span></h1>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:18px;color:#6a7282;margin-bottom:24px">
+        <span data-text="প্রার্থীর প্রবেশ" style="position:relative;display:inline-block;font-family:var(--font-bn)" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.2s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.2s steps(1) infinite">প্রার্থীর প্রবেশ</span>
+        <span style="font-size:.5em;letter-spacing:.06em;text-transform:uppercase;opacity:.6">Candidate onboarding</span>
+      </span>
+      <p style="font-size:18px;line-height:29px;color:var(--text-secondary);margin:8px 0 0">Redesigning the minutes between “Start” and the first question — checks, ID, audio and screen share — for every DoSelect candidate.</p>
+    
+      <div class="bk-colo"><p class="bk-colo-h">Colophon</p><dl><dt>Role</dt><dd>Lead UX Designer</dd><dt>Company</dt><dd>Naukri.com / DoSelect</dd><dt>Timeline</dt><dd>Audit Jun–Jul · Design Sep–Nov 2026</dd><dt>Methods</dt><dd>Data · Tickets · Clarity · Prototype</dd></dl></div><span class="bk-folio">i</span></div>
+      <nav class="bk-page bk-right" aria-label="Contents"><div class="bk-ch"><h2>Contents</h2><span>সূচিপত্র</span></div><ol class="bk-toc"><li class="pro"><a href="#ch-pro" data-hover=""><span class="bk-n">✦</span><span class="bk-t">Every candidate has to board before the test can take off</span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">3</span></a></li><li class=""><a href="#ch-01" data-hover=""><span class="bk-n">01</span><span class="bk-t">departures: why was onboarding worth fixing <i aria-hidden="true">🤔</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">4</span></a></li><li class=""><a href="#ch-02" data-hover=""><span class="bk-n">02</span><span class="bk-t">where candidates got stuck at the gate <i aria-hidden="true">🔍</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">5</span></a></li><li class=""><a href="#ch-03" data-hover=""><span class="bk-n">03</span><span class="bk-t">the old check-in counter <i aria-hidden="true">😵‍💫</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">6</span></a></li><li class=""><a href="#ch-04" data-hover=""><span class="bk-n">04</span><span class="bk-t">the flight plan <i aria-hidden="true">🎯</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">7</span></a></li><li class=""><a href="#ch-05" data-hover=""><span class="bk-n">05</span><span class="bk-t">the new boarding route <i aria-hidden="true">✨</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">8</span></a></li><li class=""><a href="#ch-06" data-hover=""><span class="bk-n">06</span><span class="bk-t">eight calls from the control tower <i aria-hidden="true">🧠</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">9</span></a></li><li class=""><a href="#ch-07" data-hover=""><span class="bk-n">07</span><span class="bk-t">test flights: how the design evolved <i aria-hidden="true">🌀</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">11</span></a></li><li class=""><a href="#ch-08" data-hover=""><span class="bk-n">08</span><span class="bk-t">turbulence: the cases nobody plans for <i aria-hidden="true">🧯</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">12</span></a></li><li class=""><a href="#ch-09" data-hover=""><span class="bk-n">09</span><span class="bk-t">arrivals: how will we know it worked <i aria-hidden="true">📈</i></span><span class="bk-dots" aria-hidden="true"></span><span class="bk-p">13</span></a></li></ol><span class="bk-folio">ii</span></nav>
+    </div>
+  </div>
+  </section>
+
+  <div class="cs-band" aria-label="Topics: system checks, identity verification, audio sample, screen share, 50+ error states, ux audit"><div class="cs-band-track"><span style="display:contents"><span>system checks</span><span aria-hidden="true">✦</span><span>identity verification</span><span aria-hidden="true">✦</span><span>audio sample</span><span aria-hidden="true">✦</span><span>screen share</span><span aria-hidden="true">✦</span><span>50+ error states</span><span aria-hidden="true">✦</span><span>ux audit</span><span aria-hidden="true">✦</span></span><span aria-hidden="true" style="display:contents"><span>system checks</span><span aria-hidden="true">✦</span><span>identity verification</span><span aria-hidden="true">✦</span><span>audio sample</span><span aria-hidden="true">✦</span><span>screen share</span><span aria-hidden="true">✦</span><span>50+ error states</span><span aria-hidden="true">✦</span><span>ux audit</span><span aria-hidden="true">✦</span></span></div></div>
+
+    <section id="ch-pro" class="cs-tile cs-lilac sx-pro" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">BOARDING PASS</span>
+    <div data-fade="" style="max-width:1000px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+<p class="sx-eye">Read this like a trip <span class='sx-emo'>🧳</span></p><h2 class="sx-h">Every candidate has to board before the test can take off</h2><p class="sx-lead">Onboarding is the check-in between the invite and the first question. The chapters follow that trip — departures, the gate, the old counter, the new route, and arrivals.</p><div class="sx-bp">
+  <div class="sx-bp-main">
+    <div class="sx-bp-top"><span>DoSelect · Boarding pass</span><span>Seat: every candidate</span></div>
+    <div class="sx-bp-route"><div><p class="k">From</p><p class="big">LINK</p><p class="s">Invite opened</p></div><span class="sx-plane">✈️</span><div style="text-align:right"><p class="k">To</p><p class="big">Q1</p><p class="s">The first question</p></div></div>
+    <div class="sx-bp-stops"><span>Instructions</span><span>Photo</span><span>ID card</span><span>Audio</span><span>Screen share</span></div>
+  </div>
+  <div class="sx-bp-stub"><p class="k">Gate</p><p class="v">Checks</p><p class="k">Status</p><p class="v ok">Ready ✓</p><p class="k">Boarding</p><p class="v">“Eva is waiting”</p></div>
+</div>
+    </div>
+  </section>
+
+<section id="ch-01" class="cs-tile cs-white" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 01</span><span class="cs-ghost" aria-hidden="true">🤔</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সমস্যা" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সমস্যা</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">departures: why was onboarding worth fixing<span style="color:#e5533d">?</span><button type="button" class="emo-sticker" data-burst="🤔" aria-label="Celebrate: departures: why was onboarding worth fixing"><span aria-hidden="true">🤔</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">সমস্যা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">the problem</span></span>
+
+      <p class="onb-p">Candidates are sent a link — their first minutes go to proving their camera, ID and screen work. Five months of data showed how often that went wrong.</p>
+      <div class="onb-stats"><div class="onb-stat" style="background:#fdecea"><span class="n" style="color:#9e3020">3.6L</span><span class="l" style="color:#9e3020">invites sent</span><span class="s">Jan–Jun 2026</span></div><div class="onb-stat" style="background:#fff3db"><span class="n" style="color:#93310d">66%</span><span class="l" style="color:#93310d">attempted</span><span class="s">2.38L attempts</span></div><div class="onb-stat" style="background:#fee2e2"><span class="n" style="color:#9a1a1a">49%</span><span class="l" style="color:#9a1a1a">completed</span><span class="s">the test</span></div><div class="onb-stat" style="background:#e2f6e2"><span class="n" style="color:#255627">600–800</span><span class="l" style="color:#255627">tickets</span><span class="s">every month</span></div></div>
+      <div class="onb-insights"><div class="onb-insight"><span class="big">60%</span><span>of drop-offs happened during setup — before question one.</span></div><div class="onb-insight"><span class="big">40%+</span><span>of technical tickets were webcam or mic problems.</span></div><div class="onb-insight"><span class="big">150+</span><span>of ~500 tickets were onboarding tech issues.</span></div><div class="onb-insight"><span class="big">18/25</span><span>candidates skipped the instructions entirely.</span></div></div>
+      <p class="onb-note"><span class="onb-src">Platform data</span> Candidate experience, 1 Jan – 19 Jun 2026.</p>
+    </div>
+  </section>
+
+  <section id="ch-02" class="cs-tile cs-lilac" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 02</span><span class="cs-ghost" aria-hidden="true">🔍</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="গবেষণা" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">গবেষণা</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">where candidates got stuck at the gate<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🔍" aria-label="Celebrate: where candidates got stuck at the gate"><span aria-hidden="true">🔍</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">গবেষণা</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">research</span></span>
+
+      <div class="onb-methods"><div class="onb-method"><span class="e">🎯</span><span class="t">Objective &amp; ICPs</span><span class="d">Hiring (Recruit) and learning (Learn) candidates</span></div><div class="onb-method"><span class="e">🗺️</span><span class="t">Journey map</span><span class="d">6 stages — actions, feelings, pain points</span></div><div class="onb-method"><span class="e">🎫</span><span class="t">Data &amp; tickets</span><span class="d">Platform metrics + Freshdesk breakdown</span></div><div class="onb-method"><span class="e">🎥</span><span class="t">Heuristics</span><span class="d">25+ Clarity session recordings</span></div></div>
+      <div class="onb-split">
+        <div><h3 class="onb-h3">What candidates write in about</h3><div class="onb-bars"><div class="onb-bar"><span class="k">Reports &amp; results</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">144</span></div><div class="onb-bar"><span class="k">Technical issues</span><span class="track"><span class="fill" style="width:85.4%"></span></span><span class="v">123</span></div><div class="onb-bar"><span class="k">Test attempt / retake</span><span class="track"><span class="fill" style="width:80.6%"></span></span><span class="v">116</span></div><div class="onb-bar"><span class="k">Test access issues</span><span class="track"><span class="fill" style="width:50.7%"></span></span><span class="v">73</span></div><div class="onb-bar"><span class="k">Assessment config</span><span class="track"><span class="fill" style="width:41.0%"></span></span><span class="v">59</span></div><div class="onb-bar"><span class="k">Account / login</span><span class="track"><span class="fill" style="width:8.3%"></span></span><span class="v">12</span></div></div><p class="onb-note"><span class="onb-src">Freshdesk</span> Technical issues + retakes outnumber result queries.</p></div>
+        <div><h3 class="onb-h3">Where the journey hurts</h3><div class="onb-journey"><div class="onb-stage"><span class="e">📩</span><span class="t">Invite</span><span class="f">Hopeful</span><span class="p">Unclear details</span></div><div class="onb-stage hot"><span class="e">🛂</span><span class="t">Check-in</span><span class="f">Cautious</span><span class="p">Mic, camera, ID fails</span></div><div class="onb-stage"><span class="e">🚦</span><span class="t">Start</span><span class="f">Focused</span><span class="p">No sample test</span></div><div class="onb-stage"><span class="e">⏱️</span><span class="t">During</span><span class="f">Pressured</span><span class="p">Navigation, time</span></div><div class="onb-stage"><span class="e">📤</span><span class="t">Submit</span><span class="f">Relieved</span><span class="p">No summary</span></div><div class="onb-stage"><span class="e">📬</span><span class="t">After</span><span class="f">Anxious</span><span class="p">No status</span></div></div><p class="onb-note"><span class="onb-src">Journey map</span> Check-in is where “hopeful” turns into “hope it works” — our focus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ch-03" class="cs-tile cs-amber" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 03</span><span class="cs-ghost" aria-hidden="true">😵‍💫</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="পুরনো" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">পুরনো</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">the old check-in counter<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="😵‍💫" aria-label="Celebrate: the old check-in counter"><span aria-hidden="true">😵‍💫</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">পুরনো</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">the old flow</span></span>
+
+      <p class="onb-p">A landing page, then five tabs: proctoring, system checks, details, declaration, environment setup.</p>
+      <div class="onb-strip"><figure class="onb-fig"><img src="assets/onb/old-landing.jpg" alt="Six instructions, no test format" loading="lazy" /><figcaption>Six instructions, no test format</figcaption></figure><figure class="onb-fig"><img src="assets/onb/old-proctoring.jpg" alt="Information as a red alarm" loading="lazy" /><figcaption>Information as a red alarm</figcaption></figure><figure class="onb-fig"><img src="assets/onb/old-declaration.jpg" alt="A whole step for one checkbox" loading="lazy" /><figcaption>A whole step for one checkbox</figcaption></figure><figure class="onb-fig"><img src="assets/onb/old-environment.jpg" alt="A 120s wait at the very end" loading="lazy" /><figcaption>A 120s wait at the very end</figcaption></figure></div>
+      <div class="onb-findings"><div class="cs-box onb-find"><p class="onb-ft">reading and orientation.</p><ul class="onb-list"><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">📖</span><span>Instructions 18/25 skipped</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">📖</span><span>Tabs that didn’t read as steps</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">📖</span><span>No format, prerequisites or sample test</span></li></ul></div><div class="cs-box onb-find"><p class="onb-ft">errors and recovery.</p><ul class="onb-list"><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🧯</span><span>Generic errors and raw codes (GST 404)</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🧯</span><span>No way back if the camera was blocked</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🧯</span><span>Buttons enabled in error states</span></li></ul></div><div class="cs-box onb-find"><p class="onb-ft">tone and trust.</p><ul class="onb-list"><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🫶</span><span>Information styled as danger</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🫶</span><span>ID photos rejected after capture</span></li><li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">🫶</span><span>Help hidden at the bottom</span></li></ul></div></div>
+      <div class="onb-pair"><figure class="onb-fig"><img src="assets/onb/audit-clarity-checks.jpg" alt="Clarity: hunting for the “close apps” consent" loading="lazy" /><figcaption>Clarity: hunting for the “close apps” consent</figcaption></figure><figure class="onb-fig"><img src="assets/onb/audit-clarity-photo.jpg" alt="Clarity: photo tips far from the camera" loading="lazy" /><figcaption>Clarity: photo tips far from the camera</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="ch-04" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 04</span><span class="cs-ghost" aria-hidden="true">🎯</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="লক্ষ্য" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">লক্ষ্য</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">the flight plan<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🎯" aria-label="Celebrate: the flight plan"><span aria-hidden="true">🎯</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">লক্ষ্য</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">goals</span></span>
+
+      <p class="onb-p">Make setup feel like a calm assistant walking you through it — not a checklist you can fail.</p>
+      <div class="onb-goals"><div class="cs-box onb-goal emo-hov"><span class="e emo-wig">🧭</span><p class="t">Guide, don’t instruct</p><p class="d">Show the next action, not a wall of rules.</p></div><div class="cs-box onb-goal emo-hov"><span class="e emo-wig">🛠️</span><p class="t">Fix it in place</p><p class="d">Exact problem, exact fix — no ticket.</p></div><div class="cs-box onb-goal emo-hov"><span class="e emo-wig">⏳</span><p class="t">Respect their time</p><p class="d">Slow work in the background; nothing lost.</p></div><div class="cs-box onb-goal emo-hov"><span class="e emo-wig">😌</span><p class="t">Calm by default</p><p class="d">Red only for what blocks you.</p></div></div>
+    </div>
+  </section>
+
+  <section id="ch-05" class="cs-tile cs-white" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 05</span><span class="cs-ghost" aria-hidden="true">✨</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রবাহ" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রবাহ</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">the new boarding route<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="✨" aria-label="Celebrate: the new boarding route"><span aria-hidden="true">✨</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">নতুন প্রবাহ</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">the new flow</span></span>
+
+      <p class="onb-p">One instructions page, then a guided five-step setup. Steps the recruiter hasn’t switched on simply don’t appear.</p>
+      <div class="onb-ss" data-ss="" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="New flow, step by step. Use the arrow keys to move between screens."><div class="onb-ss-stage"><figure class="onb-ss-slide is-on" data-i="0" aria-hidden="false"><img src="assets/onb/new-instructions.jpg" alt="1 · Instructions + declaration — desktop" loading="eager" /></figure><figure class="onb-ss-slide" data-i="1" aria-hidden="true"><img src="assets/onb/new-photo.jpg" alt="2 · Your photo — desktop" loading="eager" /></figure><figure class="onb-ss-slide" data-i="2" aria-hidden="true"><img src="assets/onb/new-id.jpg" alt="3 · ID card — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="3" aria-hidden="true"><img src="assets/onb/new-audio.jpg" alt="4 · Audio sample — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="4" aria-hidden="true"><img src="assets/onb/new-cv.jpg" alt="5 · Candidate CV — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="5" aria-hidden="true"><img src="assets/onb/new-screen.jpg" alt="6 · Screen share — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="6" aria-hidden="true"><img src="assets/onb/new-final.jpg" alt="7 · Ready — desktop" loading="lazy" /></figure><button type="button" class="onb-ss-arrow prev" data-ss-step="-1" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button><button type="button" class="onb-ss-arrow next" data-ss-step="1" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button><span class="onb-ss-count" aria-live="polite">1 / 7</span></div><div class="onb-ss-caps"><p class="onb-ss-cap is-on" data-i="0"><b>1 · Instructions + declaration</b> One page; checks and servers start underneath.</p><p class="onb-ss-cap" data-i="1"><b>2 · Your photo</b> Live face guide — Capture lights up when it’s right.</p><p class="onb-ss-cap" data-i="2"><b>3 · ID card</b> Sample card in the frame, detected live.</p><p class="onb-ss-cap" data-i="3"><b>4 · Audio sample</b> Listen to a sentence, then repeat it.</p><p class="onb-ss-cap" data-i="4"><b>5 · Candidate CV</b> Only appears if the recruiter asks for it.</p><p class="onb-ss-cap" data-i="5"><b>6 · Screen share</b> Entire screen, with the reason why.</p><p class="onb-ss-cap" data-i="6"><b>7 · Ready</b> “Eva, your AI interviewer, is waiting in the call.”</p></div><div class="onb-ss-thumbs" style="grid-template-columns:repeat(7,minmax(0,1fr))"><button type="button" class="onb-ss-th is-on" data-ss-go="0" aria-label="Show 1 · Instructions + declaration"><img src="assets/onb/new-instructions-t.jpg" alt="" /><span>1 · Instructions + declaration</span></button><button type="button" class="onb-ss-th" data-ss-go="1" aria-label="Show 2 · Your photo"><img src="assets/onb/new-photo-t.jpg" alt="" /><span>2 · Your photo</span></button><button type="button" class="onb-ss-th" data-ss-go="2" aria-label="Show 3 · ID card"><img src="assets/onb/new-id-t.jpg" alt="" /><span>3 · ID card</span></button><button type="button" class="onb-ss-th" data-ss-go="3" aria-label="Show 4 · Audio sample"><img src="assets/onb/new-audio-t.jpg" alt="" /><span>4 · Audio sample</span></button><button type="button" class="onb-ss-th" data-ss-go="4" aria-label="Show 5 · Candidate CV"><img src="assets/onb/new-cv-t.jpg" alt="" /><span>5 · Candidate CV</span></button><button type="button" class="onb-ss-th" data-ss-go="5" aria-label="Show 6 · Screen share"><img src="assets/onb/new-screen-t.jpg" alt="" /><span>6 · Screen share</span></button><button type="button" class="onb-ss-th" data-ss-go="6" aria-label="Show 7 · Ready"><img src="assets/onb/new-final-t.jpg" alt="" /><span>7 · Ready</span></button></div></div>
+    </div>
+  </section>
+
+  <section id="ch-06" class="cs-tile cs-lilac" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-2deg">CH. 06</span><span class="cs-ghost" aria-hidden="true">🧠</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="সিদ্ধান্ত" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">সিদ্ধান্ত</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">eight calls from the control tower<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧠" aria-label="Celebrate: eight calls from the control tower"><span aria-hidden="true">🧠</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">সিদ্ধান্ত</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">decisions</span></span>
+
+      <p class="onb-p">Eight decisions that shaped the flow — each traced to audit evidence.</p>
+      <div class="onb-decs"><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">01</span><h3>Turn waiting time into reading time</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Clarity</span> 18/25 skipped instructions; others read 30–45s</li><li><span class="onb-src">Old flow</span> 120s server wait at the very end</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Instructions + declaration on one page</li><li>Rules as short icon lists</li><li>Checks and servers start on page load</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Skimmers still catch the key rules</li><li>The wait hides behind reading</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><div class="onb-ba"><div><span class="onb-tag onb-before">Before</span><figure class="onb-fig"><img src="assets/onb/old-proctoring.jpg" alt="Before: red alarm + six illustrations" loading="lazy" /><figcaption>Before: red alarm + six illustrations</figcaption></figure></div><div><span class="onb-tag onb-after">After</span><figure class="onb-fig onb-gif"><span class="onb-live" aria-hidden="true"><i></i>Live workflow</span><img src="assets/onb/instr-flow.gif" alt="After: checks run underneath, tick the declaration, Proceed unlocks" loading="lazy" /><figcaption>After: checks run underneath, tick the declaration, Proceed unlocks</figcaption></figure></div></div></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">02</span><h3>Show the size of the task up front</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Heuristics</span> Tabs didn’t read as steps</li><li><span class="onb-src">Journey</span> Candidates “hope everything works”</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Numbered stepper with live states</li><li>“About 5 minutes · timer hasn’t started”</li><li>Auto-advance once a step is verified</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Knowing what’s left lowers anxiety</li><li>Fewer reasons to stop midway</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><figure class="onb-fig"><img src="assets/onb/proc-claude-design.jpg" alt="Intro, iterated in Claude Design" loading="lazy" /><figcaption>Intro, iterated in Claude Design</figcaption></figure><figure class="onb-fig onb-gif"><span class="onb-live" aria-hidden="true"><i></i>Live workflow</span><img src="assets/onb/photo-flow.gif" alt="Capture, verified, and on to the ID card by itself" loading="lazy" /><figcaption>Capture, verified, and on to the ID card by itself</figcaption></figure></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">03</span><h3>Give every failure its own fix</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Freshdesk</span> 123 technical tickets, 40%+ webcam/mic</li><li><span class="onb-src">Old flow</span> Generic reasons, then “Proceed”</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>50+ failure states mapped</li><li>Exact cause + 3 steps for the candidate’s OS</li><li>Picture of the setting, then Try again</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Candidates fix it themselves</li><li>Directly targets the 150+ onboarding tickets</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><div class="onb-ba"><div><span class="onb-tag onb-before">Before</span><figure class="onb-fig"><img src="assets/onb/old-mic-modal.jpg" alt="Before: generic reasons" loading="lazy" /><figcaption>Before: generic reasons</figcaption></figure></div><div><span class="onb-tag onb-after">After</span><figure class="onb-fig onb-gif"><span class="onb-live" aria-hidden="true"><i></i>Live workflow</span><img src="assets/onb/mic-flow.gif" alt="After: exact cause, then “How to fix” with steps for this OS" loading="lazy" /><figcaption>After: exact cause, then “How to fix” with steps for this OS</figcaption></figure></div></div></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">04</span><h3>Red only when something blocks</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Heuristics</span> Info styled as danger caused panic</li><li><span class="onb-src">Heuristics</span> Buttons live in error states</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Neutral instructions</li><li>One issues bar with a chip per problem</li><li>Next disabled until fixed; soft errors are amber</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Red keeps its meaning</li><li>No dead ends after an error</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><div class="onb-span"><figure class="onb-fig"><img src="assets/onb/new-issues.jpg" alt="Final: the issues bar sits in the footer next to Previous and Next — a chip per issue, Next locked until fixed" loading="lazy" /><figcaption>Final: the issues bar sits in the footer next to Previous and Next — a chip per issue, Next locked until fixed</figcaption></figure></div></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">05</span><h3>Coach the capture, don’t reject it</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Freshdesk</span> Lighting &amp; capture issues</li><li><span class="onb-src">Clarity</span> IDs shot with a face behind them</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Live face guide — “Looks good. Capture now”</li><li>Sample ID in the frame + live detection</li><li>Specific rejections (two faces, spoof, expired)</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Show “good” before the click</li><li>Tell them exactly what to change</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><div class="onb-ba"><div><span class="onb-tag onb-before">Before</span><figure class="onb-fig"><img src="assets/onb/audit-clarity-id.jpg" alt="Before: retake after failure" loading="lazy" /><figcaption>Before: retake after failure</figcaption></figure></div><div><span class="onb-tag onb-after">After</span><figure class="onb-fig onb-gif"><span class="onb-live" aria-hidden="true"><i></i>Live workflow</span><img src="assets/onb/id-flow.gif" alt="After: sample, live detection, capture, verified" loading="lazy" /><figcaption>After: sample, live detection, capture, verified</figcaption></figure></div></div></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">06</span><h3>One audio test, both directions</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Freshdesk</span> Mic/speaker failures lead tech tickets</li><li><span class="onb-src">Old flow</span> Speakers never tested</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Listen to a sentence, repeat it</li><li>Tests speaker, mic and clarity at once</li><li>Clear fixes: too soft, noisy, too close</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Feels like a sound check, not a test</li><li>Catches speaker issues before the interview</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><figure class="onb-fig onb-gif"><span class="onb-live" aria-hidden="true"><i></i>Live workflow</span><img src="assets/onb/audio-flow.gif" alt="Listen to the sentence, then say it back" loading="lazy" /><figcaption>Listen to the sentence, then say it back</figcaption></figure><figure class="onb-fig"><img src="assets/onb/proc-audio-blocked.jpg" alt="Blocked mic, with the fix" loading="lazy" /><figcaption>Blocked mic, with the fix</figcaption></figure></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">07</span><h3>Put help where the problem is</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Heuristics</span> Help centre buried at the bottom</li><li><span class="onb-src">Freshdesk</span> Tickets via chat, help centre, email</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Help in the header, opens on the current step</li><li>“How to fix” on every error</li><li>Plain device names</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Answers before it becomes a ticket</li><li>Candidate stays in the flow</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><figure class="onb-fig"><img src="assets/onb/new-mic-howtofix.jpg" alt="The problem shows where it happens — in the mic picker and the card — with “How to fix” beside it" loading="lazy" /><figcaption>The problem shows where it happens — in the mic picker and the card — with “How to fix” beside it</figcaption></figure><figure class="onb-fig"><img src="assets/onb/new-mic-fix.jpg" alt="“How to fix” opens steps for this browser and this OS" loading="lazy" /><figcaption>“How to fix” opens steps for this browser and this OS</figcaption></figure></div>
+      </article><article class="cs-box onb-dec">
+        <div class="onb-dec-h"><span class="onb-num">08</span><h3>Never let the clock punish them</h3></div>
+        <div class="onb-dec-text">
+          <div class="onb-dec-seen"><p class="lab">What we saw</p><ul><li><span class="onb-src">Freshdesk</span> 116 retake tickets</li><li><span class="onb-src">Audit</span> Tests expired during Secure Browser install</li></ul></div>
+          <div><p class="lab">What I did</p><ul class="onb-pts"><li>Interview window shown as one line</li><li>Setup checked before the timer starts</li><li>Progress saved across devices and tabs</li></ul></div>
+          <div><p class="lab">Why</p><ul class="onb-pts why"><li>Removes the cause of retakes</li><li>No time lost to setup</li></ul></div>
+        </div>
+        <div class="onb-dec-figs"><figure class="onb-fig"><img src="assets/onb/new-resume.jpg" alt="Resume on a new device" loading="lazy" /><figcaption>Resume on a new device</figcaption></figure><figure class="onb-fig"><img src="assets/onb/new-deadline.jpg" alt="Deadline chip near the end" loading="lazy" /><figcaption>Deadline chip near the end</figcaption></figure></div>
+      </article></div>
+    </div>
+  </section>
+
+  <section id="ch-07" class="cs-tile cs-amber" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:3deg">CH. 07</span><span class="cs-ghost" aria-hidden="true">🌀</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="প্রক্রিয়া" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">প্রক্রিয়া</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">test flights: how the design evolved<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🌀" aria-label="Celebrate: test flights: how the design evolved"><span aria-hidden="true">🌀</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">প্রক্রিয়া</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">process</span></span>
+
+      <div class="onb-tl"><div class="onb-tl-i"><span class="d">Jun – Jul</span><span class="t">Audit</span><span class="x">Data, tickets, journey, 25+ recordings</span></div><div class="onb-tl-i"><span class="d">28 Sep</span><span class="t">Baseline</span><span class="x">Walked the live flow, captured every screen</span></div><div class="onb-tl-i"><span class="d">29 Sep</span><span class="t">Prototype</span><span class="x">Working build on the DoIQ design system</span></div><div class="onb-tl-i"><span class="d">30 Sep – 9 Oct</span><span class="t">Core steps</span><span class="x">Errors, ID &amp; photo, audio, mobile</span></div><div class="onb-tl-i"><span class="d">Oct – Nov</span><span class="t">Edge cases</span><span class="x">19 flows, 50+ demoable states</span></div></div>
+
+    </div>
+  </section>
+
+  <section id="ch-08" class="cs-tile cs-mint" style="position:relative;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:-3deg">CH. 08</span><span class="cs-ghost" aria-hidden="true">🧯</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(229,83,61,0.05);font-weight:700">
+      <span data-text="ব্যতিক্রম" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">ব্যতিক্রম</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;color:var(--text-heading);margin:0">turbulence: the cases nobody plans for<span style="color:#e5533d">.</span><button type="button" class="emo-sticker" data-burst="🧯" aria-label="Celebrate: turbulence: the cases nobody plans for"><span aria-hidden="true">🧯</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:#6a7282;margin:8px 0 4px"><span style="font-family:var(--font-bn)">ব্যতিক্রম</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">edge cases</span></span>
+
+      <p class="onb-p">Unhappy paths drive tickets, so each got a real screen: what happened, is my time safe, what next.</p>
+      <div class="onb-ss" data-ss="" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="Edge cases, desktop and phone. Use the arrow keys to move between screens."><div class="onb-ss-row"><div class="onb-ss-col"><span class="onb-ss-dev">Desktop</span><div class="onb-ss-stage"><figure class="onb-ss-slide is-on" data-i="0" aria-hidden="false"><img src="assets/onb/new-unsys.jpg" alt="Unsupported system — desktop" loading="eager" /></figure><figure class="onb-ss-slide" data-i="1" aria-hidden="true"><img src="assets/onb/new-unbrowser.jpg" alt="Unsupported browser — desktop" loading="eager" /></figure><figure class="onb-ss-slide" data-i="2" aria-hidden="true"><img src="assets/onb/new-tab.jpg" alt="Open in another tab — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="3" aria-hidden="true"><img src="assets/onb/new-window-shared.jpg" alt="Shared a window, not the screen — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="4" aria-hidden="true"><img src="assets/onb/new-screen-blocked.jpg" alt="macOS blocks recording — desktop" loading="lazy" /></figure><figure class="onb-ss-slide" data-i="5" aria-hidden="true"><img src="assets/onb/new-404.jpg" alt="Broken link — desktop" loading="lazy" /></figure><button type="button" class="onb-ss-arrow prev" data-ss-step="-1" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button><button type="button" class="onb-ss-arrow next" data-ss-step="1" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button><span class="onb-ss-count" aria-live="polite">1 / 6</span></div></div><div class="onb-ss-pcol"><span class="onb-ss-dev">Phone</span><div class="onb-ss-phone"><div class="ph-status"><span>9:41</span><span class="ph-icons"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 12 5.6 9.4a3.4 3.4 0 0 1 4.8 0Z"/><path d="M3.3 7.1a6.6 6.6 0 0 1 9.4 0l-1.5 1.5a4.5 4.5 0 0 0-6.4 0Z"/><path d="M1 4.8a9.9 9.9 0 0 1 14 0l-1.5 1.5a7.8 7.8 0 0 0-11 0Z"/></svg><svg viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="2" y="2" width="16" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div><div class="ph-url"><span class="ph-home"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68Z"/></svg></span><span class="ph-pill"><span class="ph-lock"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z"/></svg></span>candidate.doselect.com</span><span class="ph-tabs">2</span><span class="ph-menu"><i></i><i></i><i></i></span></div><div class="ph-screen"><figure class="onb-ss-pslide is-on" data-i="0" aria-hidden="false"><img src="assets/onb/m-unsys.jpg" alt="Unsupported system — phone" loading="lazy" /><figcaption>Same check on a phone — here, an old Android</figcaption></figure><figure class="onb-ss-pslide" data-i="1" aria-hidden="true"><img src="assets/onb/m-unbrowser.jpg" alt="Unsupported browser — phone" loading="lazy" /><figcaption>Phone browser not supported — the ones that work on mobile</figcaption></figure><figure class="onb-ss-pslide" data-i="2" aria-hidden="true"><img src="assets/onb/m-tab.jpg" alt="Open in another tab — phone" loading="lazy" /><figcaption>Same one-tab rule on a phone</figcaption></figure><figure class="onb-ss-pslide" data-i="3" aria-hidden="true"><img src="assets/onb/m-window-shared.jpg" alt="Shared a window, not the screen — phone" loading="lazy" /><figcaption>Phones can’t share a screen, so this step doesn’t appear</figcaption></figure><figure class="onb-ss-pslide" data-i="4" aria-hidden="true"><img src="assets/onb/m-screen-blocked.jpg" alt="macOS blocks recording — phone" loading="lazy" /><figcaption>Phones can’t share a screen, so this step doesn’t appear</figcaption></figure><figure class="onb-ss-pslide" data-i="5" aria-hidden="true"><img src="assets/onb/m-404.jpg" alt="Broken link — phone" loading="lazy" /><figcaption>Same broken-link recovery on a phone</figcaption></figure></div><div class="ph-nav"><span class="ph-back"></span><span class="ph-homebtn"></span><span class="ph-recent"></span></div></div></div></div><div class="onb-ss-caps"><p class="onb-ss-cap is-on" data-i="0"><b>Unsupported system</b> Shows what they have and what works — before anything starts.</p><p class="onb-ss-cap" data-i="1"><b>Unsupported browser</b> Pick from the four browsers that work; the link stays valid.</p><p class="onb-ss-cap" data-i="2"><b>Open in another tab</b> Explains the one-tab rule; continue here safely, progress kept.</p><p class="onb-ss-cap" data-i="3"><b>Shared a window, not the screen</b> Says exactly which option to pick in the share dialog.</p><p class="onb-ss-cap" data-i="4"><b>macOS blocks recording</b> Steps for System Settings, then reopen Chrome.</p><p class="onb-ss-cap" data-i="5"><b>Broken link</b> A clear way back instead of a dead end.</p></div><div class="onb-ss-thumbs" style="grid-template-columns:repeat(6,minmax(0,1fr))"><button type="button" class="onb-ss-th is-on" data-ss-go="0" aria-label="Show Unsupported system"><img src="assets/onb/new-unsys-t.jpg" alt="" /><span>Unsupported system</span></button><button type="button" class="onb-ss-th" data-ss-go="1" aria-label="Show Unsupported browser"><img src="assets/onb/new-unbrowser-t.jpg" alt="" /><span>Unsupported browser</span></button><button type="button" class="onb-ss-th" data-ss-go="2" aria-label="Show Open in another tab"><img src="assets/onb/new-tab-t.jpg" alt="" /><span>Open in another tab</span></button><button type="button" class="onb-ss-th" data-ss-go="3" aria-label="Show Shared a window, not the screen"><img src="assets/onb/new-window-shared-t.jpg" alt="" /><span>Shared a window, not the screen</span></button><button type="button" class="onb-ss-th" data-ss-go="4" aria-label="Show macOS blocks recording"><img src="assets/onb/new-screen-blocked-t.jpg" alt="" /><span>macOS blocks recording</span></button><button type="button" class="onb-ss-th" data-ss-go="5" aria-label="Show Broken link"><img src="assets/onb/new-404-t.jpg" alt="" /><span>Broken link</span></button></div></div>
+    </div>
+  </section>
+
+  <section id="ch-09" class="cs-tile cs-dark" style="position:relative;color:#ffffff;overflow:hidden">
+    <span class="cs-chapter" aria-hidden="true" style="--r:2.5deg">CH. 09</span><span class="cs-ghost" aria-hidden="true">📈</span>
+    <div style="position:absolute;right:0;top:0;user-select:none;pointer-events:none;color:rgba(255,255,255,0.03);font-weight:700">
+      <span data-text="পরিমাপ" style="position:relative;display:block;font-family:var(--font-bn);font-size:16vw;line-height:1" style-before="content:attr(data-text);position:absolute;inset:0;color:#e5533d;opacity:0;white-space:pre;animation:glitch-a 4.6s steps(1) infinite" style-after="content:attr(data-text);position:absolute;inset:0;color:#f4a497;opacity:0;white-space:pre;animation:glitch-b 4.6s steps(1) infinite">পরিমাপ</span>
+    </div>
+    <div data-fade="" class="onb-col" style="max-width:1100px;margin:0 auto;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)">
+      <h2 style="font-weight:700;font-size:32px;line-height:38px;margin:0">arrivals: how will we know it worked<span style="color:#f4a497">?</span><button type="button" class="emo-sticker on-dark" data-burst="📈" aria-label="Celebrate: arrivals: how will we know it worked"><span aria-hidden="true">📈</span></button></h2>
+      <span style="display:inline-flex;flex-direction:column;gap:.25em;line-height:1;font-size:14px;color:rgba(255,255,255,.4);margin:8px 0 4px"><span style="font-family:var(--font-bn)">পরিমাপ</span><span style="font-size:.7em;letter-spacing:.06em;text-transform:uppercase;opacity:.7">measuring success</span></span>
+
+      <p style="font-size:16px;line-height:1.8;color:rgba(255,255,255,.7);margin:24px 0 24px">The audit gave honest baselines to measure against.</p>
+      <div class="onb-table-wrap"><table class="onb-table"><thead><tr><th>Metric</th><th>Baseline (Jan–Jun 2026)</th><th>Direction</th></tr></thead><tbody><tr><td>Setup drop-offs</td><td class="b">60% of all drop-offs</td><td>↓</td></tr><tr><td>Onboarding tech tickets</td><td class="b">150+ of ~500</td><td>↓</td></tr><tr><td>Webcam &amp; mic issues</td><td class="b">40%+ of tech tickets</td><td>↓</td></tr><tr><td>Retake tickets</td><td class="b">116</td><td>↓</td></tr><tr><td>Test completion</td><td class="b">49%</td><td>↑</td></tr></tbody></table></div>
+      <p style="font-size:12px;line-height:22px;color:rgba(255,255,255,.4);margin:12px 0 40px">Post-launch results will be added here.</p>
+      <div style="display:grid;grid-template-columns:1fr;gap:32px">
+        <div>
+          <p style="font-weight:600;font-size:16px;color:#f4a497;margin:0 0 16px">what I learned.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">💡</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Support tickets are the research you already own.</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">💡</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Design for the candidate who skims.</span></li>
+            <li class="emo-row" style="display:flex;gap:12px"><span class="emo-li" aria-hidden="true">💡</span><span style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Real camera and mic in the prototype exposed what mocks hide.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer-nav-section" style="padding:64px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div>
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 12px">Back to portfolio</p>
+      <a href="index.html" class="btn-secondary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--doiq-primary-600);color:var(--doiq-primary-600);font-size:16px;font-weight:600"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All work <span class="emo-nudge" aria-hidden="true">👈</span></a>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin:0 0 4px">Next case study</p>
+      <a href="ai-interviews.html" class="btn-primary" data-hover="" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--doiq-primary-600);color:#fff;font-size:16px;font-weight:600"><span class="emo-nudge" aria-hidden="true">👉</span> AI Interviews<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </section>
+
+  <footer style="padding:24px clamp(20px,4vw,48px);border-top:1px solid #d8dbdf;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <span style="font-weight:700;font-size:14px;color:#171717">Debarashmi Roy</span>
+    <span style="font-size:10px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.1em">Candidate Onboarding · 2026</span>
+  </footer>
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { mobileMenuOpen: false };
+  toggleMenu = () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMenu = () => this.setState({ mobileMenuOpen: false });
+
+  constructor(props) {
+    super(props);
+    this.navRef = React.createRef();
+    this.railRef = React.createRef();
+    this.rocketRef = React.createRef();
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (!n) return;
+      const on = window.scrollY > 40;
+      n.style.background = on ? "rgba(255,255,255,0.96)" : "transparent";
+      n.style.boxShadow = on ? "0px 3px 6px 0px rgba(0,0,0,0.16)" : "none";
+      n.style.backdropFilter = on ? "blur(12px)" : "none";
+      n.style.borderBottomColor = on ? "#d8dbdf" : "transparent";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const f = this.railRef.current, r = this.rocketRef.current;
+      if (f) f.style.width = (p * 100) + "%";
+      if (r) { r.style.left = (p * 100) + "%"; r.textContent = p > 0.985 ? "🏁" : "🚀"; r.style.transform = p > 0.985 ? "translateX(-100%)" : "translateX(-50%) rotate(45deg)"; }
+    };
+    window.addEventListener("scroll", this.onProgress, { passive: true });
+    window.addEventListener("resize", this.onProgress, { passive: true });
+    this.onProgress();
+
+    const FUN = ["✨", "🎉", "💜", "🚀", "🤖", "⭐", "🔥"];
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.onBurst = (e) => {
+      const b = e.target.closest && e.target.closest("[data-burst]");
+      if (!b || calm) return;
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement("span");
+        s.className = "emo-burst";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = k % 3 === 0 ? b.dataset.burst : FUN[Math.floor(Math.random() * FUN.length)];
+        const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.5;
+        const dist = 60 + Math.random() * 70;
+        s.style.left = cx + "px";
+        s.style.top = cy + "px";
+        s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(ang) * dist - 30 + "px");
+        s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    };
+    document.addEventListener("click", this.onBurst);
+
+    // ---- new-flow slideshow
+    const ssShow = (root, i) => {
+      const slides = root.querySelectorAll(".onb-ss-slide");
+      const n = slides.length; if (!n) return;
+      const k = ((i % n) + n) % n;
+      root.dataset.ssIdx = String(k);
+      slides.forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-hidden", j === k ? "false" : "true"); });
+      root.querySelectorAll(".onb-ss-cap").forEach((el, j) => el.classList.toggle("is-on", j === k));
+      root.querySelectorAll(".onb-ss-pslide").forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-hidden", j === k ? "false" : "true"); });
+      root.querySelectorAll(".onb-ss-th").forEach((el, j) => { el.classList.toggle("is-on", j === k); el.setAttribute("aria-current", j === k ? "true" : "false"); });
+      const c = root.querySelector(".onb-ss-count"); if (c) c.textContent = (k + 1) + " / " + n;
+    };
+    this.onSSClick = (e) => {
+      const t = e.target.closest && e.target.closest("[data-ss-step],[data-ss-go]");
+      if (!t) return;
+      const root = t.closest("[data-ss]"); if (!root) return;
+      const cur = Number(root.dataset.ssIdx || 0);
+      ssShow(root, t.dataset.ssGo != null ? Number(t.dataset.ssGo) : cur + Number(t.dataset.ssStep));
+    };
+    this.onSSKey = (e) => {
+      const root = e.target.closest && e.target.closest("[data-ss]");
+      if (!root || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault();
+      ssShow(root, Number(root.dataset.ssIdx || 0) + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    document.addEventListener("click", this.onSSClick);
+    document.addEventListener("keydown", this.onSSKey);
+
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.dataset.fadeDone = "1";
+    };
+    this.check = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-fade]").forEach((el) => {
+        if (el.dataset.fadeDone) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh - 40 && r.bottom > 0) reveal(el);
+      });
+    };
+    this.onAnyScroll = () => {
+      if (this.rafId) return;
+      this.rafId = requestAnimationFrame(() => { this.rafId = null; this.check(); });
+    };
+    window.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    document.addEventListener("scroll", this.onAnyScroll, { passive: true, capture: true });
+    window.addEventListener("resize", this.onAnyScroll, { passive: true });
+    this.check();
+    this.checkTimer = setInterval(this.check, 300);
+    this.fallbackTimer = setTimeout(() => {
+      clearInterval(this.checkTimer);
+      document.querySelectorAll("[data-fade]").forEach(reveal);
+    }, 2500);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.checkTimer);
+    clearTimeout(this.fallbackTimer);
+    window.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    document.removeEventListener("scroll", this.onAnyScroll, { capture: true });
+    window.removeEventListener("resize", this.onAnyScroll);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.onProgress);
+    window.removeEventListener("resize", this.onProgress);
+    document.removeEventListener("click", this.onBurst);
+    document.removeEventListener("click", this.onSSClick);
+    document.removeEventListener("keydown", this.onSSKey);
+  }
+
+  renderVals() {
+    return {
+      navRef: this.navRef,
+      railRef: this.railRef,
+      rocketRef: this.rocketRef,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+    };
+  }
+}
+
+</script>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>
